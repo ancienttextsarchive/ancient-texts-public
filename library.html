@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="maison">
+  <title>The Library — The Ancient Texts</title>
+
+  <!-- Typography: Cormorant Garamond (display & headings) + Lato (body & archival labels) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS — THE ANCIENT TEXTS (Maison Dark Archive Adaptation)
+       ========================================================================== */
+    :root {
+      color-scheme: dark;
+
+      /* Page & surfaces */
+      --background: #171717;
+      --surface-container-low: #1e1d1b;
+      --surface-container: #292725;
+      --surface-container-high: #33302d;
+
+      /* Foreground & ink */
+      --on-surface: #F4F0E8;
+      --on-surface-variant: #D8CCB6;
+
+      /* Rules & borders */
+      --outline: #705936;
+      --outline-variant: #3D3832;
+
+      /* Accents */
+      --primary: #F4F0E8;
+      --on-primary: #171717;
+      --primary-container: #332B20;
+      --on-primary-container: #F4F0E8;
+      --secondary: #A69A87;
+      --tertiary: #B08A50;
+      --tertiary-bright: #C6A066;
+      --error: #D4847A;
+      --on-error: #171717;
+
+      /* Semantic */
+      --positive: #9DB28C;
+      --warning: #B08A50;
+      --focus: #B08A50;
+
+      /* Derived tints & effects */
+      --gold-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --gold-tint-strong: color-mix(in srgb, var(--tertiary) 20%, transparent);
+      --gold-rule: 1px solid var(--tertiary);
+      --hairline: 1px solid var(--outline);
+      --hairline-soft: 1px solid var(--outline-variant);
+
+      /* Fonts */
+      --font-headline: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      /* Type scale (dashboard / index density, stepped up for Cormorant x-height) */
+      --display-size: clamp(2.35rem, 1.8rem + 2.4vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.25rem + 0.9vw, 1.9rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.35vw, 1.32rem);
+      --body-size: clamp(0.96875rem, 0.94rem + 0.12vw, 1.03125rem);
+      --label-size: 0.75rem;
+
+      /* Tracking */
+      --tracking-label: 0.2em;
+      --tracking-code: 0.26em;
+
+      /* Shape (architectural square archival lines) */
+      --rounded: 0px;
+      --rounded-lg: 0px;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 400ms;
+    }
+
+    /* ==========================================================================
+       2. BASE RESET & ACCESSIBILITY
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    a, button {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* ==========================================================================
+       3. PAGE SHELL & ARCHIVAL HEADER
+       ========================================================================== */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-md) var(--space-2xl);
+      max-width: 960px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    .page-grid * {
+      min-width: 0;
+    }
+
+    .archive-header {
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-xl);
+    }
+
+    .header-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm) var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .archival-code {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 400;
+      letter-spacing: var(--tracking-code);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin: 0;
+    }
+
+    .quiet-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) 0;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 400;
+      letter-spacing: var(--tracking-label);
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--secondary);
+      border-bottom: 1px solid transparent;
+      transition: color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+
+    .quiet-link:hover {
+      color: var(--on-surface);
+      border-bottom-color: var(--tertiary);
+    }
+
+    .quiet-link svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .page-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 500;
+      line-height: 1.06;
+      letter-spacing: 0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .page-subtitle {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 300;
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+      margin: var(--space-sm) 0 0;
+    }
+
+    /* Quiet inline feedback bar for placeholder / archive navigation */
+    .archive-notice {
+      display: none;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background-color: var(--surface-container);
+      border-left: 2px solid var(--tertiary);
+      border-top: var(--hairline-soft);
+      border-right: var(--hairline-soft);
+      border-bottom: var(--hairline-soft);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    .archive-notice.is-visible {
+      display: flex;
+      animation: fadeSlideIn var(--dur-short) var(--ease-out);
+    }
+
+    .archive-notice-text {
+      margin: 0;
+    }
+
+    .archive-notice-text strong {
+      color: var(--on-surface);
+      font-weight: 700;
+    }
+
+    .notice-dismiss {
+      min-width: 44px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: var(--hairline-soft);
+      color: var(--secondary);
+      cursor: pointer;
+      flex-shrink: 0;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-label);
+      padding: 0 var(--space-sm);
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .notice-dismiss:hover {
+      color: var(--on-surface);
+      border-color: var(--tertiary);
+    }
+
+    /* ==========================================================================
+       4. COLLECTION CARDS & EXPANDABLE HIERARCHY
+       ========================================================================== */
+    .collections-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .collection-card {
+      container-type: inline-size;
+      background-color: var(--surface-container);
+      border: var(--hairline-soft);
+      border-top: 2px solid var(--tertiary);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    .collection-card.is-expanded {
+      grid-column: 1 / -1;
+      border-color: var(--outline);
+      background-color: var(--surface-container-low);
+    }
+
+    .collection-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+
+    @container (min-width: 540px) {
+      .collection-header {
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: end;
+      }
+    }
+
+    .collection-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+      margin-bottom: var(--space-xs);
+    }
+
+    .collection-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--tracking-code);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .collection-count {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--tracking-label);
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+
+    .collection-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 500;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .collection-desc {
+      font-size: var(--body-size);
+      font-weight: 300;
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0;
+      max-width: 58ch;
+    }
+
+    .collection-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .btn-collection {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0 var(--space-lg);
+      background-color: transparent;
+      border: var(--hairline);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 400;
+      letter-spacing: var(--tracking-label);
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+
+    .btn-collection:hover {
+      background-color: var(--primary-container);
+      border-color: var(--tertiary);
+    }
+
+    .collection-card.is-expanded .btn-collection {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .collection-card.is-expanded .btn-collection:hover {
+      background-color: var(--on-surface-variant);
+      border-color: var(--on-surface-variant);
+    }
+
+    .chevron-icon {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      transition: transform var(--dur-short) var(--ease-in-out);
+    }
+
+    [aria-expanded="true"] .chevron-icon {
+      transform: rotate(180deg);
+    }
+
+    /* ==========================================================================
+       5. EXPANDED COLLECTION: DIVISIONS & BOOKS
+       ========================================================================== */
+    .collection-body {
+      display: none;
+      border-top: var(--hairline-soft);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-xs);
+    }
+
+    .collection-body.is-open {
+      display: block;
+      animation: fadeSlideIn var(--dur-short) var(--ease-out);
+    }
+
+    .collection-note {
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: var(--secondary);
+      margin: 0 0 var(--space-lg);
+      max-width: 65ch;
+    }
+
+    .division-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+    }
+
+    .division-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-xs);
+      margin: 0 0 var(--space-md);
+    }
+
+    .division-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 400;
+      letter-spacing: var(--tracking-code);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin: 0;
+    }
+
+    .division-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--tracking-label);
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+
+    .book-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+
+    .book-item {
+      border: var(--hairline-soft);
+      background-color: var(--surface-container);
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .book-item.is-open {
+      border-color: var(--outline);
+    }
+
+    .book-toggle {
+      width: 100%;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: transparent;
+      border: 0;
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .book-toggle:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .book-title-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-xs) var(--space-md);
+    }
+
+    .book-index {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--tracking-label);
+      color: var(--tertiary-bright);
+      min-width: 2.2ch;
+    }
+
+    .book-name {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .book-status-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-shrink: 0;
+    }
+
+    .book-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+
+    .book-tag--active {
+      color: var(--tertiary-bright);
+    }
+
+    /* ==========================================================================
+       6. EXPANDED BOOK: CHAPTERS
+       ========================================================================== */
+    .book-panel {
+      display: none;
+      border-top: var(--hairline-soft);
+      background-color: var(--background);
+      padding: var(--space-md);
+    }
+
+    .book-panel.is-open {
+      display: block;
+      animation: fadeSlideIn var(--dur-short) var(--ease-out);
+    }
+
+    .book-empty {
+      margin: 0;
+      font-size: 0.9375rem;
+      font-weight: 300;
+      color: var(--secondary);
+    }
+
+    .chapter-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+
+    .chapter-item {
+      border: var(--hairline-soft);
+      background-color: var(--surface-container-low);
+    }
+
+    .chapter-item.is-open {
+      border-color: var(--outline);
+    }
+
+    .chapter-toggle {
+      width: 100%;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: transparent;
+      border: 0;
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .chapter-toggle:hover {
+      background-color: var(--surface-container);
+    }
+
+    .chapter-heading-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-xs) var(--space-md);
+    }
+
+    .chapter-label {
+      font-family: var(--font-headline);
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .chapter-scope {
+      font-size: 0.875rem;
+      font-weight: 300;
+      color: var(--on-surface-variant);
+    }
+
+    .chapter-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-shrink: 0;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+
+    .chapter-meta--active {
+      color: var(--tertiary);
+    }
+
+    .chapter-catalog-note {
+      margin: var(--space-md) 0 0;
+      padding-top: var(--space-sm);
+      border-top: var(--hairline-soft);
+      font-size: 0.875rem;
+      font-weight: 300;
+      color: var(--secondary);
+    }
+
+    /* ==========================================================================
+       7. EXPANDED CHAPTER: ENTRIES
+       ========================================================================== */
+    .chapter-panel {
+      display: none;
+      border-top: var(--hairline-soft);
+      padding: var(--space-md);
+      background-color: var(--background);
+    }
+
+    .chapter-panel.is-open {
+      display: block;
+      animation: fadeSlideIn var(--dur-short) var(--ease-out);
+    }
+
+    .entry-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+
+    .entry-link {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      text-decoration: none;
+      background-color: var(--surface-container-low);
+      border: var(--hairline-soft);
+      border-left: 2px solid var(--tertiary);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .entry-link:hover {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .entry-link--upcoming {
+      border-left-color: var(--outline-variant);
+      color: var(--on-surface-variant);
+    }
+
+    .entry-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--tertiary-bright);
+      white-space: nowrap;
+    }
+
+    .entry-link--upcoming .entry-num {
+      color: var(--secondary);
+    }
+
+    .entry-main {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .entry-title {
+      font-family: var(--font-headline);
+      font-size: 1.2rem;
+      font-weight: 500;
+      line-height: 1.25;
+      color: inherit;
+    }
+
+    .entry-range {
+      font-size: 0.875rem;
+      font-weight: 300;
+      color: var(--secondary);
+    }
+
+    .entry-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--hairline-soft);
+    }
+
+    .entry-status--available {
+      color: var(--positive);
+      border-color: var(--outline-variant);
+      background-color: var(--surface-container);
+    }
+
+    .entry-status--soon {
+      color: var(--secondary);
+      border-color: var(--outline-variant);
+    }
+
+    /* ==========================================================================
+       8. ARCHIVAL FOOTER
+       ========================================================================== */
+    .archive-footer {
+      border-top: var(--hairline);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .footer-note {
+      font-size: 0.875rem;
+      font-weight: 300;
+      color: var(--secondary);
+      margin: 0;
+      max-width: 56ch;
+    }
+
+    /* ==========================================================================
+       9. ANIMATIONS & RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-xl);
+        gap: var(--space-lg);
+      }
+
+      .collections-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .collection-card {
+        padding: var(--space-md);
+      }
+
+      .btn-collection {
+        width: 100%;
+      }
+
+      .entry-link {
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: start;
+      }
+
+      .entry-num {
+        grid-column: 1 / -1;
+      }
+
+      .book-panel,
+      .chapter-panel {
+        padding: var(--space-sm);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- ======================================================================
+         HEADER: Archival breadcrumb, return link, title & orientation subtitle
+         ====================================================================== -->
+    <header class="archive-header">
+      <div class="header-topbar">
+        <p class="archival-code">THE ANCIENT TEXTS &middot; LIBRARY</p>
+        <a href="index.html" class="quiet-link">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <path d="M10.5 3.5L5.5 8l5 4.5" stroke-linecap="square" />
+          </svg>
+          <span>Return to Landing Page</span>
+        </a>
+      </div>
+
+      <h1 class="page-title">The Library</h1>
+      <p class="page-subtitle">Choose a collection, then a book, then a chapter.</p>
+      <p class="page-subtitle">Book Order Path — Genesis, Chapter 1 is open. Start with Entry 1_001 and read straight through, in book order.</p>
+    </header>
+
+    <!-- ======================================================================
+         INLINE ARCHIVE FEEDBACK: Confirms placeholder routes without popups
+         ====================================================================== -->
+    <div id="archive-notice" class="archive-notice" role="status" aria-live="polite">
+      <p id="archive-notice-text" class="archive-notice-text"></p>
+      <button type="button" id="archive-notice-dismiss" class="notice-dismiss" onclick="dismissNotice()">Close</button>
+    </div>
+
+    <!-- ======================================================================
+         MAIN COLLECTION INDEX: Two primary archival collections
+         ====================================================================== -->
+    <main aria-label="Archive collections">
+      <section class="collections-grid" id="collections-grid">
+        <!-- Collections and nested books/chapters/entries are rendered here -->
+      </section>
+    </main>
+
+    <!-- ======================================================================
+         FOOTER: Quiet scholarly note and return link to Landing Page
+         ====================================================================== -->
+    <footer class="archive-footer">
+      <p class="footer-note">
+        The Ancient Texts &middot; Digital study archive. Texts are catalogued in their historical, linguistic, and literary environments.
+      </p>
+      <a href="index.html" class="quiet-link">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <path d="M10.5 3.5L5.5 8l5 4.5" stroke-linecap="square" />
+        </svg>
+        <span>Landing Page</span>
+      </a>
+    </footer>
+  </div>
+
+  <script>
+    /* ========================================================================
+       1. ARCHIVE CATALOGUE DATA
+       Structured hierarchically: Collections -> Divisions -> Books -> Chapters -> Entries
+       ======================================================================== */
+    const ARCHIVE_COLLECTIONS = [
+      {
+        id: `hebrew-bible`,
+        code: `Collection 01`,
+        title: `Hebrew Bible / Old Testament`,
+        description: `Torah, Prophets, and Writings in historical and linguistic context`,
+        countLabel: `39 Books`,
+        archivalNote: `Catalogued across Torah, Nevi’im (Prophets), and Ketuvim (Writings). Open Genesis below to inspect active entries in Chapter 1.`,
+        divisions: [
+          {
+            title: `Torah`,
+            subtitle: `5 Books`,
+            books: [
+              {
+                id: `genesis`,
+                num: `01`,
+                name: `Genesis`,
+                statusLabel: `Ch. 1–2 · 12 Entries`,
+                hasActiveEntries: true,
+                chapterNote: `Chapters 4–50 are catalogued in the master index; entries are not yet active.`,
+                chapters: [
+                  {
+                    id: `gen-1`,
+                    number: 1,
+                    title: `Chapter 1`,
+                    scope: `Genesis 1:1–31`,
+                    statusLabel: `9 Entries`,
+                    hasActiveEntries: true,
+                    entries: [
+                      {
+                        num: `Entry 1_001`,
+                        file: `genesis-1_001.html`,
+                        title: `When God Began`,
+                        range: `Genesis 1:1`,
+                        status: `Available`,
+                        available: true
+                      },
+                      {
+                        num: `Entry 1_002`,
+                        file: `genesis-1_002.html`,
+                        title: `Darkness, the Deep, and the First Light`,
+                        range: `Genesis 1:2–5`,
+                        status: `Available`,
+                        available: true
+                      },
+                      {
+                        num: `Entry 1_003`,
+                        file: `genesis-1_003.html`,
+                        title: `The Expanse Between the Waters`,
+                        range: `Genesis 1:6–8`,
+                        status: `Available`,
+                        available: true
+                      },
+                      {
+                        num: `Entry 1_004`,
+                        file: `genesis-1_004.html`,
+                        title: `Dry Land, Seas, and the First Green`,
+                        range: `Genesis 1:9–13`,
+                        status: `Available`,
+                        available: true
+                      },
+                      {
+                        num: `Entry 1_005`,
+                        file: `genesis-1_005.html`,
+                        title: `Lights in the Expanse`,
+                        range: `Genesis 1:14–19`,
+                        status: `Available`,
+                        available: true
+                      },
+                      {
+                        num: `Entry 1_006`,
+                        file: `genesis-1_006.html`,
+                        title: `Creatures of Sky and Sea`,
+                        range: `Genesis 1:20–23`,
+                        status: `Available`,
+                        available: true
+                      },
+                      {
+                        num: `Entry 1_007`,
+                        file: `genesis-1_007.html`,
+                        title: `Living Creatures of the Earth`,
+                        range: `Genesis 1:24–25`,
+                        status: `Available`,
+                        available: true
+                      },
+                      {
+                        num: `Entry 1_008`,
+                        file: `genesis-1_008.html`,
+                        title: `The Creation of Humanity`,
+                        range: `Genesis 1:26–28`,
+                        status: `Available`,
+                        available: true
+                      },
+                      {
+                        num: `Entry 1_009`,
+                        file: `genesis-1_009.html`,
+                        title: `Food, Completion, and Very Good`,
+                        range: `Genesis 1:29–31`,
+                        status: `Available`,
+                        available: true
+                      }
+                    ]
+                  },
+                  {
+                    id: `gen-2`,
+                    number: 2,
+                    title: `Chapter 2`,
+                    scope: `Genesis 2:1–25`,
+                    statusLabel: `Coming soon`,
+                    hasActiveEntries: false,
+                    entries: [
+                      {
+                        num: `Entry 2_001`,
+                        title: `Completion, Rest, and the Sanctified Day`,
+                        range: `Genesis 2:1–3`,
+                        status: `Coming soon`,
+                        available: false
+                      }
+                    ],
+                    emptyMessage: `Genesis 2 is indexed in the archive. Entries 2_002 and 2_003 are currently in preparation.`
+                  },
+                  {
+                    id: `gen-3`,
+                    number: 3,
+                    title: `Chapter 3`,
+                    scope: `Genesis 3:1–24`,
+                    statusLabel: `Coming soon`,
+                    hasActiveEntries: false,
+                    emptyMessage: `Genesis 3 is indexed in the archive. Individual installments for verses 1–24 are currently in preparation.`
+                  }
+                ]
+              },
+              { id: `exodus`, num: `02`, name: `Exodus`, statusLabel: `40 Ch. · Forthcoming`, hasActiveEntries: false },
+              { id: `leviticus`, num: `03`, name: `Leviticus`, statusLabel: `27 Ch. · Forthcoming`, hasActiveEntries: false },
+              { id: `numbers`, num: `04`, name: `Numbers`, statusLabel: `36 Ch. · Forthcoming`, hasActiveEntries: false },
+              { id: `deuteronomy`, num: `05`, name: `Deuteronomy`, statusLabel: `34 Ch. · Forthcoming`, hasActiveEntries: false }
+            ]
+          },
+          {
+            title: `Prophets (Nevi’im)`,
+            subtitle: `21 Books`,
+            books: [
+              { id: `joshua`, num: `06`, name: `Joshua`, statusLabel: `24 Ch. · Forthcoming`, hasActiveEntries: false },
+              { id: `judges`, num: `07`, name: `Judges`, statusLabel: `21 Ch. · Forthcoming`, hasActiveEntries: false },
+              { id: `1-samuel`, num: `08`, name: `1 Samuel`, statusLabel: `31 Ch. · Forthcoming`, hasActiveEntries: false },
+              { id: `2-samuel`, num: `09`, name: `2 Samuel`, statusLabel: `24 Ch. · Forthcoming`, hasActiveEntries: false },
+              { id: `1-kings`, num: `10`, name: `1 Kings`, statusLabel: `22 Ch. · Forthcoming`, hasActiveEntries: false },
+              { id: `2-kings`, num: `11`, name: `2 Kings`, statusLabel: `25 Ch. · Forthcoming`, hasActiveEntries: false },
+              { id: `isaiah`, num: `12`, name: `Isaiah`, statusLabel: `66 Ch. · Forthcoming`, hasActiveEntries: false },
+              { id: `jeremiah`, num: `13`, name: `Jeremiah`, statusLabel: `52 Ch. · Forthcoming`, hasActiveEntries: false },
+              { id: `ezekiel`, num: `14`, name: `Ezekiel`, statusLabel: `48 Ch. · Forthcoming`, hasActiveEntries: false },
+              { id: `hosea`, num: `15`, name: `Hosea`, statusLabel: `14 Ch. · Forthcoming`, hasActiveEntries: false },
+              { id: `joel`, num: `16`, name: `Joel`, statusLabel: `3 Ch. · Forthcoming`, hasActiveEntries: false },
+              { id: `amos`, num: `17`, name: `Amos`, statusLabel: `9 Ch. · Forthcoming`, hasActiveEntries: false },
+              { id: `obadiah`, num: `18`, name: `Obadiah`, statusLabel: `1 Ch. · Forthcoming`, hasActiveEntries: false },
+              { id: `jonah`, num: `19`, name: `Jonah`, statusLabel: `4 Ch. · Forthcoming`, hasActiveEntries: false },
+              { id: `micah`, num: `20`, name: `Micah`, statusLabel: `7 Ch. · Forthcoming`, hasActiveEntries: false },
+              { id: `nahum`, num: `21`, name: `Nahum`, statusLabel: `3 Ch. · Forthcoming`, hasActiveEntries: false },
+              { id: `habakkuk`, num: `22`, name: `Habakkuk`, statusLabel: `3 Ch. · Forthcoming`, hasActiveEntries: false },
+              { id: `zephaniah`, num: `23`, name: `Zephaniah`, statusLabel: `3 Ch. · Forthcoming`, hasActiveEntries: false },
+              { id: `haggai`, num: `24`, name: `Haggai`, statusLabel: `2 Ch. · Forthcoming`, hasActiveEntries: false },
+              { id: `zechariah`, num: `25`, name: `Zechariah`, statusLabel: `14 Ch. · Forthcoming`, hasActiveEntries: false },
+              { id: `malachi`, num: `26`, name: `Malachi`, statusLabel: `4 Ch. · Forthcoming`, hasActiveEntries: false }
+            ]
+          },
+          {
+            title: `Writings (Ketuvim)`,
+            subtitle: `13 Books`,
+            books: [
+              { id: `psalms`, num: `27`, name: `Psalms`, statusLabel: `150 Ch. · Forthcoming`, hasActiveEntries: false },
+              { id: `proverbs`, num: `28`, name: `Proverbs`, statusLabel: `31 Ch. · Forthcoming`, hasActiveEntries: false },
+              { id: `job`, num: `29`, name: `Job`, statusLabel: `42 Ch. · Forthcoming`, hasActiveEntries: false },
+              { id: `song-of-songs`, num: `30`, name: `Song of Songs`, statusLabel: `8 Ch. · Forthcoming`, hasActiveEntries: false },
+              { id: `ruth`, num: `31`, name: `Ruth`, statusLabel: `4 Ch. · Forthcoming`, hasActiveEntries: false },
+              { id: `lamentations`, num: `32`, name: `Lamentations`, statusLabel: `5 Ch. · Forthcoming`, hasActiveEntries: false },
+              { id: `ecclesiastes`, num: `33`, name: `Ecclesiastes`, statusLabel: `12 Ch. · Forthcoming`, hasActiveEntries: false },
+              { id: `esther`, num: `34`, name: `Esther`, statusLabel: `10 Ch. · Forthcoming`, hasActiveEntries: false },
+              { id: `daniel`, num: `35`, name: `Daniel`, statusLabel: `12 Ch. · Forthcoming`, hasActiveEntries: false },
+              { id: `ezra`, num: `36`, name: `Ezra`, statusLabel: `10 Ch. · Forthcoming`, hasActiveEntries: false },
+              { id: `nehemiah`, num: `37`, name: `Nehemiah`, statusLabel: `13 Ch. · Forthcoming`, hasActiveEntries: false },
+              { id: `1-chronicles`, num: `38`, name: `1 Chronicles`, statusLabel: `29 Ch. · Forthcoming`, hasActiveEntries: false },
+              { id: `2-chronicles`, num: `39`, name: `2 Chronicles`, statusLabel: `36 Ch. · Forthcoming`, hasActiveEntries: false }
+            ]
+          }
+        ]
+      },
+      {
+        id: `new-testament`,
+        code: `Collection 02`,
+        title: `New Testament`,
+        description: `Gospels, Acts, Epistles, and Revelation in first-century context`,
+        countLabel: `27 Books`,
+        archivalNote: `Catalogued within first-century Second Temple Jewish and Greco-Roman literary contexts. Chapters and entries will open as installments are finalized.`,
+        divisions: [
+          {
+            title: `Gospels & Acts`,
+            subtitle: `5 Books`,
+            books: [
+              { id: `matthew`, num: `01`, name: `Matthew`, statusLabel: `28 Ch. · Forthcoming`, hasActiveEntries: false },
+              { id: `mark`, num: `02`, name: `Mark`, statusLabel: `16 Ch. · Forthcoming`, hasActiveEntries: false },
+              { id: `luke`, num: `03`, name: `Luke`, statusLabel: `24 Ch. · Forthcoming`, hasActiveEntries: false },
+              { id: `john`, num: `04`, name: `John`, statusLabel: `21 Ch. · Forthcoming`, hasActiveEntries: false },
+              { id: `acts`, num: `05`, name: `Acts`, statusLabel: `28 Ch. · Forthcoming`, hasActiveEntries: false }
+            ]
+          },
+          {
+            title: `Epistles`,
+            subtitle: `21 Books`,
+            books: [
+              { id: `romans`, num: `06`, name: `Romans`, statusLabel: `16 Ch. · Forthcoming`, hasActiveEntries: false },
+              { id: `1-corinthians`, num: `07`, name: `1 Corinthians`, statusLabel: `16 Ch. · Forthcoming`, hasActiveEntries: false },
+              { id: `2-corinthians`, num: `08`, name: `2 Corinthians`, statusLabel: `13 Ch. · Forthcoming`, hasActiveEntries: false },
+              { id: `galatians`, num: `09`, name: `Galatians`, statusLabel: `6 Ch. · Forthcoming`, hasActiveEntries: false },
+              { id: `ephesians`, num: `10`, name: `Ephesians`, statusLabel: `6 Ch. · Forthcoming`, hasActiveEntries: false },
+              { id: `philippians`, num: `11`, name: `Philippians`, statusLabel: `4 Ch. · Forthcoming`, hasActiveEntries: false },
+              { id: `colossians`, num: `12`, name: `Colossians`, statusLabel: `4 Ch. · Forthcoming`, hasActiveEntries: false },
+              { id: `1-thessalonians`, num: `13`, name: `1 Thessalonians`, statusLabel: `5 Ch. · Forthcoming`, hasActiveEntries: false },
+              { id: `2-thessalonians`, num: `14`, name: `2 Thessalonians`, statusLabel: `3 Ch. · Forthcoming`, hasActiveEntries: false },
+              { id: `1-timothy`, num: `15`, name: `1 Timothy`, statusLabel: `6 Ch. · Forthcoming`, hasActiveEntries: false },
+              { id: `2-timothy`, num: `16`, name: `2 Timothy`, statusLabel: `4 Ch. · Forthcoming`, hasActiveEntries: false },
+              { id: `titus`, num: `17`, name: `Titus`, statusLabel: `3 Ch. · Forthcoming`, hasActiveEntries: false },
+              { id: `philemon`, num: `18`, name: `Philemon`, statusLabel: `1 Ch. · Forthcoming`, hasActiveEntries: false },
+              { id: `hebrews`, num: `19`, name: `Hebrews`, statusLabel: `13 Ch. · Forthcoming`, hasActiveEntries: false },
+              { id: `james`, num: `20`, name: `James`, statusLabel: `5 Ch. · Forthcoming`, hasActiveEntries: false },
+              { id: `1-peter`, num: `21`, name: `1 Peter`, statusLabel: `5 Ch. · Forthcoming`, hasActiveEntries: false },
+              { id: `2-peter`, num: `22`, name: `2 Peter`, statusLabel: `3 Ch. · Forthcoming`, hasActiveEntries: false },
+              { id: `1-john`, num: `23`, name: `1 John`, statusLabel: `5 Ch. · Forthcoming`, hasActiveEntries: false },
+              { id: `2-john`, num: `24`, name: `2 John`, statusLabel: `1 Ch. · Forthcoming`, hasActiveEntries: false },
+              { id: `3-john`, num: `25`, name: `3 John`, statusLabel: `1 Ch. · Forthcoming`, hasActiveEntries: false },
+              { id: `jude`, num: `26`, name: `Jude`, statusLabel: `1 Ch. · Forthcoming`, hasActiveEntries: false }
+            ]
+          },
+          {
+            title: `Apocalypse`,
+            subtitle: `1 Book`,
+            books: [
+              { id: `revelation`, num: `27`, name: `Revelation`, statusLabel: `22 Ch. · Forthcoming`, hasActiveEntries: false }
+            ]
+          }
+        ]
+      }
+    ];
+
+    /* ========================================================================
+       2. UI STATE (Tracks currently expanded collections, books, and chapters)
+       ======================================================================== */
+    const openState = {
+      collections: new Set(),
+      books: new Set(),
+      chapters: new Set()
+    };
+
+    /* ========================================================================
+       3. INLINE ARCHIVAL NOTICE HELPERS
+       ======================================================================== */
+    function showNotice(htmlMessage) {
+      const box = document.getElementById(`archive-notice`);
+      const textEl = document.getElementById(`archive-notice-text`);
+      if (!box || !textEl) return;
+      textEl.innerHTML = htmlMessage;
+      box.classList.add(`is-visible`);
+    }
+
+    function dismissNotice() {
+      const box = document.getElementById(`archive-notice`);
+      if (box) box.classList.remove(`is-visible`);
+    }
+
+    function chevronSvg() {
+      return `<svg class="chevron-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" stroke-linecap="square" /></svg>`;
+    }
+
+    /* ========================================================================
+       4. RENDERING FUNCTIONS
+       ======================================================================== */
+    function renderEntries(entries) {
+      return `
+        <ul class="entry-list">
+          ${entries.map(function (entry) {
+            const statusClass = entry.available ? `entry-status--available` : `entry-status--soon`;
+            const linkClass = entry.available ? `entry-link` : `entry-link entry-link--upcoming`;
+            return `
+              <li>
+                <a
+                  href="${entry.available && entry.file ? entry.file : `#`}"
+                  class="${linkClass}"
+                  data-entry-num="${entry.num}"
+                  data-entry-title="${entry.title}"
+                  data-entry-range="${entry.range}"
+                  data-entry-available="${entry.available ? `true` : `false`}"
+                >
+                  <span class="entry-num">${entry.num}</span>
+                  <span class="entry-main">
+                    <span class="entry-title">${entry.title}</span>
+                    <span class="entry-range">${entry.range}</span>
+                  </span>
+                  <span class="entry-status ${statusClass}">${entry.status}</span>
+                </a>
+              </li>
+            `;
+          }).join(``)}
+        </ul>
+      `;
+    }
+
+    function renderChapters(book) {
+      if (!book.chapters || book.chapters.length === 0) {
+        return `<p class="book-empty">Chapters for ${book.name} are listed in the archive register; active entries have not yet been published.</p>`;
+      }
+
+      return `
+        <ul class="chapter-list">
+          ${book.chapters.map(function (chapter) {
+            const isOpen = openState.chapters.has(chapter.id);
+            const metaClass = chapter.hasActiveEntries ? `chapter-meta chapter-meta--active` : `chapter-meta`;
+            const panelContent = chapter.entries && chapter.entries.length > 0
+              ? renderEntries(chapter.entries)
+              : `<p class="book-empty">${chapter.emptyMessage || `Entries for this chapter are forthcoming.`}</p>`;
+
+            return `
+              <li class="chapter-item ${isOpen ? `is-open` : ``}">
+                <button
+                  type="button"
+                  class="chapter-toggle"
+                  aria-expanded="${isOpen ? `true` : `false`}"
+                  aria-controls="panel-${chapter.id}"
+                  onclick="toggleChapter('${chapter.id}')"
+                >
+                  <span class="chapter-heading-wrap">
+                    <span class="chapter-label">${chapter.title}</span>
+                    <span class="chapter-scope">${chapter.scope}</span>
+                  </span>
+                  <span class="${metaClass}">
+                    <span>${chapter.statusLabel}</span>
+                    ${chevronSvg()}
+                  </span>
+                </button>
+                <div id="panel-${chapter.id}" class="chapter-panel ${isOpen ? `is-open` : ``}">
+                  ${panelContent}
+                </div>
+              </li>
+            `;
+          }).join(``)}
+        </ul>
+        ${book.chapterNote ? `<p class="chapter-catalog-note">${book.chapterNote}</p>` : ``}
+      `;
+    }
+
+    function renderBooks(books) {
+      return `
+        <ul class="book-list">
+          ${books.map(function (book) {
+            const isOpen = openState.books.has(book.id);
+            const tagClass = book.hasActiveEntries ? `book-tag book-tag--active` : `book-tag`;
+            return `
+              <li class="book-item ${isOpen ? `is-open` : ``}">
+                <button
+                  type="button"
+                  class="book-toggle"
+                  aria-expanded="${isOpen ? `true` : `false`}"
+                  aria-controls="book-panel-${book.id}"
+                  onclick="toggleBook('${book.id}')"
+                >
+                  <span class="book-title-wrap">
+                    <span class="book-index">${book.num}</span>
+                    <span class="book-name">${book.name}</span>
+                  </span>
+                  <span class="book-status-wrap">
+                    <span class="${tagClass}">${book.statusLabel}</span>
+                    ${chevronSvg()}
+                  </span>
+                </button>
+                <div id="book-panel-${book.id}" class="book-panel ${isOpen ? `is-open` : ``}">
+                  ${renderChapters(book)}
+                </div>
+              </li>
+            `;
+          }).join(``)}
+        </ul>
+      `;
+    }
+
+    function renderCollections() {
+      const grid = document.getElementById(`collections-grid`);
+      if (!grid) return;
+
+      grid.innerHTML = ARCHIVE_COLLECTIONS.map(function (col) {
+        const isExpanded = openState.collections.has(col.id);
+        const btnText = isExpanded ? `Close Collection` : `Open Collection`;
+
+        return `
+          <article class="collection-card ${isExpanded ? `is-expanded` : ``}" id="collection-${col.id}">
+            <div class="collection-header">
+              <div>
+                <div class="collection-meta">
+                  <span class="collection-num">${col.code}</span>
+                  <span class="collection-count">${col.countLabel}</span>
+                </div>
+                <h2 class="collection-title">${col.title}</h2>
+                <p class="collection-desc">${col.description}</p>
+              </div>
+              <div class="collection-actions">
+                <button
+                  type="button"
+                  class="btn-collection"
+                  aria-expanded="${isExpanded ? `true` : `false`}"
+                  aria-controls="collection-body-${col.id}"
+                  onclick="toggleCollection('${col.id}')"
+                >
+                  <span>${btnText}</span>
+                  ${chevronSvg()}
+                </button>
+              </div>
+            </div>
+
+            <div id="collection-body-${col.id}" class="collection-body ${isExpanded ? `is-open` : ``}">
+              <p class="collection-note">${col.archivalNote}</p>
+              <div class="division-list">
+                ${col.divisions.map(function (div) {
+                  return `
+                    <section aria-label="${div.title}">
+                      <div class="division-heading">
+                        <h3 class="division-title">${div.title}</h3>
+                        <span class="division-sub">${div.subtitle}</span>
+                      </div>
+                      ${renderBooks(div.books)}
+                    </section>
+                  `;
+                }).join(``)}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    /* ========================================================================
+       5. INTERACTIVE EXPAND / COLLAPSE HANDLERS
+       ======================================================================== */
+    function toggleCollection(collectionId) {
+      if (openState.collections.has(collectionId)) {
+        openState.collections.delete(collectionId);
+      } else {
+        openState.collections.add(collectionId);
+      }
+      renderCollections();
+    }
+
+    function toggleBook(bookId) {
+      if (openState.books.has(bookId)) {
+        openState.books.delete(bookId);
+      } else {
+        openState.books.add(bookId);
+      }
+      renderCollections();
+    }
+
+    function toggleChapter(chapterId) {
+      if (openState.chapters.has(chapterId)) {
+        openState.chapters.delete(chapterId);
+      } else {
+        openState.chapters.add(chapterId);
+      }
+      renderCollections();
+    }
+
+    /* ========================================================================
+       6. DELEGATED LINK HANDLING FOR PLACEHOLDER ROUTES
+       ======================================================================== */
+    function handleArchiveLinkClick(event) {
+      const anchor = event.target.closest(`a`);
+      if (!anchor) return;
+
+      if (anchor.dataset.entryNum) {
+        const isAvailable = anchor.dataset.entryAvailable === `true`;
+        if (isAvailable) {
+          return; // real link — go to the entry page
+        }
+        event.preventDefault();
+        const num = anchor.dataset.entryNum;
+        const title = anchor.dataset.entryTitle;
+        const range = anchor.dataset.entryRange;
+        showNotice(`<strong>${num} &mdash; ${title}</strong> (${range}): Catalogued in the series index; installment is currently in preparation.`);
+        window.scrollTo({ top: 0, behavior: `smooth` });
+      }
+    }
+
+    /* ========================================================================
+       7. INITIALIZATION
+       ======================================================================== */
+    document.addEventListener(`DOMContentLoaded`, function () {
+      renderCollections();
+      document.addEventListener(`click`, handleArchiveLinkClick);
+    });
+  </script>
+</body>
+</html>

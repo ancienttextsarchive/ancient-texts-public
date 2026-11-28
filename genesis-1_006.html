@@ -1,0 +1,1900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>Genesis 1:20–23 — Creatures of Sky and Sea</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Lato:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Hebrew:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Palette: Warm Charcoal, Antique Gold, Parchment & Nocturne Sky */
+      --background: #171717;
+      --surface-container-low: #1e1c1a;
+      --surface-container: #292725;
+      --surface-container-high: #33302d;
+
+      --on-surface: #f4f0e8;
+      --on-surface-variant: #d8ccb6;
+      --muted-stone: #a89d8a;
+
+      --outline: #5e5447;
+      --outline-variant: #3b352f;
+
+      --primary: #b08a50;
+      --primary-bright: #cfa96e;
+      --on-primary: #171717;
+      --primary-container: #2b241a;
+      --on-primary-container: #f4e5c8;
+      --secondary: #857662;
+      --tertiary: #7cc4e8;
+      --water-accent: #5fa8c4;
+
+      --positive: #6abf8e;
+      --warning: #d9a45b;
+      --error: #f27474;
+      --focus: #cfa96e;
+
+      /* Data & Schematic series */
+      --data-1: #b08a50;
+      --data-2: #7cc4e8;
+      --data-3: #5fa8c4;
+      --data-4: #d8ccb6;
+      --data-context: #5e5447;
+
+      /* Tints & Effects */
+      --gold-tint: rgba(176, 138, 80, 0.14);
+      --gold-tint-strong: rgba(176, 138, 80, 0.24);
+      --gold-border: rgba(176, 138, 80, 0.42);
+      --sky-tint: rgba(124, 196, 232, 0.12);
+      --sky-border: rgba(124, 196, 232, 0.36);
+      --water-tint: rgba(95, 168, 196, 0.14);
+      --water-deep: rgba(20, 36, 46, 0.85);
+      --sky-dome-fill: rgba(24, 34, 46, 0.65);
+      --brass-glow: radial-gradient(circle at 50% 0%, rgba(176, 138, 80, 0.11), transparent 58%);
+      --panel-highlight: inset 0 1px 0 rgba(244, 240, 232, 0.06);
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --hairline-gold: 1px solid var(--gold-border);
+
+      /* Fonts */
+      --font-headline: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+      --font-hebrew: 'Noto Serif Hebrew', 'Cormorant Garamond', serif;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.35rem, 1.4rem + 3.4vw, 3.6rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.18rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1.02rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+      --hebrew-size: clamp(1.35rem, 1.15rem + 0.75vw, 1.72rem);
+
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.09em;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Spacing */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-medium: 360ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    html { scroll-behavior: smooth; }
+    header { position: static !important; }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: var(--space-sm);
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-decoration: none;
+      z-index: 100;
+    }
+    .skip-link:focus {
+      left: var(--space-md);
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Main archive shell */
+    .archive-shell {
+      width: 100%;
+      max-width: 56rem;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+    }
+    .archive-shell * { min-width: 0; }
+
+    /* Locked Masthead */
+    .archive-masthead {
+      text-align: center;
+      padding: var(--space-xl) var(--space-md) var(--space-2xl);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline-gold);
+      margin-bottom: var(--space-xl);
+    }
+    .series-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--primary-bright);
+      margin: 0 0 var(--space-sm);
+    }
+    .path-line {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--muted-stone);
+      margin: 0 0 var(--space-md);
+    }
+    .lesson-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 500;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0 auto var(--space-md);
+      max-width: 18ch;
+    }
+    .lesson-lede {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: clamp(1.18rem, 1.04rem + 0.5vw, 1.38rem);
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      max-width: 42ch;
+      margin: 0 auto;
+    }
+
+    /* In This Entry (Vertical Contents List) */
+    .entry-toc {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-2xl);
+    }
+    .toc-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline-gold);
+      margin-bottom: var(--space-md);
+    }
+    .toc-heading {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary-bright);
+      margin: 0;
+    }
+    .toc-toggle {
+      display: none;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: transparent;
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .toc-toggle:hover {
+      background: var(--surface-container-high);
+    }
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .toc-link {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-md);
+      padding: 0.45rem var(--space-sm);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      text-decoration: none;
+      color: var(--on-surface-variant);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .toc-link.is-active {
+      background: var(--gold-tint);
+      color: var(--on-surface);
+    }
+    .toc-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary-bright);
+      flex-shrink: 0;
+    }
+    .toc-label {
+      font-family: var(--font-body);
+      font-size: 0.98rem;
+      line-height: 1.4;
+    }
+
+    /* Sections */
+    .entry-section {
+      padding-top: var(--space-xl);
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--hairline);
+    }
+    .entry-section:last-of-type {
+      border-bottom: none;
+    }
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .section-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      color: var(--primary-bright);
+      padding: 0.2rem 0.5rem;
+      border: var(--hairline-gold);
+      border-radius: var(--rounded);
+      background: var(--gold-tint);
+      flex-shrink: 0;
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 500;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    p {
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+    }
+    p:last-child { margin-bottom: 0; }
+    strong { color: var(--on-surface); font-weight: 700; }
+    em { color: var(--on-surface); font-style: italic; }
+
+    /* Section 01: The Reading */
+    .reading-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+    }
+    .reading-ref {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--muted-stone);
+    }
+    .segmented-ctrl {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    
+    
+    
+
+    .hebrew-well {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .well-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary-bright);
+      margin: 0 0 var(--space-sm);
+      display: block;
+    }
+    .hebrew-verse-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .hebrew-line {
+      display: flex;
+      gap: var(--space-md);
+      align-items: baseline;
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+    .hebrew-line:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+    .verse-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--muted-stone);
+      flex-shrink: 0;
+      min-width: 2.4rem;
+    }
+    .hebrew-text {
+      font-family: var(--font-hebrew);
+      font-size: var(--hebrew-size);
+      line-height: 1.9;
+      color: var(--on-surface);
+      direction: rtl;
+      text-align: right;
+      flex: 1;
+      letter-spacing: 0;
+    }
+    .hw-token {
+      background: transparent;
+      border: 1px solid transparent;
+      border-bottom: 1px dotted var(--primary);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: inherit;
+      font-size: inherit;
+      line-height: inherit;
+      padding: 0.05rem 0.25rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .hw-token:hover {
+      background: var(--gold-tint);
+      border-color: var(--gold-border);
+    }
+    .hw-token.is-selected {
+      background: var(--gold-tint-strong);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    /* Syntax highlight mode classes */
+    .syntax-command {
+      text-decoration: underline;
+      text-decoration-color: var(--tertiary);
+      text-underline-offset: 6px;
+    }
+    .syntax-bara {
+      text-decoration: underline;
+      text-decoration-color: var(--primary-bright);
+      text-underline-offset: 6px;
+    }
+    .syntax-legend {
+      display: none;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      margin-bottom: var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+    .syntax-legend.is-visible { display: flex; }
+    .legend-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .legend-swatch {
+      width: 14px;
+      height: 3px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+    .swatch-sky { background: var(--tertiary); }
+    .swatch-gold { background: var(--primary-bright); }
+
+    /* Hebrew Word Inspector Drawer/Card */
+    .inspector-card {
+      background: var(--background);
+      border: var(--hairline-gold);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-top: var(--space-md);
+    }
+    .inspector-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+    .inspector-hebrew {
+      font-family: var(--font-hebrew);
+      font-size: 1.6rem;
+      color: var(--primary-bright);
+      direction: rtl;
+    }
+    .inspector-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      letter-spacing: 0.04em;
+    }
+    .inspector-translit {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .inspector-parse {
+      font-size: 0.95rem;
+      font-style: italic;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+    .inspector-gloss {
+      font-size: 0.98rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .translit-box {
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+    .translit-text {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.12rem;
+      line-height: 1.65;
+      color: var(--on-surface-variant);
+      max-width: none;
+    }
+
+    /* Side-by-side Translations */
+    .translations-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .trans-panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .trans-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary-bright);
+      margin: 0 0 var(--space-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .trans-tag span {
+      color: var(--muted-stone);
+      font-size: 0.72rem;
+    }
+    .trans-body {
+      font-family: var(--font-body);
+      font-size: 0.98rem;
+      line-height: 1.68;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .diff-mark {
+      background: var(--gold-tint);
+      border-bottom: 1px solid var(--gold-border);
+      padding: 0 0.2rem;
+      border-radius: 2px;
+    }
+    .literal-strip {
+      background: var(--primary-container);
+      border: var(--hairline-gold);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .literal-strip p {
+      max-width: none;
+      color: var(--on-primary-container);
+      font-size: 1rem;
+    }
+
+    /* Section 02: Origins at a Glance */
+    .origins-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .origin-tile {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .origin-key {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary-bright);
+      margin: 0 0 var(--space-xs);
+    }
+    .origin-val {
+      font-size: 0.98rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Section 03: Cosmology Schematic */
+    .cosmos-module {
+      margin-top: var(--space-xl);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .cosmos-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .cosmos-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .cosmos-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .cosmos-svg-wrap {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm);
+      overflow: hidden;
+    }
+    .cosmos-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .cosmos-zone {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+    .cosmos-zone:hover { opacity: 0.92; }
+    .cosmos-zone-ring {
+      stroke: transparent;
+      stroke-width: 2;
+      transition: stroke var(--dur-short) var(--ease-out);
+    }
+    .cosmos-zone.is-active .cosmos-zone-ring {
+      stroke: var(--primary-bright);
+    }
+    .cosmos-day5-life {
+      transition: opacity var(--dur-medium) var(--ease-out), transform var(--dur-medium) var(--ease-out);
+    }
+    .cosmos-day5-life.is-dimmed {
+      opacity: 0.14;
+    }
+    .cosmos-controls {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .zone-btn-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .zone-btn {
+      min-height: 44px;
+      padding: 0.45rem 0.65rem;
+      text-align: left;
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.74rem;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .zone-btn:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .zone-btn.is-active {
+      background: var(--gold-tint);
+      border-color: var(--primary);
+      color: var(--on-surface);
+    }
+    .zone-readout {
+      background: var(--surface-container);
+      border: var(--hairline-gold);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .zone-readout-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      margin: 0 0 var(--space-xs);
+    }
+    .zone-readout-title {
+      font-family: var(--font-headline);
+      font-size: 1.32rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+    .zone-readout-hebrew {
+      font-family: var(--font-hebrew);
+      font-size: 1.15rem;
+      color: var(--primary-bright);
+      margin: 0 0 var(--space-sm);
+    }
+    .zone-readout-desc {
+      font-size: 0.95rem;
+      line-height: 1.58;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Section 04: Historical Record (Table + Two-Column Evidence Split) */
+    .table-scroll {
+      overflow-x: auto;
+      margin: var(--space-lg) 0;
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+    }
+    .archive-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.94rem;
+    }
+    .archive-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary-bright);
+      padding: var(--space-md);
+      border-bottom: var(--hairline-gold);
+      background: var(--surface-container);
+    }
+    .archive-table td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline);
+      color: var(--on-surface-variant);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+    .archive-table tr:last-child td { border-bottom: none; }
+    .archive-table tr.row-highlight td {
+      background: var(--gold-tint);
+      color: var(--on-surface);
+    }
+    .evidence-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .evidence-col {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .evidence-col--est { border-top: 2px solid var(--positive); }
+    .evidence-col--lim { border-top: 2px solid var(--primary); }
+    .evidence-col h3 {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+    }
+    .evidence-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .evidence-list li { line-height: 1.58; }
+
+    /* Section 05: Language Under the Lens */
+    
+    .seg-btn {
+      min-height: 44px;
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .seg-btn:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 500;
+    }
+
+    .lex-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .lex-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline-gold);
+      margin-bottom: var(--space-md);
+    }
+    .lex-term-he {
+      font-family: var(--font-hebrew);
+      font-size: 2rem;
+      color: var(--primary-bright);
+      direction: rtl;
+    }
+    .lex-term-tr {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.38rem;
+      color: var(--on-surface);
+    }
+    .lex-strongs {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      background: var(--sky-tint);
+      border: 1px solid var(--sky-border);
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--rounded);
+    }
+    .lex-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .lex-field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--muted-stone);
+      margin: 0 0 var(--space-xs);
+    }
+    .lex-field-val {
+      font-size: 0.96rem;
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Section 06: Read Between the Lines */
+    .tension-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .tension-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .tension-card h3 {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+    .archival-quote {
+      margin: var(--space-lg) 0 0;
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--primary);
+      border-radius: 0 var(--rounded-lg) var(--rounded-lg) 0;
+    }
+    .archival-quote p {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.18rem;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .archival-quote cite {
+      font-family: var(--font-label);
+      font-style: normal;
+      font-size: var(--label-size);
+      color: var(--primary-bright);
+      letter-spacing: 0.04em;
+    }
+
+    /* Section 07: Ancient Tea */
+    .tea-feature {
+      background: var(--primary-container);
+      border: var(--hairline-gold);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+    }
+    .tea-lead {
+      font-family: var(--font-headline);
+      font-size: 1.38rem;
+      line-height: 1.48;
+      color: var(--on-primary-container);
+      margin-bottom: var(--space-md);
+      max-width: 58ch;
+    }
+    .tea-feature p:not(.tea-lead) {
+      color: var(--on-surface-variant);
+    }
+
+    /* Section 08: Human Connection */
+    .reflection-prose {
+      font-family: var(--font-headline);
+      font-size: clamp(1.24rem, 1.1rem + 0.45vw, 1.44rem);
+      line-height: 1.58;
+      color: var(--on-surface);
+      max-width: 54ch;
+    }
+
+    /* Section 09: Consider This */
+    .questions-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .question-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .question-num {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary-bright);
+      letter-spacing: var(--label-tracking);
+      margin-bottom: var(--space-sm);
+    }
+    .question-text {
+      font-family: var(--font-headline);
+      font-size: 1.28rem;
+      line-height: 1.45;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Section 10: Follow the Evidence */
+    .evidence-refs {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .evidence-refs li {
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-size: 0.96rem;
+      line-height: 1.55;
+    }
+    .ref-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary-bright);
+      margin-right: var(--space-sm);
+    }
+
+    /* Locked Footer */
+    .archive-footer {
+      margin-top: var(--space-2xl);
+      padding-top: var(--space-xl);
+      border-top: var(--hairline-gold);
+    }
+    .footer-colophon {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--muted-stone);
+      text-align: center;
+      margin: 0 auto var(--space-lg);
+    }
+    .footer-nav {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .footer-ctrl {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      padding: var(--space-md);
+      min-height: 44px;
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      text-decoration: none;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .footer-ctrl:hover {
+      background: var(--surface-container-high);
+      border-color: var(--gold-border);
+    }
+    .footer-ctrl--muted {
+      opacity: 0.72;
+    }
+    .footer-ctrl-dir {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary-bright);
+    }
+    .footer-ctrl-title {
+      font-family: var(--font-headline);
+      font-size: 1.12rem;
+      color: var(--on-surface);
+      line-height: 1.3;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 760px) {
+      .translations-grid,
+      .cosmos-layout,
+      .evidence-split,
+      .footer-nav {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .archive-shell {
+        padding: var(--space-md) var(--space-md) var(--space-xl);
+      }
+      .toc-toggle { display: inline-flex; }
+      .toc-list.is-collapsed { display: none; }
+      .hebrew-line {
+        flex-direction: column;
+        gap: var(--space-xs);
+      }
+      .hebrew-text {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to entry content</a>
+
+  <div class="archive-shell">
+    <header class="archive-masthead">
+      <p class="series-kicker">The Ancient Texts</p>
+      <p class="path-line">Genesis · Entry 1_006</p>
+      <h1 class="lesson-title">Creatures of Sky and Sea</h1>
+      <p class="lesson-lede">On the fifth day, the waters swarm with breathing life, winged birds cross the open sky, and the great sea monsters are created (<em>bara’</em>) and blessed.</p>
+    </header>
+
+    <nav class="entry-toc" aria-label="In This Entry">
+      <div class="toc-header">
+        <h2 class="toc-heading">In This Entry</h2>
+        <button type="button" class="toc-toggle" id="toc-toggle-btn" aria-expanded="true" aria-controls="toc-list" onclick="toggleMobileToc()">Hide List</button>
+      </div>
+      <ol class="toc-list" id="toc-list">
+        <li><a class="toc-link" href="#sec-01" data-sec="sec-01"><span class="toc-num">01</span><span class="toc-label">The Reading</span></a></li>
+        <li><a class="toc-link" href="#sec-02" data-sec="sec-02"><span class="toc-num">02</span><span class="toc-label">Origins at a Glance</span></a></li>
+        <li><a class="toc-link" href="#sec-03" data-sec="sec-03"><span class="toc-num">03</span><span class="toc-label">Set the Scene + Life in Their World</span></a></li>
+        <li><a class="toc-link" href="#sec-04" data-sec="sec-04"><span class="toc-num">04</span><span class="toc-label">The Historical Record</span></a></li>
+        <li><a class="toc-link" href="#sec-05" data-sec="sec-05"><span class="toc-num">05</span><span class="toc-label">Language Under the Lens</span></a></li>
+        <li><a class="toc-link" href="#sec-06" data-sec="sec-06"><span class="toc-num">06</span><span class="toc-label">Read Between the Lines</span></a></li>
+        <li><a class="toc-link" href="#sec-07" data-sec="sec-07"><span class="toc-num">07</span><span class="toc-label">Ancient Tea</span></a></li>
+        <li><a class="toc-link" href="#sec-08" data-sec="sec-08"><span class="toc-num">08</span><span class="toc-label">The Human Connection</span></a></li>
+        <li><a class="toc-link" href="#sec-09" data-sec="sec-09"><span class="toc-num">09</span><span class="toc-label">Consider This</span></a></li>
+        <li><a class="toc-link" href="#sec-10" data-sec="sec-10"><span class="toc-num">10</span><span class="toc-label">Follow the Evidence</span></a></li>
+      </ol>
+    </nav>
+
+    <main id="main-content">
+      <!-- 01. THE READING -->
+      <section class="entry-section" id="sec-01" aria-labelledby="heading-01">
+        <div class="section-header">
+          <span class="section-num">01</span>
+          <h2 class="section-title" id="heading-01">The Reading</h2>
+        </div>
+
+        <div class="reading-toolbar">
+          <span class="reading-ref">Genesis 1:20–23 · Masoretic Text</span>
+          <div class="segmented-ctrl" role="group" aria-label="Syntax and Translation Mode">
+            <button type="button" class="seg-btn" id="mode-word-btn" aria-pressed="true" onclick="setReadingMode('inspect')">Word Inspector</button>
+            <button type="button" class="seg-btn" id="mode-syntax-btn" aria-pressed="false" onclick="setReadingMode('syntax')">Agency &amp; Syntax</button>
+          </div>
+        </div>
+
+        <div class="hebrew-well">
+          <span class="well-label">Hebrew (Masoretic) — Select any highlighted term to inspect</span>
+
+          <div class="syntax-legend" id="syntax-legend">
+            <span class="legend-chip"><span class="legend-swatch swatch-sky"></span>Realm-generated command (<em>let the waters swarm</em>)</span>
+            <span class="legend-chip"><span class="legend-swatch swatch-gold"></span>Direct divine creation (<em>bara’</em>) &amp; blessing</span>
+          </div>
+
+          <div class="hebrew-verse-list">
+            <div class="hebrew-line">
+              <span class="verse-badge">1:20</span>
+              <div class="hebrew-text" lang="he" dir="rtl">
+                וַיֹּאמֶר אֱלֹהִים
+                <button type="button" class="hw-token syntax-target-cmd is-selected" data-word="yishretzu" onclick="inspectWord('yishretzu', this)">יִשְׁרְצוּ</button>
+                הַמַּיִם
+                <button type="button" class="hw-token" data-word="sheretz" onclick="inspectWord('sheretz', this)">שֶׁרֶץ</button>
+                <button type="button" class="hw-token" data-word="nefesh" onclick="inspectWord('nefesh', this)">נֶפֶשׁ חַיָּה</button>
+                וְעוֹף יְעוֹפֵף עַל־הָאָרֶץ עַל־פְּנֵי
+                <button type="button" class="hw-token" data-word="reqia" onclick="inspectWord('reqia', this)">רְקִיעַ</button>
+                הַשָּׁמָיִם׃
+              </div>
+            </div>
+
+            <div class="hebrew-line">
+              <span class="verse-badge">1:21</span>
+              <div class="hebrew-text" lang="he" dir="rtl">
+                <button type="button" class="hw-token syntax-target-bara" data-word="bara" onclick="inspectWord('bara', this)">וַיִּבְרָא</button>
+                אֱלֹהִים אֶת־<button type="button" class="hw-token syntax-target-bara" data-word="tanninim" onclick="inspectWord('tanninim', this)">הַתַּנִּינִם הַגְּדֹלִים</button>
+                וְאֵת כָּל־נֶפֶשׁ הַחַיָּה הָרֹמֶשֶׂת אֲשֶׁר שָׁרְצוּ הַמַּיִם
+                <button type="button" class="hw-token" data-word="leminehem" onclick="inspectWord('leminehem', this)">לְמִינֵהֶם</button>
+                וְאֵת כָּל־עוֹף כָּנָף לְמִינֵהוּ וַיַּרְא אֱלֹהִים כִּי־טוֹב׃
+              </div>
+            </div>
+
+            <div class="hebrew-line">
+              <span class="verse-badge">1:22</span>
+              <div class="hebrew-text" lang="he" dir="rtl">
+                <button type="button" class="hw-token syntax-target-bara" data-word="vayvarekh" onclick="inspectWord('vayvarekh', this)">וַיְבָרֶךְ</button>
+                אֹתָם אֱלֹהִים לֵאמֹר
+                <button type="button" class="hw-token syntax-target-bara" data-word="peru" onclick="inspectWord('peru', this)">פְּרוּ וּרְבוּ</button>
+                וּמִלְאוּ אֶת־הַמַּיִם בַּיַּמִּים וְהָעוֹף יִרֶב בָּאָרֶץ׃
+              </div>
+            </div>
+
+            <div class="hebrew-line">
+              <span class="verse-badge">1:23</span>
+              <div class="hebrew-text" lang="he" dir="rtl">
+                וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם חֲמִישִׁי׃
+              </div>
+            </div>
+          </div>
+
+          <div class="inspector-card" id="word-inspector" aria-live="polite">
+            <div class="inspector-top">
+              <span class="inspector-hebrew" id="insp-he" lang="he" dir="rtl">יִשְׁרְצוּ</span>
+              <span class="inspector-meta" id="insp-meta">Gen 1:20 · Strong’s H8317</span>
+            </div>
+            <div class="inspector-translit" id="insp-tr">yishretzu — “let [the waters] swarm / teem”</div>
+            <p class="inspector-parse" id="insp-parse">Qal imperfect, 3rd person masculine plural — a jussive in sense (“let … swarm”); root sharats (שָׁרַץ).</p>
+            <p class="inspector-gloss" id="insp-gloss">From sharats, “to swarm, teem.” The waters are the subject: God speaks, and the waters teem. Spoken here in v. 20, before God’s direct act of creating in v. 21.</p>
+          </div>
+
+          <div class="translit-box">
+            <span class="well-label">Transliteration</span>
+            <p class="translit-text">Vayomer elohim yishretzu hammayim sheretz nefesh chayah ve‘of ye‘ofef ‘al-ha’aretz ‘al-penei reqia‘ hashamayim. Vayivra’ elohim et-hattanninim haggedolim ve’et kol-nefesh hachayah haromeset asher sharatzu hammayim leminehem ve’et kol-‘of kanaf leminehu vayyar’ elohim ki-tov. Vayvarekh otam elohim lemor peru urevu umil’u et-hammayim bayyammim veha‘of yirev ba’aretz. Vayehi-erev vayehi-voqer yom chamishi.</p>
+          </div>
+        </div>
+
+        <div class="translations-grid">
+          <article class="trans-panel">
+            <h3 class="trans-tag">King James Version (KJV) <span>1611 · Public Domain</span></h3>
+            <p class="trans-body">And God said, Let the waters <span class="diff-mark">bring forth abundantly</span> the <span class="diff-mark">moving creature that hath life</span>, and fowl that may fly above the earth in the <span class="diff-mark">open firmament of heaven</span>. And God created <span class="diff-mark">great whales</span>, and every living creature that moveth, which the waters brought forth abundantly, after their kind, and every winged fowl after his kind: and God saw that it was good. And God blessed them, saying, Be fruitful, and multiply, and fill the waters in the seas, and let fowl multiply in the earth. And the evening and the morning were the fifth day.</p>
+          </article>
+
+          <article class="trans-panel">
+            <h3 class="trans-tag">OEB · 2025.6 <span>Public Domain</span></h3>
+            <p class="trans-body">Then God said, “Let the waters <span class="diff-mark">teem with living creatures</span>, and let birds fly over the earth in the <span class="diff-mark">open dome of the sky</span>.” God created the <span class="diff-mark">great sea monsters</span>, all kinds of living, moving creatures with which the waters teem, and all kinds of winged birds. God saw that it was good. He blessed them, saying, “<span class="diff-mark">Be fruitful, increase, fill the oceans</span>, and let the birds increase on the land.” There was an evening and a morning, making the fifth day.</p>
+          </article>
+        </div>
+
+        <div class="literal-strip">
+          <span class="well-label">Alternate Literal Rendering (Highlighting Hebrew Texture)</span>
+          <p>And God said: “Let the waters swarm a swarm of living breath (<em>nefesh chayah</em>), and let flyers fly over the earth across the face of the sky / expanse (<em>reqia‘</em> — literally a beaten-out expanse; whether it is solid is a matter of inference).” And God created (<em>bara’</em>) the great sea dragons (<em>tanninim</em>) and every living breath that creeps, with which the waters swarmed according to their kinds, and every flyer of wing according to its kind. And God saw that it was good. And God blessed them, saying: “Be fruitful and multiply and fill the waters in the seas, and let the flyers multiply on the earth.”</p>
+        </div>
+      </section>
+
+      <!-- 02. ORIGINS AT A GLANCE -->
+      <section class="entry-section" id="sec-02" aria-labelledby="heading-02">
+        <div class="section-header">
+          <span class="section-num">02</span>
+          <h2 class="section-title" id="heading-02">Origins at a Glance</h2>
+        </div>
+
+        <div class="origins-grid">
+          <div class="origin-tile">
+            <h3 class="origin-key">Who</h3>
+            <p class="origin-val">The Priestly tradition (P), which scholars describe as a circle of Judean scribes and ritual specialists concerned with cosmic order, classification, and calendar.</p>
+          </div>
+          <div class="origin-tile">
+            <h3 class="origin-key">What</h3>
+            <p class="origin-val">The first animal life in Genesis—swarming marine creatures, the great <em>tanninim</em>, and winged birds—alongside the Bible’s first divine blessing.</p>
+          </div>
+          <div class="origin-tile">
+            <h3 class="origin-key">When</h3>
+            <p class="origin-val">Composed or compiled broadly in the 6th–5th century BCE, during the Babylonian exile or early post-exilic Persian era.</p>
+          </div>
+          <div class="origin-tile">
+            <h3 class="origin-key">Where</h3>
+            <p class="origin-val">An exilic or early Persian-period Judean literary setting, sharing imagery with Babylonian and Levantine cosmic traditions.</p>
+          </div>
+          <div class="origin-tile">
+            <h3 class="origin-key">How</h3>
+            <p class="origin-val">A distinctive two-step pattern: a spoken command summoning the waters to swarm, followed by direct creation (<em>bara’</em>), sorting by kind, and blessing.</p>
+          </div>
+          <div class="origin-tile">
+            <h3 class="origin-key">Why</h3>
+            <p class="origin-val">The passage populates the two outer realms (sea and sky), presenting the cosmic monsters as created and blessed rather than as rival powers, and grounding fertility in creation before humans arrive.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03. SET THE SCENE + LIFE IN THEIR WORLD -->
+      <section class="entry-section" id="sec-03" aria-labelledby="heading-03">
+        <div class="section-header">
+          <span class="section-num">03</span>
+          <h2 class="section-title" id="heading-03">Set the Scene + Life in Their World</h2>
+        </div>
+
+        <p>With the sun, moon, and stars hung in the sky on Day 4 as timekeepers rather than rival gods, Genesis 1 turns a corner. For the first four days, the cosmos has been architecture without movement—waters divided, land raised, plants rooted in soil, lamps fixed in their tracks. On Day 5, things begin to breathe and move.</p>
+
+        <p>To an ancient Near Eastern reader along the Levantine coast or beside the rivers of Mesopotamia, the sea and the sky were thresholds of both abundance and dread. The sea supplied fish, salt, and maritime trade, yet it remained untamed—imagined in regional lore as the lair of serpentine chaos monsters. Above the earth stretched the sky / expanse (<em>reqia‘</em> — literally a beaten-out expanse), which in the ancient picture holds back the upper cosmic waters, while birds traced the boundary between dry ground and heaven. Day 5 fills those two realms simultaneously, sorting every creature into orderly kinds and placing them under blessing.</p>
+
+        <div class="cosmos-module">
+          <div class="cosmos-top">
+            <h3 class="cosmos-title">Cosmology Schematic: Populating the Waters and Sky Dome</h3>
+            <div class="segmented-ctrl" role="group" aria-label="Creation Phase Comparison">
+              <button type="button" class="seg-btn" id="phase-day3-btn" aria-pressed="false" onclick="setCosmosPhase('empty')">Days 2–3: Empty Realms</button>
+              <button type="button" class="seg-btn" id="phase-day5-btn" aria-pressed="true" onclick="setCosmosPhase('populated')">Day 5: Swarm &amp; Wing</button>
+            </div>
+          </div>
+
+          <div class="cosmos-layout">
+            <div class="cosmos-svg-wrap">
+              <svg class="cosmos-svg" viewBox="0 0 540 390" role="img" aria-labelledby="cosmos-svg-title cosmos-svg-desc">
+                <title id="cosmos-svg-title">Ancient Near Eastern Three-Tiered Cosmos on Day 5</title>
+                <desc id="cosmos-svg-desc">Interactive schematic showing the Upper Waters, the sky / expanse (reqia‘) where winged birds fly, the Dry Land, the Lower Seas filled with swarming creatures and great tanninim, and the Deep below.</desc>
+
+                <!-- Upper Cosmic Waters -->
+                <g class="cosmos-zone" id="svg-zone-upper" onclick="selectCosmosZone('upper')">
+                  <rect x="12" y="10" width="516" height="62" rx="6" fill="var(--water-tint)" class="cosmos-zone-ring" />
+                  <path d="M 30 35 Q 85 23 140 35 T 250 35 T 360 35 T 470 35 T 515 35" fill="none" stroke="var(--water-accent)" stroke-width="1.5" stroke-dasharray="5 4" />
+                  <path d="M 30 52 Q 85 40 140 52 T 250 52 T 360 52 T 470 52 T 515 52" fill="none" stroke="var(--water-accent)" stroke-width="1.2" opacity="0.7" />
+                  <text x="270" y="26" text-anchor="middle" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.2">UPPER COSMIC WATERS (DAY 2)</text>
+                </g>
+
+                <!-- Solid Sky Dome (Reqia) & Air Space -->
+                <g class="cosmos-zone is-active" id="svg-zone-dome" onclick="selectCosmosZone('dome')">
+                  <path d="M 24 236 A 246 168 0 0 1 516 236 Z" fill="var(--sky-dome-fill)" class="cosmos-zone-ring" />
+                  <path d="M 24 236 A 246 168 0 0 1 516 236" fill="none" stroke="var(--primary-bright)" stroke-width="4" />
+                  <path d="M 32 236 A 238 160 0 0 1 508 236" fill="none" stroke="var(--tertiary)" stroke-width="1" stroke-dasharray="3 5" opacity="0.6" />
+                  <!-- Subtle Day 4 luminaries -->
+                  <circle cx="135" cy="135" r="10" fill="none" stroke="var(--primary)" stroke-width="1.4" opacity="0.65" />
+                  <path d="M 402 126 A 9 9 0 1 0 412 140 A 7 7 0 1 1 402 126 Z" fill="var(--primary)" opacity="0.55" />
+                  <text x="270" y="92" text-anchor="middle" fill="var(--primary-bright)" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1">REQIA HASHAMAYIM · SKY / EXPANSE</text>
+
+                  <!-- Day 5 Winged Birds -->
+                  <g class="cosmos-day5-life" id="life-birds">
+                    <path d="M 168 174 Q 178 162 190 172 Q 202 162 212 174" fill="none" stroke="var(--on-surface)" stroke-width="2.2" stroke-linecap="round" />
+                    <path d="M 248 152 Q 261 137 276 150 Q 291 137 304 152" fill="none" stroke="var(--primary-bright)" stroke-width="2.5" stroke-linecap="round" />
+                    <path d="M 328 184 Q 337 174 347 183 Q 357 174 366 184" fill="none" stroke="var(--on-surface)" stroke-width="2" stroke-linecap="round" />
+                    <path d="M 206 202 Q 214 194 222 201 Q 230 194 238 202" fill="none" stroke="var(--tertiary)" stroke-width="1.8" stroke-linecap="round" />
+                    <text x="270" y="176" text-anchor="middle" fill="var(--on-surface)" font-family="Lato, sans-serif" font-size="11" font-weight="700">Winged Flyers (‘Of Kanaf)</text>
+                  </g>
+                </g>
+
+                <!-- Dry Land (Ha'aretz) -->
+                <g class="cosmos-zone" id="svg-zone-land" onclick="selectCosmosZone('land')">
+                  <path d="M 24 236 L 165 236 L 195 218 L 345 218 L 375 236 L 516 236 L 516 254 L 24 254 Z" fill="var(--surface-container-high)" class="cosmos-zone-ring" />
+                  <line x1="185" y1="226" x2="355" y2="226" stroke="var(--primary)" stroke-width="1.2" opacity="0.6" />
+                  <text x="270" y="242" text-anchor="middle" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="10.5" letter-spacing="0.8">DRY LAND (HA’ARETZ · DAY 3 — BIRDS MULTIPLY HERE)</text>
+                </g>
+
+                <!-- Lower Seas (Hayyammim) -->
+                <g class="cosmos-zone" id="svg-zone-seas" onclick="selectCosmosZone('seas')">
+                  <rect x="24" y="256" width="492" height="74" rx="4" fill="var(--water-deep)" class="cosmos-zone-ring" />
+                  <path d="M 24 268 Q 64 260 104 268 T 184 268 T 264 268 T 344 268 T 424 268 T 516 268" fill="none" stroke="var(--tertiary)" stroke-width="1.4" opacity="0.7" />
+                  <text x="125" y="285" text-anchor="middle" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="10.5" letter-spacing="0.8">SEAS (HAYYAMMIM)</text>
+
+                  <!-- Day 5 Swarms & Tanninim -->
+                  <g class="cosmos-day5-life" id="life-sea">
+                    <!-- Great Tannin silhouette -->
+                    <path d="M 218 304 Q 252 288 286 304 T 354 304 Q 378 296 392 308 Q 376 318 352 312 Q 316 322 282 311 Q 248 320 218 304 Z" fill="var(--primary)" opacity="0.88" />
+                    <circle cx="378" cy="305" r="2.2" fill="var(--background)" />
+                    <!-- Swarming school (sheretz) -->
+                    <ellipse cx="78" cy="306" rx="8" ry="3.5" fill="var(--tertiary)" />
+                    <ellipse cx="98" cy="314" rx="6" ry="2.8" fill="var(--tertiary)" opacity="0.85" />
+                    <ellipse cx="116" cy="303" rx="7" ry="3" fill="var(--on-surface)" opacity="0.85" />
+                    <ellipse cx="136" cy="313" rx="6" ry="2.5" fill="var(--tertiary)" opacity="0.75" />
+                    <ellipse cx="440" cy="298" rx="7" ry="3" fill="var(--on-surface)" opacity="0.8" />
+                    <ellipse cx="462" cy="309" rx="8" ry="3.2" fill="var(--tertiary)" />
+                    <text x="305" y="324" text-anchor="middle" fill="var(--on-primary-container)" font-family="Lato, sans-serif" font-size="10.5" font-weight="700">Great Tanninim &amp; Swarming Sheretz</text>
+                  </g>
+                </g>
+
+                <!-- Cosmic Deep (Tehom) -->
+                <g class="cosmos-zone" id="svg-zone-deep" onclick="selectCosmosZone('deep')">
+                  <rect x="24" y="334" width="492" height="44" rx="4" fill="var(--background)" class="cosmos-zone-ring" />
+                  <line x1="24" y1="334" x2="516" y2="334" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4" />
+                  <text x="270" y="360" text-anchor="middle" fill="var(--muted-stone)" font-family="JetBrains Mono, monospace" font-size="10.5" letter-spacing="1">TEHOM · THE DEEP (UNPERSONIFIED)</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="cosmos-controls">
+              <div class="zone-btn-row" role="group" aria-label="Select Cosmological Zone">
+                <button type="button" class="zone-btn" id="btn-zone-upper" onclick="selectCosmosZone('upper')">Upper Waters</button>
+                <button type="button" class="zone-btn is-active" id="btn-zone-dome" onclick="selectCosmosZone('dome')">Sky Dome (‘Of)</button>
+                <button type="button" class="zone-btn" id="btn-zone-land" onclick="selectCosmosZone('land')">Dry Land</button>
+                <button type="button" class="zone-btn" id="btn-zone-seas" onclick="selectCosmosZone('seas')">Lower Seas</button>
+                <button type="button" class="zone-btn" id="btn-zone-deep" onclick="selectCosmosZone('deep')">The Deep</button>
+              </div>
+
+              <div class="zone-readout" id="cosmos-readout" aria-live="polite">
+                <p class="zone-readout-kicker" id="cz-kicker">Zone 02 · Sky Architecture</p>
+                <h4 class="zone-readout-title" id="cz-title">Face of the Sky Dome</h4>
+                <p class="zone-readout-hebrew" id="cz-he" lang="he" dir="rtl">עַל־פְּנֵי רְקִיעַ הַשָּׁמָיִם</p>
+                <p class="zone-readout-desc" id="cz-desc">Birds do not fly inside empty outer space; they fly across the face of the sky (<em>‘al-penei reqia‘ hashamayim</em>), in the air space between the earth and the expanse above — pictured in the ancient cosmology as a beaten-out dome, though the text does not say the dome is solid.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04. THE HISTORICAL RECORD -->
+      <section class="entry-section" id="sec-04" aria-labelledby="heading-04">
+        <div class="section-header">
+          <span class="section-num">04</span>
+          <h2 class="section-title" id="heading-04">The Historical Record</h2>
+        </div>
+
+        <p>Archaeological excavations across Mesopotamia and Syria — from Nineveh to Ugarit — show that the ancient Near East knew sea-monster myths long before Genesis 1 was written. But the texts differ sharply. <em>Enuma Elish</em> opens with the commingled waters of Apsu and Tiamat (Tablet I); only in Tablet IV does Marduk fight Tiamat. And the Baal Cycle is not a creation story at all — it tells of Baal and Yamm, Baal's palace, and Baal and Mot, with no creation narrative. The phrase “great sea monsters” (<em>hattanninim haggedolim</em>) is Hebrew; its Ugaritic cousin <em>tunnanu</em> is a cognate, not the same phrase.</p>
+
+        <p>Even within the Hebrew Bible itself, poets in Psalms, Isaiah, and Job preserved vivid echoes of that older combat language: God shatters the heads of the <em>tanninim</em> on the waters (Ps 74), and Isaiah looks ahead to the day he will slay Leviathan, the fleeing serpent (Isa 27:1 — future tense). I read Genesis 1:21 as breaking with that script. No weapon is raised, and no cosmic rival resists: the <em>tanninim</em> are simply created, categorized, declared good, and blessed. Other psalms picture the same creatures with no battle at all: Leviathan formed to sport in the sea (Ps 104:26), and the <em>tanninim</em> summoned to praise (Ps 148:7).</p>
+
+        <div class="table-scroll">
+          <table class="archive-table">
+            <thead>
+              <tr>
+                <th>Tradition / Text</th>
+                <th>Sea Adversary</th>
+                <th>Divine Action</th>
+                <th>Cosmological Outcome</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Enuma Elish</strong><br><small>Mesopotamian (Babylon)</small></td>
+                <td>Tiamat &amp; eleven spawned monsters</td>
+                <td>Marduk battles, kills, and splits Tiamat’s corpse in half</td>
+                <td>One half becomes the sky</td>
+              </tr>
+              <tr>
+                <td><strong>Baal Cycle</strong><br><small>Ugaritic (KTU 1.2; trans. Smith &amp; Pitard)</small></td>
+                <td>Yamm (Sea) &amp; Litanu / Tunnanu (serpent/dragon)</td>
+                <td>Baal clubs Yamm and is proclaimed king</td>
+                <td>Baal secures royal palace and kingship over the storm</td>
+              </tr>
+              <tr>
+                <td><strong>Hebrew Poetry</strong><br><small>Ps 74:13–14; Isa 27:1; 51:9</small></td>
+                <td><em>Tanninim</em>, Leviathan, Rahab</td>
+                <td>Yahweh breaks heads on the waters (Ps 74); Isaiah looks ahead to the slaying of the dragon (Isa 27:1)</td>
+                <td>Poetic memory of divine victory over chaos and empires</td>
+              </tr>
+              <tr class="row-highlight">
+                <td><strong>Genesis 1:21</strong><br><small>Priestly Creation Narrative</small></td>
+                <td><em>Hattanninim haggedolim</em> (the great sea monsters)</td>
+                <td>Created (<em>bara’</em>) and blessed</td>
+                <td>No battle; the sea monsters are created and blessed as ordinary marine life</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="evidence-split">
+          <div class="evidence-col evidence-col--est">
+            <h3>What Evidence Establishes</h3>
+            <ul class="evidence-list">
+              <li><strong>Shared Regional Vocabulary:</strong> Ugaritic tablets (c. 1300–1100 BCE) preserve <em>tunnanu</em>, an exact cognate of Hebrew <em>tannin</em>, alongside mythic dragons paired with the Sea (<em>Yamm</em>).</li>
+              <li><strong>Internal Biblical Diversity:</strong> Other Hebrew scriptures (Psalm 74, Psalm 89, Isaiah 27) show that Israelite writers knew and used the combat-myth tradition when describing Yahweh’s power. (Job 41 is not a combat text — it displays a monster no human can tame. BDB glosses the <em>tanninim</em> of Ps 74:13 as the Egyptians, so the combat language doubles as political imagery.)</li>
+              <li><strong>Monsters Without Combat:</strong> Compared with both Babylonian epics and Israel’s own poetry, Genesis 1:21 presents the sea monsters without divinity, rivalry, or violence — created, categorized, declared good, and blessed. I read this as matching Day 4’s presentation of the sun and moon as lamps rather than gods.</li>
+              <li><strong>Monsters Without Battle:</strong> Other psalms picture the same creatures with no fight at all — Leviathan formed to sport in the sea (Ps 104:26), and the <em>tanninim</em> summoned to praise (Ps 148:7).</li>
+            </ul>
+          </div>
+
+          <div class="evidence-col evidence-col--lim">
+            <h3>What Evidence Cannot Establish</h3>
+            <ul class="evidence-list">
+              <li><strong>Direct Literary Borrowing:</strong> Parallels do not prove the Priestly writer copied a single clay tablet of <em>Enuma Elish</em>; the motifs circulated widely across Levantine and Mesopotamian oral and scribal worlds.</li>
+              <li><strong>Exact Date of Composition:</strong> While some scholars place the Priestly material in the exilic or early Persian era on linguistic and thematic grounds — a contested dating — no physical manuscript of Genesis 1 survives from before the Dead Sea Scrolls.</li>
+              <li><strong>Biological Identification:</strong> Trying to map <em>tanninim</em> strictly onto a modern species (such as whales or Nile crocodiles) misses its literary echo of ancient chaos imagery.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05. LANGUAGE UNDER THE LENS -->
+      <section class="entry-section" id="sec-05" aria-labelledby="heading-05">
+        <div class="section-header">
+          <span class="section-num">05</span>
+          <h2 class="section-title" id="heading-05">Language Under the Lens</h2>
+        </div>
+
+        <p>Three Hebrew expressions reward a closer look — the sea monsters, the living breath, and the verb of divine creation. The full word-by-word breakdown lives in the Reading above; these cards go deeper on range, translation, and context.</p>
+
+        <article class="lex-card">
+          <div class="lex-head">
+            <div>
+              <div class="lex-term-he" lang="he" dir="rtl">הַתַּנִּינִם הַגְּדֹלִים</div>
+              <div class="lex-term-tr">hattanninim haggedolim · Pronounced: ha-tah-nee-NEEM ha-g’doh-LEEM</div>
+            </div>
+            <span class="lex-strongs">Strong’s H8577 + H1419</span>
+          </div>
+          <div class="lex-grid">
+            <div>
+              <h3 class="lex-field-label">Semantic Range</h3>
+              <p class="lex-field-val">Sea monsters, dragons, or great marine serpents. In Exodus 7:9–12 the singular <em>tannin</em> becomes a serpent; in Isaiah 27:1 and Psalm 74:13 it names cosmic sea dragons.</p>
+            </div>
+            <div>
+              <h3 class="lex-field-label">Translation Divergence</h3>
+              <p class="lex-field-val">The Septuagint translated <em>tanninim</em> as <em>kētē</em> (huge sea creatures), and the KJV renders it “great whales” — a rendering that, in my reading, softens the mythological shock of “sea monsters.”</p>
+            </div>
+            <div>
+              <h3 class="lex-field-label">Contextual Constraint</h3>
+              <p class="lex-field-val">Placed right beside swarming creatures (<em>sheretz</em>) and paired with the verb <em>bara’</em>, the phrase keeps, in my reading, a mythic resonance even as it places the monsters inside ordinary taxonomy.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="lex-card">
+          <div class="lex-head">
+            <div>
+              <div class="lex-term-he" lang="he" dir="rtl">נֶפֶשׁ חַיָּה</div>
+              <div class="lex-term-tr">nefesh chayah · Pronounced: NEH-fesh chai-YAH</div>
+            </div>
+            <span class="lex-strongs">Strong’s H5315 + H2416</span>
+          </div>
+          <div class="lex-grid">
+            <div>
+              <h3 class="lex-field-label">Semantic Range</h3>
+              <p class="lex-field-val">Rendered by some as “living breath” or “living throat”; BDB, however, finds “no sufficient evidence in Biblical Hebrew” for “breath” as a sense of <em>nefesh</em>, glossing it instead as “soul, inner being” — the part that “departs at death” (Gen 35:18). Here the phrase points to an embodied, breathing, desiring organism.</p>
+            </div>
+            <div>
+              <h3 class="lex-field-label">Translation Divergence</h3>
+              <p class="lex-field-val">KJV translates <em>nefesh chayah</em> as “creature that hath life” in 1:20 but “living soul” when applied to Adam in 2:7, which means readers may miss that Genesis uses the same Hebrew phrase for the animals of chapter 1 and for humans in 2:7 — the same phrase across both chapters, not within chapter 1 alone.</p>
+            </div>
+            <div>
+              <h3 class="lex-field-label">Contextual Constraint</h3>
+              <p class="lex-field-val">Its debut in Genesis 1:20 marks the threshold between inanimate architecture (Days 1–4) and animated, breathing life.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="lex-card">
+          <div class="lex-head">
+            <div>
+              <div class="lex-term-he" lang="he" dir="rtl">בָּרָא</div>
+              <div class="lex-term-tr">bara’ · Pronounced: bah-RAH</div>
+            </div>
+            <span class="lex-strongs">Strong’s H1254</span>
+          </div>
+          <div class="lex-grid">
+            <div>
+              <h3 class="lex-field-label">Semantic Range</h3>
+              <p class="lex-field-val">To create, shape, or bring forth. In the Qal, God is exclusively the subject of this verb — never a human artisan. (The Piel stem is different: “cut down, clear” in Josh 17:15, 18 and Ezek 23:47, and “select” in Ezek 21:24.)</p>
+            </div>
+            <div>
+              <h3 class="lex-field-label">Translation Divergence</h3>
+              <p class="lex-field-val">While English uses “create” broadly, Hebrew uses both <em>‘asah</em> (make/fashion) and <em>bara’</em> (create) for God’s work. <em>‘Asah</em> covers the wild beasts of v. 25 and even humans in v. 26 (“Let us make humans”), so <em>bara’</em> is not reserved for one kind of creature: it marks the heavens and earth (1:1), the sea creatures (1:21), and humanity (1:27).</p>
+            </div>
+            <div>
+              <h3 class="lex-field-label">Contextual Constraint</h3>
+              <p class="lex-field-val">Its sudden return in 1:21 underscores that even the feared sea monsters owe their existence directly to Israel’s deity.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- 06. READ BETWEEN THE LINES -->
+      <section class="entry-section" id="sec-06" aria-labelledby="heading-06">
+        <div class="section-header">
+          <span class="section-num">06</span>
+          <h2 class="section-title" id="heading-06">Read Between the Lines</h2>
+        </div>
+
+        <div class="tension-cards">
+          <article class="tension-card">
+            <h3>Water’s Productivity vs. Divine Creation</h3>
+            <p>In verse 20, the command is a third-person jussive — “let the waters swarm” — not God addressing the waters directly. The waters teem, and verse 21 immediately adds that God created (<em>bara’</em>) the great sea monsters and every living creature with which the waters swarmed. The text holds natural fecundity and divine agency together, without competition.</p>
+          </article>
+
+          <article class="tension-card">
+            <h3>The First Blessing Precedes Humanity</h3>
+            <p>In Genesis 1:22, the very first blessing (<em>vayvarekh</em>) in the Bible is not spoken to humans, priests, or patriarchs. It is spoken to fish, sea monsters, and birds: “Be fruitful, and multiply, and fill the waters in the seas…” Only on Day 6 will humans hear that same imperative. Fertility and flourishing are woven into the non-human world before human history begins.</p>
+          </article>
+        </div>
+
+        <p>Later Jewish interpreters noticed how striking it is that the <em>tanninim</em> receive special mention and that sea creatures and birds receive an explicit blessing. Rashi reads the word on two levels. His first gloss is plain: “large fishes in the sea.” Alongside it, drawing on Talmudic tradition (<em>Bava Batra</em> 74b), he sets the legend of Leviathan and its mate, while observing why marine life and birds required blessing in the first place:</p>
+
+        <blockquote class="archival-quote">
+          <p>“Because people decreased their number, hunting them and eating them, they needed a blessing.”</p>
+          <cite>Rashi (Rabbi Shlomo Yitzchaki, 11th c.), commentary on Genesis 1:22 — Rosenbaum &amp; Silbermann translation (1929–34, public domain)</cite>
+        </blockquote>
+
+        <p>Rashi adds — citing Genesis Rabbah 11:2 — that the beasts needed a blessing too, but they were not blessed, because the serpent, destined to be cursed, would have been included in it.</p>
+      </section>
+
+      <!-- 07. ANCIENT TEA -->
+      <section class="entry-section" id="sec-07" aria-labelledby="heading-07">
+        <div class="section-header">
+          <span class="section-num">07</span>
+          <h2 class="section-title" id="heading-07">Ancient Tea</h2>
+        </div>
+
+        <p class="tea-label">Speculative reading — a provocative take. What the text says, what scholars argue, and what I’m speculating are marked as we go.</p>
+          <p>Genesis 1:21 is the closest the Bible’s opening chapter ever comes to a monster movie — and there is no fight scene.</p>
+          <p>The text says God creates the great <em>tanninim</em> — the sea monsters the epics made their gods fight — and gives them no battle at all. The familiar reading takes them as ordinary sea creatures, the KJV’s ‘great whales.’ Rashi reads them two ways: large fishes in the sea — and, in the Aggadah, Leviathan and its consort. In the epics, Marduk split Tiamat and Baal battered Yamm. Hermann Gunkel argued Genesis 1 retells the combat myth with the fight taken out, the chaos monsters demythologized into creatures. My image: one more item on the inventory, made alongside the minnows and the sparrows, sorted by kind, and blessed. I’m speculating that the casualness is the point. What would change this reading is a sea monster fighting back in Genesis 1:20–23 or its context. What do you make of a creation story where the monsters get made and blessed?</p>
+      </section>
+
+      <!-- 08. THE HUMAN CONNECTION -->
+      <section class="entry-section" id="sec-08" aria-labelledby="heading-08">
+        <div class="section-header">
+          <span class="section-num">08</span>
+          <h2 class="section-title" id="heading-08">The Human Connection</h2>
+        </div>
+
+        <p class="reflection-prose">Human beings do not arrive in Genesis 1 as the inventors of vitality, abundance, or divine delight. Before a single human foot touches dry land, the oceans are already teeming and the skies are already crossed by wings under an explicit blessing to multiply. To read Day 5 carefully is to encounter a world that was already alive, valued, and declared good entirely on its own terms—long before humans arrive at all.</p>
+      </section>
+
+      <!-- 09. CONSIDER THIS -->
+      <section class="entry-section" id="sec-09" aria-labelledby="heading-09">
+        <div class="section-header">
+          <span class="section-num">09</span>
+          <h2 class="section-title" id="heading-09">Consider This</h2>
+        </div>
+
+        <ol class="questions-list">
+          <li class="question-card">
+            <span class="question-num">Question 01</span>
+            <p class="question-text">Why does the rare verb <em>bara’</em> (“create”) return here for the <em>tanninim</em>, the swarming sea life, and the birds, after the waters were commanded to produce them?</p>
+          </li>
+          <li class="question-card">
+            <span class="question-num">Question 02</span>
+            <p class="question-text">How does our reading of human significance—and ecological responsibility—shift when the very first divine blessing in Scripture belongs to fish, sea monsters, and birds?</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- 10. FOLLOW THE EVIDENCE -->
+      <section class="entry-section" id="sec-10" aria-labelledby="heading-10">
+        <div class="section-header">
+          <span class="section-num">10</span>
+          <h2 class="section-title" id="heading-10">Follow the Evidence</h2>
+        </div>
+
+        <ul class="evidence-refs">
+          <li><span class="ref-tag"><a href="https://netbible.org/bible/Genesis+1" target="_blank" rel="noopener">Genesis 1:24–25</a></span>Day 6 continues the sequence onto dry land, repeating the phrase <em>nefesh chayah</em> (“living creature”) for land animals. (Humans receive the same phrase only in Genesis 2:7.)</li>
+          <li><span class="ref-tag"><a href="https://www.sefaria.org/Psalms.74.12" target="_blank" rel="noopener">Psalm 74:12–14</a></span>God crushing the heads of <em>tanninim</em> and Leviathan on the waters.</li>
+          <li><span class="ref-tag"><a href="https://www.sefaria.org/Psalms.104.24" target="_blank" rel="noopener">Psalm 104:24–26</a></span>Leviathan as a sea creature God made to sport in the ocean — KJV “play therein”; the Hebrew “bo” can also be read “sport with” (Revised JPS).</li>
+          <li><span class="ref-tag"><a href="https://www.sefaria.org/Isaiah.27.1" target="_blank" rel="noopener">Job 41 &amp; Isaiah 27:1</a></span>Poetic reflections on Leviathan: Isaiah 27:1 looks ahead to the day Yahweh will punish the fleeing serpent and slay the dragon of the sea, while Job 41 presents the sea monster no human can tame.</li>
+          <li><span class="ref-tag"><a href="https://www.bibleodyssey.org/articles/the-enuma-elish-and-the-bible/" target="_blank" rel="noopener">ANE Parallels &amp; Scholarship</a></span><em>Enuma Elish</em> (Tablets I and IV), the Ugaritic Baal Cycle (KTU 1.3 III; 1.5 I), and the modern scholarship that reads Genesis 1 against them — Hermann Gunkel’s <em>Creation and Chaos in the Primeval Era and the Eschaton</em>, Jon D. Levenson’s <em>Creation and the Persistence of Evil</em>, and Mark S. Smith’s <em>The Priestly Vision of Genesis 1</em>.</li>
+          <li><span class="ref-tag"><a href="https://www.sefaria.org/Genesis.1.20" target="_blank" rel="noopener">Sefaria — Genesis 1:20</a></span>Hebrew, English, and classical rabbinic commentaries.</li>
+          <li><span class="ref-tag"><a href="https://www.sefaria.org/Rashi_on_Genesis.1.22?lang=bi" target="_blank" rel="noopener">Sefaria — Rashi on Genesis 1:22</a></span>Rashi on why the sea creatures and birds needed a blessing (Rosenbaum &amp; Silbermann translation).</li>
+          <li><span class="ref-tag"><a href="https://netbible.org/bible/Genesis+1" target="_blank" rel="noopener">NET Bible — Genesis 1</a></span>Translator notes with detailed philological discussion.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="archive-footer">
+      <p class="footer-colophon">The Ancient Texts · Genesis · Entry 1_006</p>
+      <nav class="footer-nav" aria-label="Entry Navigation">
+        <a class="footer-ctrl" href="genesis-1_005.html">
+          <span class="footer-ctrl-dir">Previous</span>
+          <span class="footer-ctrl-title">Lights in the Expanse</span>
+        </a>
+        <a class="footer-ctrl" href="library.html">
+          <span class="footer-ctrl-dir">Back to Library</span>
+          <span class="footer-ctrl-title">Genesis</span>
+        </a>
+        <a class="footer-ctrl" href="genesis-1_007.html">
+          <span class="footer-ctrl-dir">Next</span>
+          <span class="footer-ctrl-title">Living Creatures of the Earth</span>
+        </a>
+      </nav>
+    </footer>
+  </div>
+
+  <script>
+    const WORD_DATA = {
+      yishretzu: {
+        he: `יִשְׁרְצוּ`,
+        badge: `Gen 1:20 · Strong’s H8317`,
+        title: `yishretzu — “let [the waters] swarm / teem”`,
+        parse: `Qal imperfect, 3rd person masculine plural — a jussive in sense (“let … swarm”); root sharats (שָׁרַץ).`,
+        desc: `From sharats, “to swarm, teem.” The waters are the subject: God speaks, and the waters teem. Spoken here in v. 20, before God’s direct act of creating in v. 21.`
+      },
+      sheretz: {
+        he: `שֶׁרֶץ`,
+        badge: `Gen 1:20 · Strong’s H8318`,
+        title: `sheretz — “swarming mass / teeming things”`,
+        parse: `Masculine noun, singular, collective; from the verb sharats (H8317).`,
+        desc: `Strong’s: “swarm”; BDB: “swarmers.” Dense, proliferating abundance — in my reading, schools of fish and small aquatic creatures moving together. The same word also covers land creatures (weasel, mouse, lizard, Lev 11:29).`
+      },
+      nefesh: {
+        he: `נֶפֶשׁ חַיָּה`,
+        badge: `Gen 1:20 · Strong’s H5315 + H2416`,
+        title: `nefesh chayah — “living breath / living creature”`,
+        parse: `Feminine noun (nefesh, “throat, breath, life”) + feminine adjective (chayah, “living”).`,
+        desc: `First occurrence in the Hebrew Bible of the phrase — applied to land animals in 1:24 and to humans only in 2:7. BDB glosses nefesh as “soul, inner being”; here it names an embodied, breathing organism.`
+      },
+      reqia: {
+        he: `רְקִיעַ`,
+        badge: `Gen 1:20 · Strong’s H7549`,
+        title: `reqia‘ — “hammered-out expanse / sky dome”`,
+        parse: `Masculine noun, singular; from the verb raqa‘, “to beat or stamp out” (as metal into a thin sheet).`,
+        desc: `The sky / expanse — from raqa‘, “to beat or stamp out,” as metal into a thin sheet. In the ancient picture it holds back the upper waters; whether the text pictures it as solid is a matter of inference. Birds fly across its lower face (‘al-penei), in the air space between the earth and the sky.`
+      },
+      bara: {
+        he: `וַיִּבְרָא`,
+        badge: `Gen 1:21 · Strong’s H1254`,
+        title: `vayivra’ — “and [God] created”`,
+        parse: `Qal imperfect with waw-consecutive, 3rd person masculine singular; root bara’ (בָּרָא).`,
+        desc: `In the Qal, reserved exclusively for divine creation. After v. 1, it reappears here for animal life and again in v. 27 for humanity.`
+      },
+      tanninim: {
+        he: `הַתַּנִּינִם הַגְּדֹלִים`,
+        badge: `Gen 1:21 · Strong’s H8577 + H1419`,
+        title: `hattanninim haggedolim — “the great sea monsters / dragons”`,
+        parse: `Masculine plural noun with the definite article (tannin, “sea monster, dragon”) + masculine plural adjective (gadol, “great”).`,
+        desc: `Used elsewhere in the Bible and Ugaritic myth for cosmic chaos dragons. Some scholars infer a demythologizing here — Hermann Gunkel’s classic Creation and Chaos reads the tanninim against the Babylonian combat myth — but the text itself simply presents the monsters as created, without combat, and declares them good.`
+      },
+      leminehem: {
+        he: `לְמִינֵהֶם`,
+        badge: `Gen 1:21 · Strong’s H4327`,
+        title: `leminehem — “according to their kinds”`,
+        parse: `Preposition le- (“according to”) + noun min (“kind”) + 3rd person masculine plural suffix (“their”).`,
+        desc: `Reflects the Priestly passion for taxonomy and boundaries: even teeming, abundant life is ordered by distinct categories.`
+      },
+      vayvarekh: {
+        he: `וַיְבָרֶךְ`,
+        badge: `Gen 1:22 · Strong’s H1288`,
+        title: `vayvarekh — “and [God] blessed”`,
+        parse: `Pi‘el imperfect with waw-consecutive, 3rd person masculine singular; root barakh (בָּרַךְ), “to kneel, bless.”`,
+        desc: `The Bible’s first recorded blessing—bestowing vitality and endurance upon non-human creatures of sea and sky.`
+      },
+      peru: {
+        he: `פְּרוּ וּרְבוּ`,
+        badge: `Gen 1:22 · Strong’s H6509 + H7235`,
+        title: `peru urevu — “be fruitful and multiply”`,
+        parse: `Two Qal imperatives, masculine plural: peru from parah (פָּרָה), “bear fruit”; urevu from rabah (רָבָה), “become many.”`,
+        desc: `The famous fertility formula, first spoken to aquatic and winged creatures in 1:22, before being repeated to humanity in 1:28. The same pairing returns in Gen 9:7 — “peru urevu shirtzu” — where sharats (swarming) joins the formula again.`
+      }
+    };
+
+    
+
+    const COSMOS_ZONES = {
+      upper: {
+        kicker: `Zone 01 · Day 2 Boundary`,
+        title: `Upper Cosmic Waters`,
+        he: `הַמַּיִם אֲשֶׁר מֵעַל לָרָקִיעַ`,
+        desc: `Separated on the second day above the expanse (Genesis 1:7), these celestial reservoirs remain uninhabited on Day 5. In the flood narrative (Genesis 7:11), “the windows of heaven were opened,” releasing these upper waters onto the earth.`
+      },
+      dome: {
+        kicker: `Zone 02 · Sky Architecture`,
+        title: `Face of the Sky Dome`,
+        he: `עַל־פְּנֵי רְקִיעַ הַשָּׁמָיִם`,
+        desc: `Birds do not fly inside empty outer space; they fly across the face of the sky (‘al-penei reqia‘ hashamayim), in the air space between the earth and the expanse above — pictured in the ancient cosmology as a beaten-out dome, though the text does not say the dome is solid.`
+      },
+      land: {
+        kicker: `Zone 03 · Day 3 Platform`,
+        title: `Dry Land (Ha’aretz)`,
+        he: `וְהָעוֹף יִרֶב בָּאָרֶץ`,
+        desc: `Emerged on Day 3 and clothed with vegetation, dry land awaits its own animal inhabitants on Day 6. Yet verse 22 already links birds to the earth, commanding them to multiply on the dry land (ba’aretz).`
+      },
+      seas: {
+        kicker: `Zone 04 · Day 5 Habitat`,
+        title: `The Gathered Seas (Hayyammim)`,
+        he: `וּמִלְאוּ אֶת־הַמַּיִם בַּיַּמִּים`,
+        desc: `Once the waters are gathered into bounded seas, God summons them to swarm with living breath (nefesh chayah). Inside these boundaries, both the schooling sheretz and the great tanninim flourish under divine blessing.`
+      },
+      deep: {
+        kicker: `Zone 05 · Primordial Abyss`,
+        title: `The Deep (Tehom)`,
+        he: `תְּהוֹם`,
+        desc: `In Genesis 1:2, tehom (linguistically cognate with Mesopotamian Tiamat) covered everything in darkness. Verse 2 shows only the deep’s surface, and Day 5 never mentions it at all — the deep here is unpersonified, not a warring goddess.`
+      }
+    };
+
+    function inspectWord(key, btnEl) {
+      const data = WORD_DATA[key];
+      if (!data) return;
+
+      const tokens = document.querySelectorAll('.hw-token');
+      tokens.forEach(function(tok) {
+        tok.classList.remove('is-selected');
+      });
+      if (btnEl) {
+        btnEl.classList.add('is-selected');
+      }
+
+      const heEl = document.getElementById('insp-he');
+      const metaEl = document.getElementById('insp-meta');
+      const trEl = document.getElementById('insp-tr');
+      const parseEl = document.getElementById('insp-parse');
+      const glossEl = document.getElementById('insp-gloss');
+
+      if (heEl) heEl.textContent = data.he;
+      if (metaEl) metaEl.textContent = data.badge;
+      if (trEl) trEl.textContent = data.title;
+      if (parseEl) parseEl.textContent = data.parse;
+      if (glossEl) glossEl.textContent = data.desc;
+    }
+
+    function setReadingMode(mode) {
+      const wordBtn = document.getElementById('mode-word-btn');
+      const syntaxBtn = document.getElementById('mode-syntax-btn');
+      const legend = document.getElementById('syntax-legend');
+      const cmdEls = document.querySelectorAll('.syntax-target-cmd');
+      const baraEls = document.querySelectorAll('.syntax-target-bara');
+
+      const isSyntax = mode === 'syntax';
+
+      if (wordBtn) wordBtn.setAttribute('aria-pressed', isSyntax ? 'false' : 'true');
+      if (syntaxBtn) syntaxBtn.setAttribute('aria-pressed', isSyntax ? 'true' : 'false');
+      if (legend) {
+        if (isSyntax) {
+          legend.classList.add('is-visible');
+        } else {
+          legend.classList.remove('is-visible');
+        }
+      }
+
+      cmdEls.forEach(function(el) {
+        if (isSyntax) {
+          el.classList.add('syntax-command');
+        } else {
+          el.classList.remove('syntax-command');
+        }
+      });
+
+      baraEls.forEach(function(el) {
+        if (isSyntax) {
+          el.classList.add('syntax-bara');
+        } else {
+          el.classList.remove('syntax-bara');
+        }
+      });
+    }
+
+    function selectCosmosZone(zoneKey) {
+      const data = COSMOS_ZONES[zoneKey];
+      if (!data) return;
+
+      const svgZones = document.querySelectorAll('.cosmos-zone');
+      svgZones.forEach(function(z) {
+        z.classList.remove('is-active');
+      });
+      const activeSvg = document.getElementById('svg-zone-' + zoneKey);
+      if (activeSvg) activeSvg.classList.add('is-active');
+
+      const zoneBtns = document.querySelectorAll('.zone-btn');
+      zoneBtns.forEach(function(b) {
+        b.classList.remove('is-active');
+      });
+      const activeBtn = document.getElementById('btn-zone-' + zoneKey);
+      if (activeBtn) activeBtn.classList.add('is-active');
+
+      const kickerEl = document.getElementById('cz-kicker');
+      const titleEl = document.getElementById('cz-title');
+      const heEl = document.getElementById('cz-he');
+      const descEl = document.getElementById('cz-desc');
+
+      if (kickerEl) kickerEl.textContent = data.kicker;
+      if (titleEl) titleEl.textContent = data.title;
+      if (heEl) heEl.textContent = data.he;
+      if (descEl) descEl.textContent = data.desc;
+    }
+
+    function setCosmosPhase(phase) {
+      const day3Btn = document.getElementById('phase-day3-btn');
+      const day5Btn = document.getElementById('phase-day5-btn');
+      const birds = document.getElementById('life-birds');
+      const sea = document.getElementById('life-sea');
+      const isEmpty = phase === 'empty';
+
+      if (day3Btn) day3Btn.setAttribute('aria-pressed', isEmpty ? 'true' : 'false');
+      if (day5Btn) day5Btn.setAttribute('aria-pressed', isEmpty ? 'false' : 'true');
+
+      if (birds) {
+        if (isEmpty) birds.classList.add('is-dimmed');
+        else birds.classList.remove('is-dimmed');
+      }
+      if (sea) {
+        if (isEmpty) sea.classList.add('is-dimmed');
+        else sea.classList.remove('is-dimmed');
+      }
+    }
+
+        function toggleMobileToc() {
+      const list = document.getElementById('toc-list');
+      const btn = document.getElementById('toc-toggle-btn');
+      if (!list || !btn) return;
+
+      const collapsed = list.classList.toggle('is-collapsed');
+      btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      btn.textContent = collapsed ? 'Show List' : 'Hide List';
+    }
+
+    (function initScrollSpy() {
+      if (!('IntersectionObserver' in window)) return;
+      const sections = document.querySelectorAll('.entry-section');
+      const tocLinks = document.querySelectorAll('.toc-link');
+      if (!sections.length || !tocLinks.length) return;
+
+      const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('id');
+            tocLinks.forEach(function(link) {
+              if (link.getAttribute('data-sec') === id) {
+                link.classList.add('is-active');
+              } else {
+                link.classList.remove('is-active');
+              }
+            });
+          }
+        });
+      }, { rootMargin: '-18% 0px -68% 0px', threshold: 0 });
+
+      sections.forEach(function(sec) {
+        observer.observe(sec);
+      });
+    })();
+  </script>
+</body>
+</html>

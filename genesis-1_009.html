@@ -1,0 +1,1890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>The Ancient Texts — Genesis · Entry 1_009: Food, Completion, and Very Good</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Frank+Ruhl+Libre:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Lato:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* 1. Nocturne adapted to The Ancient Texts palette */
+      --background: #171717;
+      --surface-container-low: #1e1d1b;
+      --surface-container: #292725;
+      --surface-container-high: #34312e;
+
+      --on-surface: #F4F0E8;
+      --on-surface-variant: #D8CCB6;
+
+      --outline: #6B583B;
+      --outline-variant: #3B3630;
+
+      --primary: #B08A50;
+      --on-primary: #171717;
+      --primary-container: #2B241A;
+      --on-primary-container: #F4F0E8;
+      --secondary: #8C7B63;
+      --tertiary: #C9A975;
+      --error: #E07A7A;
+      --on-error: #1A0A0A;
+
+      /* Data & diagram series */
+      --data-1: #B08A50;
+      --data-2: #D8CCB6;
+      --data-3: #74B48B;
+      --data-4: #C9A975;
+      --data-context: #595249;
+
+      /* Typography */
+      --font-headline: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+      --font-hebrew: 'Frank Ruhl Libre', 'SBL Hebrew', Georgia, serif;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(244, 240, 232, 0.06);
+      --brass-glow: radial-gradient(circle at 50% 0%, rgba(176, 138, 80, 0.12), transparent 62%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.08em;
+      --brass-tint: color-mix(in srgb, var(--primary) 15%, transparent);
+      --stone-tint: color-mix(in srgb, var(--on-surface-variant) 10%, transparent);
+      --mint-tint: color-mix(in srgb, var(--data-3) 14%, transparent);
+
+      /* 3. Shared design foundation tokens */
+      --positive: #74B48B;
+      --warning: #D4A15A;
+      --focus: #B08A50;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.35rem, 1.5rem + 3.2vw, 3.6rem);
+      --headline-size: clamp(1.65rem, 1.25rem + 1.4vw, 2.25rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.02rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Skip Link */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: var(--space-sm);
+      z-index: 100;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-decoration: none;
+      border-radius: var(--rounded);
+    }
+
+    .skip-link:focus {
+      left: var(--space-md);
+      outline: 2px solid var(--on-surface);
+      outline-offset: 2px;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Page Container */
+    .archive-shell {
+      max-width: 52rem;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+    }
+
+    /* Locked Centered Masthead */
+    .archive-masthead {
+      position: static !important;
+      text-align: center;
+      padding: var(--space-xl) var(--space-md) var(--space-xl);
+      border-bottom: var(--hairline-strong);
+      background-image: var(--brass-glow);
+      margin-bottom: var(--space-xl);
+    }
+
+    .series-kicker {
+      margin: 0 0 var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .path-line {
+      margin: 0 0 var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+    }
+
+    .lesson-title {
+      margin: 0 auto var(--space-md);
+      max-width: 18ch;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+    }
+
+    .lesson-lede {
+      margin: 0 auto;
+      max-width: 56ch;
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: clamp(1.18rem, 1.05rem + 0.45vw, 1.38rem);
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+    }
+
+    /* In This Entry — Vertical Contents List */
+    .contents-block {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-2xl);
+    }
+
+    .contents-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+
+    .contents-heading {
+      margin: 0;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .contents-toggle {
+      display: none;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background: transparent;
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+    }
+
+    .contents-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-xs) var(--space-lg);
+    }
+
+    .contents-link {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      font-size: 0.96rem;
+      line-height: 1.4;
+      border-left: 2px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .contents-link:hover {
+      color: var(--on-surface);
+      background: var(--surface-container);
+    }
+
+    .contents-link.is-active {
+      color: var(--on-surface);
+      border-left-color: var(--primary);
+      background: var(--brass-tint);
+    }
+
+    .contents-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    /* Sections */
+    .entry-section {
+      padding-top: var(--space-xl);
+      margin-bottom: var(--space-2xl);
+      border-top: var(--hairline);
+    }
+
+    .entry-section:first-of-type {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .section-header {
+      margin-bottom: var(--space-lg);
+    }
+
+    .section-num {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+    }
+
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 68ch;
+      color: var(--on-surface);
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Panels & Surfaces */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    /* Section 01: The Reading */
+    .reading-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+
+    .reading-ref {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .toggle-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-xs);
+    }
+
+    .toggle-btn {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border: none;
+      border-radius: var(--rounded);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .toggle-btn:hover {
+      color: var(--on-surface);
+    }
+
+    .toggle-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 500;
+    }
+
+    .hebrew-block {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+
+    .script-label {
+      display: inline-block;
+      margin-bottom: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .hebrew-verse-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .hebrew-line {
+      margin: 0;
+      max-width: none;
+      direction: rtl;
+      text-align: right;
+      font-family: var(--font-hebrew);
+      font-size: clamp(1.38rem, 1.2rem + 0.6vw, 1.65rem);
+      line-height: 1.9;
+      color: var(--on-surface);
+    }
+
+    .verse-tag {
+      display: inline-block;
+      margin-left: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      direction: ltr;
+    }
+
+    .hebrew-hl {
+      color: var(--tertiary);
+      border-bottom: 1px dotted var(--outline);
+      padding-bottom: 2px;
+    }
+
+    .translit-block {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+
+    .translit-text {
+      margin: 0;
+      max-width: none;
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.14rem;
+      line-height: 1.7;
+      color: var(--on-surface-variant);
+    }
+
+    .translations-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .translation-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .translation-card p {
+      font-size: 0.98rem;
+      line-height: 1.68;
+      color: var(--on-surface);
+    }
+
+    .syntax-callout {
+      background: var(--primary-container);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+
+    .syntax-callout[hidden] {
+      display: none;
+    }
+
+    .syntax-list {
+      margin: var(--space-sm) 0 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .syntax-list li {
+      color: var(--on-surface);
+      line-height: 1.55;
+    }
+
+    .syntax-alt-line {
+      font-family: var(--font-headline);
+      font-size: 1.18rem;
+      color: var(--on-surface);
+      margin-bottom: var(--space-sm);
+      padding-left: var(--space-md);
+      border-left: 2px solid var(--primary);
+    }
+
+    /* Section 02: Origins at a Glance */
+    .origins-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .origin-cell {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .origin-key {
+      display: block;
+      margin-bottom: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .origin-val {
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+    }
+
+    /* Section 03: Set the Scene + Provision Matrix Explorer */
+    .scene-intro {
+      margin-bottom: var(--space-lg);
+    }
+
+    .matrix-explorer {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      container-type: inline-size;
+    }
+
+    .matrix-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .matrix-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .matrix-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .matrix-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .matrix-btn:hover {
+      color: var(--on-surface);
+      border-color: var(--primary);
+    }
+
+    .matrix-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .matrix-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    @container (min-width: 620px) {
+      .matrix-layout {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+    }
+
+    .matrix-svg-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+
+    .provision-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .zone-node {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+
+    .zone-node:focus-visible {
+      outline: 2px solid var(--focus);
+    }
+
+    .matrix-readout {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      min-height: 15rem;
+    }
+
+    .readout-kicker {
+      display: block;
+      margin-bottom: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .readout-heading {
+      margin: 0 0 var(--space-sm);
+      font-family: var(--font-headline);
+      font-size: 1.45rem;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .readout-grant {
+      margin: 0 0 var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--brass-tint);
+      border-left: 2px solid var(--primary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+
+    .readout-body {
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 1.62;
+      color: var(--on-surface-variant);
+    }
+
+    /* Section 04: The Historical Record */
+    .evidence-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .evidence-col {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .evidence-col-title {
+      margin: 0 0 var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--tertiary);
+    }
+
+    .evidence-col p {
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: var(--on-surface);
+    }
+
+    /* Section 05: Language Under the Lens — Hebrew Word Inspector */
+    .inspector-shell {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+
+    .inspector-label {
+      display: block;
+      margin-bottom: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .word-chip {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .word-chip:hover {
+      border-color: var(--primary);
+      background: var(--surface-container-high);
+    }
+
+    .word-chip[aria-pressed="true"] {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .chip-he {
+      font-family: var(--font-hebrew);
+      font-size: 1.25rem;
+      line-height: 1.25;
+      direction: rtl;
+    }
+
+    .chip-tr {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      letter-spacing: 0.03em;
+      opacity: 0.9;
+    }
+
+    .inspector-readout {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .inspector-title {
+      margin: 0 0 var(--space-sm);
+      font-family: var(--font-headline);
+      font-size: clamp(1.35rem, 1.15rem + 0.6vw, 1.65rem);
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .inspector-title .he-inline {
+      font-family: var(--font-hebrew);
+      font-size: 1.45rem;
+      color: var(--tertiary);
+      margin-right: var(--space-xs);
+    }
+
+    .inspector-badge {
+      display: inline-block;
+      margin-bottom: var(--space-md);
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--brass-tint);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+
+    .inspector-parse {
+      margin: 0 0 var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-left: 2px solid var(--primary);
+      font-size: 0.96rem;
+      color: var(--on-surface);
+    }
+
+    .inspector-desc {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--on-surface-variant);
+    }
+
+    .wotw-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .wotw-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .wotw-card h3 {
+      margin: 0 0 var(--space-sm);
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--tertiary);
+    }
+
+    .wotw-card p {
+      font-size: 0.97rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Section 06: Read Between the Lines + Day Cadence Explorer */
+    .cadence-panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin: var(--space-lg) 0;
+    }
+
+    .cadence-strip {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .day-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 64px;
+      padding: var(--space-sm) var(--space-xs);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      text-align: center;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .day-pill:hover {
+      border-color: var(--primary);
+      color: var(--on-surface);
+    }
+
+    .day-pill[aria-pressed="true"] {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-surface);
+    }
+
+    .day-pill-num {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .day-pill-mark {
+      font-family: var(--font-headline);
+      font-size: 1rem;
+      margin-top: 2px;
+    }
+
+    .cadence-note {
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      font-size: 0.96rem;
+      color: var(--on-surface-variant);
+    }
+
+    .commentary-note {
+      border-left: 2px solid var(--outline);
+      padding-left: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+
+    /* Section 07: Ancient Tea */
+    .tea-panel {
+      background: var(--primary-container);
+      border: 1px solid var(--outline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+    }
+
+    .tea-disclaimer {
+      margin: 0 0 var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      line-height: 1.5;
+      color: var(--tertiary);
+    }
+
+    .tea-body {
+      font-size: 1.05rem;
+      line-height: 1.72;
+      color: var(--on-surface);
+    }
+
+    /* Section 09: Consider This */
+    .questions-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .question-item {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: var(--space-md);
+      align-items: baseline;
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .question-index {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+
+    .question-text {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: clamp(1.22rem, 1.1rem + 0.35vw, 1.38rem);
+      line-height: 1.45;
+      color: var(--on-surface);
+    }
+
+    /* Section 10: Follow the Evidence */
+    .sources-grid {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .source-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .source-type {
+      display: block;
+      margin-bottom: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .source-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .source-list li {
+      color: var(--on-surface-variant);
+      font-size: 0.96rem;
+      line-height: 1.55;
+    }
+
+    /* Locked Footer */
+    .archive-footer {
+      margin-top: var(--space-3xl);
+      padding-top: var(--space-xl);
+      border-top: var(--hairline-strong);
+      text-align: center;
+    }
+
+    .footer-colophon {
+      margin: 0 auto var(--space-lg);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .footer-nav {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .footer-ctrl {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 68px;
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      text-decoration: none;
+      color: var(--on-surface);
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .footer-ctrl:hover {
+      border-color: var(--primary);
+      background: var(--surface-container-high);
+    }
+
+    .footer-ctrl--muted {
+      opacity: 0.72;
+    }
+
+    .footer-ctrl-dir {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .footer-ctrl-title {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+
+    /* Mobile Responsiveness */
+    @media (max-width: 640px) {
+      .archive-shell {
+        padding: var(--space-md) var(--space-md) var(--space-xl);
+      }
+
+      .archive-masthead {
+        padding: var(--space-lg) var(--space-sm);
+      }
+
+      .contents-toggle {
+        display: inline-flex;
+      }
+
+      .contents-list {
+        grid-template-columns: 1fr;
+      }
+
+      .contents-list.is-collapsed {
+        display: none;
+      }
+
+      .translations-grid,
+      .evidence-split,
+      .footer-nav {
+        grid-template-columns: 1fr;
+      }
+
+      .cadence-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to entry content</a>
+
+  <div class="archive-shell">
+    <header class="archive-masthead">
+      <p class="series-kicker">The Ancient Texts</p>
+      <p class="path-line">Genesis · Entry 1_009</p>
+      <h1 class="lesson-title">Food, Completion, and Very Good</h1>
+      <p class="lesson-lede">An exploration of Genesis 1:29–31, its historical world, and the language that shapes it.</p>
+    </header>
+
+    <nav class="contents-block" aria-label="In This Entry">
+      <div class="contents-header">
+        <h2 class="contents-heading">In This Entry</h2>
+        <button
+          type="button"
+          class="contents-toggle"
+          id="contents-toggle-btn"
+          aria-expanded="true"
+          aria-controls="contents-nav-list"
+          onclick="toggleMobileContents()">
+          Hide List
+        </button>
+      </div>
+      <ol class="contents-list" id="contents-nav-list">
+        <li><a class="contents-link is-active" href="#section-01"><span class="contents-num">01</span><span>The Reading</span></a></li>
+        <li><a class="contents-link" href="#section-02"><span class="contents-num">02</span><span>Origins at a Glance</span></a></li>
+        <li><a class="contents-link" href="#section-03"><span class="contents-num">03</span><span>Set the Scene + Life in Their World</span></a></li>
+        <li><a class="contents-link" href="#section-04"><span class="contents-num">04</span><span>The Historical Record</span></a></li>
+        <li><a class="contents-link" href="#section-05"><span class="contents-num">05</span><span>Language Under the Lens</span></a></li>
+        <li><a class="contents-link" href="#section-06"><span class="contents-num">06</span><span>Read Between the Lines</span></a></li>
+        <li><a class="contents-link" href="#section-07"><span class="contents-num">07</span><span>Ancient Tea</span></a></li>
+        <li><a class="contents-link" href="#section-08"><span class="contents-num">08</span><span>The Human Connection</span></a></li>
+        <li><a class="contents-link" href="#section-09"><span class="contents-num">09</span><span>Consider This</span></a></li>
+        <li><a class="contents-link" href="#section-10"><span class="contents-num">10</span><span>Follow the Evidence</span></a></li>
+      </ol>
+    </nav>
+
+    <main id="main-content">
+      <!-- 01 · THE READING -->
+      <section class="entry-section" id="section-01" aria-labelledby="heading-01">
+        <div class="section-header">
+          <span class="section-num">01</span>
+          <h2 class="section-title" id="heading-01">The Reading</h2>
+        </div>
+
+        <div class="reading-controls">
+          <span class="reading-ref">Masoretic Hebrew · Transliteration · OEB &amp; KJV</span>
+          <div class="toggle-group" role="group" aria-label="Reading display mode">
+            <button
+              type="button"
+              class="toggle-btn"
+              id="btn-mode-standard"
+              aria-pressed="true"
+              onclick="setSyntaxMode('standard')">
+              Standard Parallel
+            </button>
+            <button
+              type="button"
+              class="toggle-btn"
+              id="btn-mode-syntax"
+              aria-pressed="false"
+              onclick="setSyntaxMode('syntax')">
+              Hebrew Syntax &amp; Grant
+            </button>
+          </div>
+        </div>
+
+        <div class="hebrew-block">
+          <span class="script-label">Hebrew (Masoretic Text)</span>
+          <div class="hebrew-verse-list">
+            <p class="hebrew-line" lang="he" dir="rtl">
+              <span class="verse-tag">1:29</span>
+              וַיֹּאמֶר אֱלֹהִים <span class="hebrew-hl" data-syntax="grant">הִנֵּה נָתַתִּי</span> לָכֶם אֶת־כָּל־עֵשֶׂב זֹרֵעַ זֶרַע אֲשֶׁר עַל־פְּנֵי כָל־הָאָרֶץ וְאֶת־כָּל־הָעֵץ אֲשֶׁר־בּוֹ פְרִי־עֵץ זֹרֵעַ זָרַע לָכֶם יִהְיֶה <span class="hebrew-hl" data-syntax="food">לְאָכְלָה</span>׃
+            </p>
+            <p class="hebrew-line" lang="he" dir="rtl">
+              <span class="verse-tag">1:30</span>
+              וּלְכָל־חַיַּת הָאָרֶץ וּלְכָל־עוֹף הַשָּׁמַיִם וּלְכֹל רוֹמֵשׂ עַל־הָאָרֶץ אֲשֶׁר־בּוֹ <span class="hebrew-hl" data-syntax="breath">נֶפֶשׁ חַיָּה</span> אֶת־כָּל־יֶרֶק עֵשֶׂב לְאָכְלָה וַיְהִי־כֵן׃
+            </p>
+            <p class="hebrew-line" lang="he" dir="rtl">
+              <span class="verse-tag">1:31</span>
+              וַיַּרְא אֱלֹהִים אֶת־כָּל־אֲשֶׁר עָשָׂה <span class="hebrew-hl" data-syntax="verdict">וְהִנֵּה־טוֹב מְאֹד</span> וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר <span class="hebrew-hl" data-syntax="sixth">יוֹם הַשִּׁשִּׁי</span>׃
+            </p>
+          </div>
+        </div>
+
+        <div class="translit-block">
+          <span class="script-label">Transliteration</span>
+          <p class="translit-text">
+            Vayomer elohim hinneh natatti lakhem et-kol-esev zorea zera asher al-penei khol-ha’arets ve’et-kol-ha’ets asher-bo peri-ets zorea zara lakhem yihyeh le’okhlah. Ulekhol-chayyat ha’arets ulekhol-of hashamayim ulekhol romes al-ha’arets asher-bo nefesh chayah et-kol-yereq esev le’okhlah vayehi-khen. Vayyar’ elohim et-kol-asher asah vehinneh-tov me’od vayehi-erev vayehi-voqer yom hashishi.
+          </p>
+        </div>
+
+        <div class="translations-grid">
+          <article class="translation-card">
+            <span class="script-label">Open English Bible (OEB · Public Domain)</span>
+            <p>
+              God said, “I give you every seed-bearing plant throughout all the earth, and every tree that has seed-bearing fruit. They will be food for you, and to every wild beast and to every bird of the sky, and to everything that crawls on the earth – everything with the breath of life in it, I give every green plant for food.” It was so. When God saw all that he had made, he perceived that it was very good. There was an evening and a morning, making the sixth day.
+            </p>
+          </article>
+
+          <article class="translation-card">
+            <span class="script-label">King James Version (KJV · Public Domain)</span>
+            <p>
+              And God said, Behold, I have given you every herb bearing seed, which is upon the face of all the earth, and every tree, in the which is the fruit of a tree yielding seed; to you it shall be for meat. And to every beast of the earth, and to every fowl of the air, and to every thing that creepeth upon the earth, wherein there is life, I have given every green herb for meat: and it was so. And God saw every thing that he had made, and, behold, it was very good. And the evening and the morning were the sixth day.
+            </p>
+          </article>
+        </div>
+
+        <div class="syntax-callout" id="syntax-callout-panel" hidden>
+          <span class="script-label">Performative Grant &amp; Syntax Notes</span>
+          <p class="syntax-alt-line">
+            Alternate Literal Rendering (vv. 29, 31): “Look, I give you… and look — very good! And there was evening and there was morning, the sixth day.”
+          </p>
+          <ul class="syntax-list">
+            <li><strong>Present-performative grant (v. 29):</strong> KJV reads past (“I have given”), while OEB drops <em>hinneh</em> (“Look / Behold”) and reads the present (“I give”). The Hebrew pairs <em>hinneh</em> (“look”) with <em>natatti</em> (“I have given”).</li>
+            <li><strong>Verbless exclamation (v. 31):</strong> Both OEB and KJV insert “it was” into <em>vehinneh-tov me’od</em>. The Hebrew lacks a verb, creating an immediate visual exclamation: “and look — very good!”</li>
+            <li><strong>Definite article shift (v. 31):</strong> Days 1–5 close with no article on the ordinal (anarthrous), whereas Day 6 introduces the definite article on the ordinal: <em>yom hashishi</em> (“the sixth day”).</li>
+            <li><strong>Single verb spanning two verses (vv. 29–30):</strong> KJV and OEB both repeat “I have given” in v. 30, whereas the Hebrew places <em>natatti</em> once in v. 29 and carries its force across the entire creature list.</li>
+            <li><strong>Shared breath (v. 30):</strong> Both English translations smooth <em>nefesh chayah</em> — KJV to “life,” OEB to “the breath of life” — masking the exact phrase used for living creatures in vv. 20 and 24.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 02 · ORIGINS AT A GLANCE -->
+      <section class="entry-section" id="section-02" aria-labelledby="heading-02">
+        <div class="section-header">
+          <span class="section-num">02</span>
+          <h2 class="section-title" id="heading-02">Origins at a Glance</h2>
+        </div>
+
+        <div class="origins-grid">
+          <div class="origin-cell">
+            <span class="origin-key">Who</span>
+            <p class="origin-val">Priestly tradition (P) — scholarly attribution</p>
+          </div>
+          <div class="origin-cell">
+            <span class="origin-key">What</span>
+            <p class="origin-val">Plant-based food grant for humans and animals; culminating judgment of the whole world as “very good”; close of Day 6</p>
+          </div>
+          <div class="origin-cell">
+            <span class="origin-key">When</span>
+            <p class="origin-val">Composition roughly 6th–5th century BCE — scholarly dating</p>
+          </div>
+          <div class="origin-cell">
+            <span class="origin-key">Where</span>
+            <p class="origin-val">Exilic / early post-exilic Judean context — scholarly reconstruction</p>
+          </div>
+          <div class="origin-cell">
+            <span class="origin-key">How</span>
+            <p class="origin-val">Formal speech of provision followed by the intensified evaluation formula and day-closing refrain</p>
+          </div>
+          <div class="origin-cell">
+            <span class="origin-key">Why</span>
+            <p class="origin-val">The passage completes the ordering of the cosmos by assigning food sources and pronouncing the chapter’s highest affirmation</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 · SET THE SCENE + LIFE IN THEIR WORLD -->
+      <section class="entry-section" id="section-03" aria-labelledby="heading-03">
+        <div class="section-header">
+          <span class="section-num">03</span>
+          <h2 class="section-title" id="heading-03">Set the Scene + Life in Their World</h2>
+        </div>
+
+        <p class="scene-intro">
+          In an ancient agrarian economy where drought, herd loss, and competing pastures shaped daily survival, specifying who eats what was never abstract philosophy. Genesis 1:29–30 partitions the botanical world between humans and animals.
+        </p>
+
+        <div class="matrix-explorer">
+          <div class="matrix-header">
+            <h3 class="matrix-title">Primordial Provision Matrix (Genesis 1:29–30)</h3>
+            <span class="reading-ref">Select a category to inspect the allocation</span>
+          </div>
+
+          <div class="matrix-tabs" role="group" aria-label="Dietary allocation categories">
+            <button
+              type="button"
+              class="matrix-btn"
+              id="zone-btn-humanity"
+              aria-pressed="true"
+              onclick="selectProvisionZone('humanity')">
+              Humanity (v. 29)
+            </button>
+            <button
+              type="button"
+              class="matrix-btn"
+              id="zone-btn-animals"
+              aria-pressed="false"
+              onclick="selectProvisionZone('animals')">
+              Beasts, Birds &amp; Crawlers (v. 30)
+            </button>
+            <button
+              type="button"
+              class="matrix-btn"
+              id="zone-btn-withheld"
+              aria-pressed="false"
+              onclick="selectProvisionZone('withheld')">
+              Living Flesh (Not Granted)
+            </button>
+          </div>
+
+          <div class="matrix-layout">
+            <div class="matrix-svg-well">
+              <svg class="provision-svg" viewBox="0 0 420 270" role="img" aria-label="Diagram of Genesis 1:29-30 dietary allocation separating human seed-crops, animal green foliage, and living flesh not in the grant">
+                <rect x="10" y="10" width="400" height="250" rx="6" fill="none" stroke="var(--outline-variant)" stroke-width="1" />
+                <text x="24" y="34" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.2">DAY 6 ECOLOGICAL PROVISION</text>
+
+                <!-- Humanity node -->
+                <g id="svg-zone-humanity" class="zone-node" tabindex="0" role="button" aria-label="Inspect Humanity dietary grant" onclick="selectProvisionZone('humanity')">
+                  <rect x="24" y="52" width="176" height="96" rx="5" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5" />
+                  <text x="36" y="75" fill="var(--primary)" font-family="JetBrains Mono, monospace" font-size="10">01 · HUMANITY</text>
+                  <text x="36" y="98" fill="var(--on-surface)" font-family="Cormorant Garamond, Georgia, serif" font-size="17" font-weight="600">Seed-bearing plants</text>
+                  <text x="36" y="118" fill="var(--on-surface-variant)" font-family="Lato, sans-serif" font-size="12">&amp; seed-bearing fruit trees</text>
+                  <text x="36" y="136" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="10">Grains · Pulses · Orchards</text>
+                </g>
+
+                <!-- Animals node -->
+                <g id="svg-zone-animals" class="zone-node" tabindex="0" role="button" aria-label="Inspect Animal dietary grant" onclick="selectProvisionZone('animals')">
+                  <rect x="220" y="52" width="176" height="96" rx="5" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.2" />
+                  <text x="232" y="75" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="10">02 · LAND &amp; SKY LIFE</text>
+                  <text x="232" y="98" fill="var(--on-surface)" font-family="Cormorant Garamond, Georgia, serif" font-size="17" font-weight="600">Every green plant</text>
+                  <text x="232" y="118" fill="var(--on-surface-variant)" font-family="Lato, sans-serif" font-size="12">Wild beasts, birds, crawlers</text>
+                  <text x="232" y="136" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="10">Leaves · Grasses · Forage</text>
+                </g>
+
+                <!-- Shared boundary connector -->
+                <line x1="200" y1="100" x2="220" y2="100" stroke="var(--outline)" stroke-width="1.2" stroke-dasharray="3 3" />
+
+                <!-- Unassigned flesh node -->
+                <g id="svg-zone-withheld" class="zone-node" tabindex="0" role="button" aria-label="Inspect living flesh not in the grant" onclick="selectProvisionZone('withheld')">
+                  <rect x="24" y="168" width="372" height="76" rx="5" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1.2" stroke-dasharray="5 4" />
+                  <text x="36" y="191" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="10">03 · OUTSIDE THE GRANT</text>
+                  <text x="36" y="213" fill="var(--on-surface)" font-family="Cormorant Garamond, Georgia, serif" font-size="16">Living flesh (not granted as food)</text>
+                  <text x="36" y="232" fill="var(--secondary)" font-family="Lato, sans-serif" font-size="12">Granted after the flood — Genesis 9:3</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="matrix-readout" id="provision-readout" aria-live="polite">
+              <span class="readout-kicker" id="prov-kicker">Genesis 1:29 · Human Domain</span>
+              <h4 class="readout-heading" id="prov-heading">Seed Crops &amp; Orchard Fruit</h4>
+              <p class="readout-grant" id="prov-grant">Granted: Seed-bearing plants and seed-bearing fruit trees</p>
+              <p class="readout-body" id="prov-body">
+                The verse assigns humanity seed-bearing plants and trees whose fruit has seed — the renewable, harvested portions of plants.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 · THE HISTORICAL RECORD -->
+      <section class="entry-section" id="section-04" aria-labelledby="heading-04">
+        <div class="section-header">
+          <span class="section-num">04</span>
+          <h2 class="section-title" id="heading-04">The Historical Record</h2>
+        </div>
+
+        <div class="evidence-split">
+          <article class="evidence-col">
+            <h3 class="evidence-col-title">What Evidence Establishes</h3>
+            <p>
+              Rashi on 1:29 reads the grant as meaning Adam was not permitted to kill and eat — meat was permitted only to Noah's sons (Sanhedrin 59b). On that traditional reading, Genesis 1 ends with a plant-based arrangement, with no authorization to slaughter animals for meat. Note that verse 30 names land animals, birds, and creeping things only — sea creatures receive no food clause. Biblical texts outside Genesis 1 — the post-flood narrative of Genesis 9:1–4 and the legal codes of Leviticus 11 and Deuteronomy 14 — explicitly permit animal consumption, while Leviticus 11 regulates clean species and Leviticus 17:10–14 regulates blood.
+            </p>
+            <p>
+              Ancient Mesopotamian texts such as <em>Enuma Elish</em> and <em>Atrahasis</em> (translated by Stephanie Dalley, <em>Myths from Mesopotamia</em>) portray humans as created to perform labor and bring food offerings to sustain the gods. By contrast, <em>Enuma Elish</em> (Tablet VI) describes the building of the Esagila temple and the enthroning of Marduk, whereas the Priestly writers of the 6th–5th century BCE close Day 6 with peaceful ecological provision before moving to Day 7 rest.
+            </p>
+            <p>
+              Archaeological faunal assemblages from Iron Age Judah show that livestock slaughter and meat consumption were routine realities of Israelite life (Sapir-Hen, Gadot &amp; Finkelstein, <em>BASOR</em> 375, 2016).
+            </p>
+          </article>
+
+          <article class="evidence-col">
+            <h3 class="evidence-col-title">What Evidence Cannot Establish</h3>
+            <p>
+              Historical and archaeological evidence cannot determine whether the Exilic or early post-exilic Judean authors intended Genesis 1:29–30 as memory of a historical prehistoric diet, a liturgical ideal, or a literary foil to post-flood realities. The chapter itself never explains why later texts permit eating meat.
+            </p>
+            <p>
+              Nor can external records resolve an ongoing scholarly debate: some interpreters emphasize an idealized vision parallel to Isaiah 11:6–9, while others infer that the Priestly authors were primarily interested in clean, bloodless categories of cosmic order before sacrifice is introduced later in the Torah.
+            </p>
+          </article>
+        </div>
+
+        <div class="commentary-note">
+          <p>
+            <strong>A God Who Feeds Rather Than Feeds On.</strong> In neighboring Mesopotamian myth — in <em>Atrahasis</em> (see Stephanie Dalley’s translations in <em>Myths from Mesopotamia</em>) — gods depend on human sacrificial rations and crowd around offerings after a flood. I read Genesis 1:29 as reversing that relationship: before a single altar or sacrifice appears in the Bible, the Creator acts as the provider who hands food to humanity and animals alike.
+          </p>
+        </div>
+
+        <div class="commentary-note">
+          <p>
+            <strong>The Priestly Blood Logic.</strong> Why does the Priestly tradition care so deeply about starting with plants? When animal flesh is finally permitted in Genesis 9:3–4, the permission comes with a boundary: humans must never consume blood, because <em>nefesh</em> (“life-force”) resides in it (elaborated in Leviticus 17:10–14). I read the bloodless original order as framing every later concession of meat as a regulated allowance.
+          </p>
+        </div>
+      </section>
+
+      <!-- 05 · LANGUAGE UNDER THE LENS -->
+      <section class="entry-section" id="section-05" aria-labelledby="heading-05">
+        <div class="section-header">
+          <span class="section-num">05</span>
+          <h2 class="section-title" id="heading-05">Language Under the Lens</h2>
+        </div>
+
+        <div class="inspector-shell">
+          <span class="inspector-label">Interactive Hebrew Word Inspector · Genesis 1:29–31</span>
+          <div class="chip-grid" role="group" aria-label="Hebrew terms in Genesis 1:29-31">
+            <button type="button" class="word-chip" id="chip-natatti" aria-pressed="true" onclick="selectHebrewTerm('natatti')">
+              <span class="chip-he" lang="he" dir="rtl">נָתַתִּי</span>
+              <span class="chip-tr">natatti</span>
+            </button>
+            <button type="button" class="word-chip" id="chip-zorea" aria-pressed="false" onclick="selectHebrewTerm('zorea')">
+              <span class="chip-he" lang="he" dir="rtl">זֹרֵעַ זֶרַע</span>
+              <span class="chip-tr">zorea zera</span>
+            </button>
+            <button type="button" class="word-chip" id="chip-leokhlah" aria-pressed="false" onclick="selectHebrewTerm('leokhlah')">
+              <span class="chip-he" lang="he" dir="rtl">לְאָכְלָה</span>
+              <span class="chip-tr">le’okhlah</span>
+            </button>
+            <button type="button" class="word-chip" id="chip-nefesh" aria-pressed="false" onclick="selectHebrewTerm('nefesh')">
+              <span class="chip-he" lang="he" dir="rtl">נֶפֶשׁ חַיָּה</span>
+              <span class="chip-tr">nefesh chayah</span>
+            </button>
+            <button type="button" class="word-chip" id="chip-yereq" aria-pressed="false" onclick="selectHebrewTerm('yereq')">
+              <span class="chip-he" lang="he" dir="rtl">יֶרֶק עֵשֶׂב</span>
+              <span class="chip-tr">yereq esev</span>
+            </button>
+            <button type="button" class="word-chip" id="chip-tovmeod" aria-pressed="false" onclick="selectHebrewTerm('tovmeod')">
+              <span class="chip-he" lang="he" dir="rtl">טוֹב מְאֹד</span>
+              <span class="chip-tr">tov me’od</span>
+            </button>
+            <button type="button" class="word-chip" id="chip-hashishi" aria-pressed="false" onclick="selectHebrewTerm('hashishi')">
+              <span class="chip-he" lang="he" dir="rtl">יוֹם הַשִּׁשִּׁי</span>
+              <span class="chip-tr">yom hashishi</span>
+            </button>
+          </div>
+
+          <div class="inspector-readout" id="hebrew-inspector-readout" aria-live="polite">
+            <h3 class="inspector-title" id="insp-title">
+              <span class="he-inline" lang="he" dir="rtl">נָתַתִּי</span> (natatti) — “I give / have given”
+            </h3>
+            <span class="inspector-badge" id="insp-badge">Gen 1:29 · Strong’s H5414</span>
+            <p class="inspector-parse" id="insp-parse">
+              Qal perfect, 1st person common singular from the root <em>natan</em> (“to give, grant, bestow”).
+            </p>
+            <p class="inspector-desc" id="insp-desc">
+              A formal, performative verb. Here it pairs with <em>hinneh</em> (“look”) to establish food as a binding divine allotment immediately following the blessing of v. 28.
+            </p>
+          </div>
+        </div>
+
+        <div class="wotw-grid">
+          <article class="wotw-card">
+            <h3>Word of the Week: Semantic Range of <em>me’od</em></h3>
+            <p>
+              Across Genesis 1:4–25, the repeated verdict is simply <em>ki-tov</em> (“that it was good”). Only in 1:31 does the adverb <em>me’od</em> (“exceedingly, abundantly, very”) join <em>tov</em>. In Biblical Hebrew, <em>me’od</em> is usually glossed as abundance or force — “very, exceedingly.” Here it intensifies <em>tov</em> into a verdict on the completed whole rather than on any single creature.
+            </p>
+          </article>
+
+          <article class="wotw-card">
+            <h3>Why KJV Reads “For Meat”</h3>
+            <p>
+              Modern readers are often startled to see KJV translate a plant diet as “for meat” in vv. 29–30. In 1611 English, however, <em>meat</em> commonly meant solid food of any kind (still preserved in words like <em>sweetmeat</em>) — though KJV also uses “meat” for animal food, as in Genesis 9:3 (“Every moving thing that liveth shall be meat for you”). In Hebrew, the word for flesh (<em>basar</em>) does not appear anywhere in Genesis 1.
+            </p>
+          </article>
+
+          <article class="wotw-card">
+            <h3>Translation Nuance: Why <em>vehinneh</em> Replaces <em>ki</em></h3>
+            <p>
+              Earlier days follow the pattern “God saw <em>that</em> [<em>ki</em>] it was good.” Verse 31 switches to “God saw all that he had made, <em>and look</em> [<em>vehinneh</em>]—very good!” OEB smooths this into “he perceived,” while KJV keeps “and, behold.” The shift from a subordinate clause to a direct exclamation underscores a sweeping, panoramic inspection of the finished creation.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 06 · READ BETWEEN THE LINES -->
+      <section class="entry-section" id="section-06" aria-labelledby="heading-06">
+        <div class="section-header">
+          <span class="section-num">06</span>
+          <h2 class="section-title" id="heading-06">Read Between the Lines</h2>
+        </div>
+
+        <p>
+          The superlative verdict comes only at the seventh evaluation of the chapter. Neither light, nor dry land, nor the greater light and the lesser light, nor humanity on its own receives “very good.” Only when <em>et-kol-asher asah</em> (“everything that he had made”) stands interconnected—sky, sea, plants, animals, humans, and their shared food supply—does the verdict expand.
+        </p>
+
+        <div class="cadence-panel">
+          <span class="script-label">Creation Week Evaluation Cadence (Click a Day)</span>
+          <div class="cadence-strip" role="group" aria-label="Creation days evaluation cadence">
+            <button type="button" class="day-pill" id="day-btn-1" aria-pressed="false" onclick="selectCreationDay(1)">
+              <span class="day-pill-num">Day 1</span>
+              <span class="day-pill-mark">1× Good</span>
+            </button>
+            <button type="button" class="day-pill" id="day-btn-2" aria-pressed="false" onclick="selectCreationDay(2)">
+              <span class="day-pill-num">Day 2</span>
+              <span class="day-pill-mark">— (None)</span>
+            </button>
+            <button type="button" class="day-pill" id="day-btn-3" aria-pressed="false" onclick="selectCreationDay(3)">
+              <span class="day-pill-num">Day 3</span>
+              <span class="day-pill-mark">2× Good</span>
+            </button>
+            <button type="button" class="day-pill" id="day-btn-4" aria-pressed="false" onclick="selectCreationDay(4)">
+              <span class="day-pill-num">Day 4</span>
+              <span class="day-pill-mark">1× Good</span>
+            </button>
+            <button type="button" class="day-pill" id="day-btn-5" aria-pressed="false" onclick="selectCreationDay(5)">
+              <span class="day-pill-num">Day 5</span>
+              <span class="day-pill-mark">1× Good</span>
+            </button>
+            <button type="button" class="day-pill" id="day-btn-6" aria-pressed="true" onclick="selectCreationDay(6)">
+              <span class="day-pill-num">Day 6</span>
+              <span class="day-pill-mark">Very Good</span>
+            </button>
+          </div>
+          <div class="cadence-note" id="cadence-readout" aria-live="polite">
+            <strong>Day 6 (Gen 1:25, 31):</strong> After land animals receive “good” (v. 25), humanity is blessed and assigned plants alongside the beasts. Only then does v. 31 pronounce the entire integrated system “very good” and mark <em>yom hashishi</em> (“the sixth day”) with a definite article.
+          </div>
+        </div>
+
+        <div class="commentary-note">
+          <p>
+            Classical Jewish commentators noticed that grammatical anomaly on Day 6 immediately. Rashi reads the unique definite article on <em>hashishi</em> (“the sixth”) two ways (Rashi on Genesis 1:31). First, the added letter <em>hei</em> — numerical value 5 — points to the five books of the Torah (citing Babylonian Talmud, <em>Shabbat</em> 88a). Second, it points beyond the creation week to the sixth day of Sivan — the date of Sinai and the giving of the Torah — proposing that the cosmos remained conditionally balanced until Israel accepted the Torah (citing Babylonian Talmud, <em>Avodah Zarah</em> 3a). Genesis Rabbah 9:14 offers a different reading of the article: the additional hour taken from the profane (late Friday afternoon) and added to Shabbat. Similarly, rabbinic traditions preserved in <em>Genesis Rabbah</em> (chapter 9) debate how <em>tov me’od</em> embraces the whole tapestry of existence—even mortality and human striving—precisely because the phrase evaluates the completed whole rather than any isolated part.
+          </p>
+        </div>
+      
+        <div class="commentary-note">
+          <p>
+            <strong>Dominion and the Plant-Based Grant.</strong> In Genesis 1:28, humans are told to “subdue” the earth and “rule” (<em>radah</em>) over fish, birds, and land animals. Yet just one verse later, in v. 29, God assigns humanity a plant-only diet. On the traditional reading — Rashi on 1:29 — placing the plant-based grant immediately after the command to rule narrows what “dominion” can mean in the Priestly vision: whatever authority humans hold in Day 6’s original order, it does not yet include killing animals for food.
+          </p>
+        </div>
+</section>
+
+      <!-- 07 · ANCIENT TEA -->
+      <section class="entry-section" id="section-07" aria-labelledby="heading-07">
+        <div class="section-header">
+          <span class="section-num">07</span>
+          <h2 class="section-title" id="heading-07">Ancient Tea</h2>
+        </div>
+
+        <div class="tea-panel">
+          <p class="tea-disclaimer">
+            Speculative reading — a provocative take. What the text says, what scholars argue, and what I’m speculating are marked as we go.
+          </p>
+          <p class="tea-body">
+            The text says in Genesis 1:29–30 that God assigns seed-bearing plants and fruit trees to humans and green plants to animals <em>le’okhlah</em> (“for food”) — and no flesh is named as food. Rashi on 1:29 reads this as an initial season: Adam was not permitted to kill and eat, and meat was permitted only to Noah's sons (Sanhedrin 59b). Genesis 1 builds creation around ordered categories, and this bloodless diet echoes Isaiah 11's vision. I’m speculating that closing Day 6 on a plant-based menu invites the reading that eating animals is framed as a later rupture rather than part of the <em>tov me’od</em> design. Test it against the text: read 1:29–30 beside 9:3 and the flood story's violence language (6:11–13). Which words mark the change from a world where no flesh is named as food to one where it is?
+          </p>
+        </div>
+      </section>
+
+      <!-- 08 · THE HUMAN CONNECTION -->
+      <section class="entry-section" id="section-08" aria-labelledby="heading-08">
+        <div class="section-header">
+          <span class="section-num">08</span>
+          <h2 class="section-title" id="heading-08">The Human Connection</h2>
+        </div>
+
+        <p>
+          In verse 28, human beings were told to rule and subdue the earth. Yet when Genesis 1 delivers its highest word of praise in verse 31, that accolade goes to the whole, not to humanity alone. “Very good” belongs to the whole web of sky, soil, plants, beasts, and people—a quiet reminder that no single species completes the picture on its own.
+        </p>
+      </section>
+
+      <!-- 09 · CONSIDER THIS -->
+      <section class="entry-section" id="section-09" aria-labelledby="heading-09">
+        <div class="section-header">
+          <span class="section-num">09</span>
+          <h2 class="section-title" id="heading-09">Consider This</h2>
+        </div>
+
+        <ol class="questions-list">
+          <li class="question-item">
+            <span class="question-index">Q1</span>
+            <p class="question-text">
+              Why does the evaluation “very good” come only once the entire cosmic order and its food supply are in place?
+            </p>
+          </li>
+          <li class="question-item">
+            <span class="question-index">Q2</span>
+            <p class="question-text">
+              What changes in how we read the rest of Genesis if 1:29–30 is read as a world in which neither humans nor animals consume other living creatures?
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- 10 · FOLLOW THE EVIDENCE -->
+      <section class="entry-section" id="section-10" aria-labelledby="heading-10">
+        <div class="section-header">
+          <span class="section-num">10</span>
+          <h2 class="section-title" id="heading-10">Follow the Evidence</h2>
+        </div>
+
+        <div class="sources-grid">
+          <div class="source-card">
+            <span class="source-type">Biblical Cross-References &amp; Ancient Parallels</span>
+            <ul class="source-list">
+              <li>Genesis 2:1–3 — The seventh day and the sanctifying of cosmic rest following Day 6’s completion.</li>
+              <li>Genesis 9:1–4 — The post-flood covenant permitting animal meat while prohibiting the consumption of blood.</li>
+              <li>Isaiah 11:6–9 — Prophetic vision of non-predatory peace among animals.</li>
+              <li><em>Enuma Elish</em>, Tablets VI–VII — Babylonian creation epic: Tablet VI describes the building of the Esagila temple and the enthroning of Marduk, and Tablet VII gives Marduk’s fifty names — rather than ecological food allocation (see Benjamin R. Foster, <em>Before the Muses</em>, 3rd ed., CDL Press, 2005; Stephanie Dalley, <em>Myths from Mesopotamia</em>, Oxford University Press, 2000).</li>
+            </ul>
+          </div>
+
+          <div class="source-card">
+            <span class="source-type">Commentaries &amp; Verified Reference Editions</span>
+            <ul class="source-list">
+              <li><a href="https://www.sefaria.org/Genesis.1.29" target="_blank" rel="noopener">Sefaria — Genesis 1:29</a> — Hebrew text and English translation of the food grant; see also Rashi on Genesis 1:31 (<a href="https://www.sefaria.org/Rashi_on_Genesis.1.31.1?lang=bi" target="_blank" rel="noopener">Sefaria — Rashi on Genesis 1:31</a>) and <em>Genesis Rabbah</em> 9.</li>
+              <li><a href="https://netbible.org/bible/Genesis+1" target="_blank" rel="noopener">NET Bible — Genesis 1</a> — Translator notes on <em>hinneh</em>, <em>nefesh chayah</em>, and <em>yom hashishi</em>.</li>
+              <li><a href="https://www.bibleodyssey.org/articles/the-first-creation/" target="_blank" rel="noopener">Bible Odyssey — The First Creation</a> — Society of Biblical Literature essay on Genesis 1:1–2:3 as the ordering of a chaotic cosmos.</li>
+              <li><a href="https://www.bibleodyssey.org/articles/the-primeval-history/" target="_blank" rel="noopener">Bible Odyssey — The Primeval History</a> — Society of Biblical Literature essay on the composition of Genesis 1–11, including the priestly hand behind Genesis 1.</li>
+              <li>Nahum M. Sarna, <em>The JPS Torah Commentary: Genesis</em> (Jewish Publication Society, 1989); Claus Westermann, <em>Genesis 1–11</em> (Augsburg Publishing House, 1984).</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="archive-footer">
+      <p class="footer-colophon">The Ancient Texts · Genesis · Entry 1_009</p>
+      <nav class="footer-nav" aria-label="Entry Navigation">
+        <a class="footer-ctrl" href="genesis-1_008.html">
+          <span class="footer-ctrl-dir">Previous</span>
+          <span class="footer-ctrl-title">The Creation of Humanity</span>
+        </a>
+        <a class="footer-ctrl" href="library.html">
+          <span class="footer-ctrl-dir">Back to Library</span>
+          <span class="footer-ctrl-title">Genesis</span>
+        </a>
+        <a class="footer-ctrl" href="library.html">
+          <span class="footer-ctrl-dir">Next</span>
+          <span class="footer-ctrl-title">The Library — keep reading</span>
+        </a>
+      </nav>
+    </footer>
+  </div>
+
+  <script>
+    const HEBREW_TERMS = {
+      natatti: {
+        he: `נָתַתִּי`,
+        tr: `natatti`,
+        gloss: `“I give / have given”`,
+        badge: `Gen 1:29 · Strong’s H5414`,
+        parse: `Qal perfect, 1st person common singular from the root <em>natan</em> (“to give, grant, bestow”).`,
+        desc: `A formal, performative verb. Here it pairs with <em>hinneh</em> (“look”) to establish food as a binding divine allotment immediately following the blessing of v. 28.`
+      },
+      zorea: {
+        he: `זֹרֵעַ זֶרַע`,
+        tr: `zorea zera`,
+        gloss: `“bearing seed”`,
+        badge: `Gen 1:29 · Strong’s H2232 + H2233`,
+        parse: `Qal active participle masculine singular (<em>zorea</em>) paired with its cognate noun (<em>zera</em>, “seed”) from the root <em>zara</em> (“to sow, scatter seed”).`,
+        desc: `Echoes Day 3 (Gen 1:11–12) — there the Hiphil <em>mazria’</em>, here the Qal <em>zorea’</em> — tying human sustenance directly to self-propagating flora. The pairing emphasizes renewable abundance.`
+      },
+      leokhlah: {
+        he: `לְאָכְלָה`,
+        tr: `le’okhlah`,
+        gloss: `“for food / for eating”`,
+        badge: `Gen 1:29–30 · Strong’s H402`,
+        parse: `Preposition <em>le-</em> (“for, as”) prefixed to the feminine noun <em>okhlah</em> (“food, nourishment”), from the root <em>akhal</em> (“to eat”).`,
+        desc: `Used twice—once for humanity in v. 29 and once for land and sky creatures in v. 30—creating an exact structural parallel that places both human and animal sustenance under the same plant-based charter.`
+      },
+      nefesh: {
+        he: `נֶפֶשׁ חַיָּה`,
+        tr: `nefesh chayah`,
+        gloss: `“living breath-creature”`,
+        badge: `Gen 1:30 · Strong’s H5315 + H2416`,
+        parse: `Feminine singular noun <em>nefesh</em> (“throat, breath, life, creature”) modified by the feminine singular adjective <em>chayah</em> (“living, alive”).`,
+        desc: `Applied earlier to sea and land creatures (vv. 20–21, 24) and later to humanity (Gen 2:7). In v. 30 it identifies the recipients — animals as breathing, animated beings — for whom green plants are supplied.`
+      },
+      yereq: {
+        he: `יֶרֶק עֵשֶׂב`,
+        tr: `yereq esev`,
+        gloss: `“green plant / foliage”`,
+        badge: `Gen 1:30 · Strong’s H3418 + H6212`,
+        parse: `Construct phrase combining masculine noun <em>yereq</em> (“greenness, verdure”) with masculine noun <em>esev</em> (“herb, plant, grass”).`,
+        desc: `The broad leafy forage and grasses given to animals, set against the harvested “seed-bearing plants and fruit” assigned to humans in v. 29. (Both verses use <em>esev</em>, so the division is not a clean one.)`
+      },
+      tovmeod: {
+        he: `טוֹב מְאֹד`,
+        tr: `tov me’od`,
+        gloss: `“very good”`,
+        badge: `Gen 1:31 · Strong’s H2896 + H3966`,
+        parse: `Masculine singular adjective <em>tov</em> (“good, fitting, harmonious”) intensified by the adverb <em>me’od</em> (“exceedingly, abundantly, very”).`,
+        desc: `Appears only once in Genesis 1, replacing the standard <em>ki-tov</em> refrain after God inspects “all that he had made.” It judges the whole rather than any single creature in isolation.`
+      },
+      hashishi: {
+        he: `יוֹם הַשִּׁשִּׁי`,
+        tr: `yom hashishi`,
+        gloss: `“the sixth day”`,
+        badge: `Gen 1:31 · Strong’s H3117 + H8345`,
+        parse: `Masculine singular noun <em>yom</em> (“day”) paired with the definite article <em>ha-</em> and ordinal adjective <em>shishi</em> (“sixth”).`,
+        desc: `Unlike Days 1–5, where the ordinal has no article (anarthrous), Day 6 introduces <em>ha-</em> (“the sixth”), marking the climax of the workweek on the threshold of the seventh day.`
+      }
+    };
+
+    const PROVISION_ZONES = {
+      humanity: {
+        kicker: `Genesis 1:29 · Human Domain`,
+        heading: `Seed Crops & Orchard Fruit`,
+        grant: `Granted: Seed-bearing plants (esev zorea zera) & seed-bearing fruit trees`,
+        body: `The verse assigns humanity seed-bearing plants and trees whose fruit has seed — the renewable, harvested portions of plants.`
+      },
+      animals: {
+        kicker: `Genesis 1:30 · Wild Beasts, Birds & Crawlers`,
+        heading: `Green Forage & Foliage`,
+        grant: `Granted: Every green plant (kol-yereq esev)`,
+        body: `Wild beasts, birds of the sky, and crawling creatures receive leafy greenery and grasses — green forage, distinct from the cultivated grains and tree fruits given to humans.`
+      },
+      withheld: {
+        kicker: `Genesis 1:29–30 · Not in the Grant`,
+        heading: `Living Flesh — Not in the Grant`,
+        grant: `Not granted: animal flesh appears in neither food list`,
+        body: `Neither list names animal flesh as food: the creatures described as having living breath (nefesh chayah) receive plants, not meat. Permission to eat animals enters the narrative only after the flood in Genesis 9:3.`
+      }
+    };
+
+    const CREATION_DAYS = {
+      1: `<strong>Day 1 (Gen 1:4):</strong> Light is separated from darkness, and God evaluates the light specifically as “good” (<em>ki-tov</em>).`,
+      2: `<strong>Day 2 (Gen 1:6–8):</strong> The expanse separates upper and lower waters. Uniquely, no “good” formula appears on Day 2 — Rashi on 1:7 reads the waters’ gathering as left incomplete until Day 3.`,
+      3: `<strong>Day 3 (Gen 1:10, 12):</strong> Dry land and seas appear (“good”), followed by sprouting vegetation (“good”) — a double affirmation Rashi on 1:7 reads as compensating for Day 2.`,
+      4: `<strong>Day 4 (Gen 1:18):</strong> The greater light, the lesser light, and the stars are set in the expanse to govern day and night, concluding with “that it was good.”`,
+      5: `<strong>Day 5 (Gen 1:21):</strong> Sea creatures and winged birds fill the waters and sky, each blessed to multiply after the “good” verdict.`,
+      6: `<strong>Day 6 (Gen 1:25, 31):</strong> After land animals receive “good” (v. 25), humanity is blessed and assigned plants alongside the beasts. Only then does v. 31 pronounce the entire integrated system “very good” and mark <em>yom hashishi</em> (“the sixth day”) with a definite article.`
+    };
+
+    function selectHebrewTerm(key) {
+      const term = HEBREW_TERMS[key];
+      if (!term) return;
+
+      const keys = Object.keys(HEBREW_TERMS);
+      for (let i = 0; i < keys.length; i += 1) {
+        const k = keys[i];
+        const btn = document.getElementById(`chip-${k}`);
+        if (btn) btn.setAttribute('aria-pressed', k === key ? 'true' : 'false');
+      }
+
+      const titleEl = document.getElementById('insp-title');
+      const badgeEl = document.getElementById('insp-badge');
+      const parseEl = document.getElementById('insp-parse');
+      const descEl = document.getElementById('insp-desc');
+
+      if (titleEl) {
+        titleEl.innerHTML = `<span class="he-inline" lang="he" dir="rtl">${term.he}</span> (${term.tr}) — ${term.gloss}`;
+      }
+      if (badgeEl) badgeEl.textContent = term.badge;
+      if (parseEl) parseEl.innerHTML = term.parse;
+      if (descEl) descEl.textContent = term.desc;
+    }
+
+    function setSyntaxMode(mode) {
+      const btnStd = document.getElementById('btn-mode-standard');
+      const btnSyn = document.getElementById('btn-mode-syntax');
+      const callout = document.getElementById('syntax-callout-panel');
+      const isSyntax = mode === 'syntax';
+
+      if (btnStd) btnStd.setAttribute('aria-pressed', isSyntax ? 'false' : 'true');
+      if (btnSyn) btnSyn.setAttribute('aria-pressed', isSyntax ? 'true' : 'false');
+      if (callout) callout.hidden = !isSyntax;
+    }
+
+    function selectProvisionZone(zoneKey) {
+      const zone = PROVISION_ZONES[zoneKey];
+      if (!zone) return;
+
+      const zoneKeys = ['humanity', 'animals', 'withheld'];
+      for (let i = 0; i < zoneKeys.length; i += 1) {
+        const k = zoneKeys[i];
+        const btn = document.getElementById(`zone-btn-${k}`);
+        const svgGroup = document.getElementById(`svg-zone-${k}`);
+        const active = k === zoneKey;
+
+        if (btn) btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        if (svgGroup) {
+          const rect = svgGroup.querySelector('rect');
+          if (rect) {
+            rect.setAttribute('stroke', active ? 'var(--primary)' : 'var(--outline-variant)');
+            rect.setAttribute('stroke-width', active ? '2' : '1.2');
+            rect.setAttribute('fill', active ? 'var(--primary-container)' : 'var(--surface-container-low)');
+          }
+        }
+      }
+
+      const kickerEl = document.getElementById('prov-kicker');
+      const headingEl = document.getElementById('prov-heading');
+      const grantEl = document.getElementById('prov-grant');
+      const bodyEl = document.getElementById('prov-body');
+
+      if (kickerEl) kickerEl.textContent = zone.kicker;
+      if (headingEl) headingEl.textContent = zone.heading;
+      if (grantEl) grantEl.textContent = zone.grant;
+      if (bodyEl) bodyEl.textContent = zone.body;
+    }
+
+    function selectCreationDay(dayNum) {
+      const note = CREATION_DAYS[dayNum];
+      if (!note) return;
+
+      for (let d = 1; d <= 6; d += 1) {
+        const btn = document.getElementById(`day-btn-${d}`);
+        if (btn) btn.setAttribute('aria-pressed', d === dayNum ? 'true' : 'false');
+      }
+
+      const readout = document.getElementById('cadence-readout');
+      if (readout) readout.innerHTML = note;
+    }
+
+    function toggleMobileContents() {
+      const list = document.getElementById('contents-nav-list');
+      const btn = document.getElementById('contents-toggle-btn');
+      if (!list || !btn) return;
+
+      const collapsed = list.classList.toggle('is-collapsed');
+      btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      btn.textContent = collapsed ? 'Show List' : 'Hide List';
+    }
+
+    (function initArchiveInteractions() {
+      const svgNodes = document.querySelectorAll('.zone-node');
+      for (let i = 0; i < svgNodes.length; i += 1) {
+        svgNodes[i].addEventListener('keydown', function (evt) {
+          if (evt.key === 'Enter' || evt.key === ' ') {
+            evt.preventDefault();
+            const id = this.id.replace('svg-zone-', '');
+            selectProvisionZone(id);
+          }
+        });
+      }
+
+      if ('IntersectionObserver' in window) {
+        const sections = document.querySelectorAll('.entry-section');
+        const links = document.querySelectorAll('.contents-link');
+        const observer = new IntersectionObserver(function (entries) {
+          for (let i = 0; i < entries.length; i += 1) {
+            if (entries[i].isIntersecting) {
+              const targetId = entries[i].target.id;
+              for (let j = 0; j < links.length; j += 1) {
+                const href = links[j].getAttribute('href');
+                if (href === `#${targetId}`) {
+                  links[j].classList.add('is-active');
+                } else {
+                  links[j].classList.remove('is-active');
+                }
+              }
+            }
+          }
+        }, { rootMargin: '-20% 0px -65% 0px', threshold: 0.05 });
+
+        for (let i = 0; i < sections.length; i += 1) {
+          observer.observe(sections[i]);
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

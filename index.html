@@ -1,0 +1,1899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="maison">
+  <title>The Ancient Texts — A Digital Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Lato:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces (Design System: #171717 & #292725) */
+      --background: #171717;
+      --surface-container-low: #1f1d1b;
+      --surface-container: #292725;
+      --surface-container-high: #34312e;
+
+      /* Typography colors (Design System: #F4F0E8 & #D8CCB6) */
+      --on-surface: #F4F0E8;
+      --on-surface-variant: #D8CCB6;
+
+      /* Rules & borders (hairlines only, never text) */
+      --outline: rgba(176, 138, 80, 0.45);
+      --outline-strong: rgba(176, 138, 80, 0.78);
+      --outline-variant: rgba(216, 204, 182, 0.16);
+
+      /* Accents (Design System: #B08A50 antique gold) */
+      --primary: #B08A50;
+      --on-primary: #171717;
+      --primary-container: #2e261b;
+      --on-primary-container: #F4F0E8;
+      --secondary: #A69A86;
+      --tertiary: #C8A670;
+
+      /* Semantic */
+      --positive: #85A382;
+      --warning: #C89B5B;
+      --error: #D97E73;
+      --on-error: #171717;
+      --focus: #B08A50;
+
+      /* Data / archival series tokens */
+      --data-1: #B08A50;
+      --data-2: #F4F0E8;
+      --data-3: #D8CCB6;
+      --data-4: #8E7F6B;
+      --data-context: #6E6559;
+
+      /* Fonts */
+      --font-headline: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Lato', sans-serif;
+      --font-label: 'Lato', sans-serif;
+
+      /* Shape */
+      --rounded: 2px;
+      --rounded-lg: 4px;
+      --rounded-full: 9999px;
+
+      /* Archival effects & manuscript texture */
+      --hairline: 1px solid var(--outline);
+      --hairline-soft: 1px solid var(--outline-variant);
+      --hairline-gold: 1px solid var(--outline-strong);
+      --gold-wash: radial-gradient(ellipse at 50% 0%, rgba(176, 138, 80, 0.10), transparent 62%);
+      --paper-grain: repeating-linear-gradient(
+        0deg,
+        rgba(244, 240, 232, 0.014) 0px,
+        rgba(244, 240, 232, 0.014) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      --panel-highlight: inset 0 1px 0 rgba(244, 240, 232, 0.05);
+      --tracking-mast: 0.34em;
+      --tracking-label: 0.20em;
+      --tracking-button: 0.16em;
+
+      /* Type scale (Narrative, stepped up slightly for Cormorant Garamond x-height) */
+      --display-size: clamp(2.85rem, 1.8rem + 4.2vw, 4.75rem);
+      --headline-size: clamp(1.95rem, 1.35rem + 2vw, 2.75rem);
+      --subhead-size: clamp(1.3rem, 1.12rem + 0.6vw, 1.625rem);
+      --body-size: clamp(1rem, 0.96rem + 0.22vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 140ms;
+      --dur-short: 240ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-image: var(--gold-wash), var(--paper-grain);
+      background-attachment: scroll;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Layout shell */
+    .archive-shell {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      display: grid;
+      gap: var(--space-3xl);
+    }
+
+    .archive-main {
+      display: grid;
+      gap: var(--space-3xl);
+    }
+
+    .archive-shell * {
+      min-width: 0;
+    }
+
+    /* Top archival bar */
+    .masthead-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline-soft);
+    }
+
+    .archive-code {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--tracking-label);
+      text-transform: uppercase;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .masthead-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--tracking-label);
+      text-transform: uppercase;
+      border-bottom: 1px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-link:hover {
+      color: var(--on-surface);
+      border-bottom-color: var(--primary);
+    }
+
+    /* Hero / Title page */
+    .hero-folio {
+      padding: var(--space-2xl) 0 var(--space-xl);
+      text-align: center;
+      border-bottom: var(--hairline);
+      position: relative;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--tracking-mast);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: var(--space-md);
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--display-size);
+      line-height: 1.04;
+      letter-spacing: 0.015em;
+      color: var(--on-surface);
+      margin: 0 auto;
+      max-width: 18ch;
+    }
+
+    .hero-subline {
+      margin: var(--space-md) auto 0;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--tracking-label);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .hero-rule {
+      width: 4.5rem;
+      height: 1px;
+      background-color: var(--primary);
+      margin: var(--space-lg) auto;
+      border: 0;
+    }
+
+    .hero-lede {
+      margin: 0 auto;
+      max-width: 58ch;
+      font-weight: 300;
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.7;
+      color: var(--on-surface-variant);
+    }
+
+    .hero-actions {
+      margin-top: var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-md);
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0.75rem 1.5rem;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: var(--tracking-button);
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: var(--rounded);
+      transition:
+        background-color var(--dur-short) var(--ease-out),
+        color var(--dur-short) var(--ease-out),
+        border-color var(--dur-short) var(--ease-out),
+        transform var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--tertiary);
+      border-color: var(--tertiary);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      border: var(--hairline-gold);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-surface);
+    }
+
+    .btn-secondary:active {
+      transform: translateY(1px);
+    }
+
+    .hero-colophon-strip {
+      margin-top: var(--space-2xl);
+      padding-top: var(--space-lg);
+      border-top: var(--hairline-soft);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+      text-align: center;
+    }
+
+    .strip-item {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .strip-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--tracking-label);
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+
+    .strip-value {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--on-surface);
+      line-height: 1.25;
+    }
+
+    /* Section headers */
+    .section-block {
+      display: grid;
+      gap: var(--space-xl);
+    }
+
+    .section-head {
+      display: grid;
+      gap: var(--space-sm);
+      max-width: 65ch;
+    }
+
+    .section-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--tracking-label);
+      text-transform: uppercase;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      color: var(--on-surface);
+    }
+
+    .section-intro {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-weight: 300;
+      line-height: 1.68;
+    }
+
+    /* Two Entry Paths Grid */
+    .paths-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .path-card-wrapper {
+      container-type: inline-size;
+    }
+
+    .path-card {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-lg);
+      background-color: var(--surface-container);
+      border: var(--hairline-soft);
+      border-top: 2px solid var(--primary);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded);
+      padding: var(--space-xl) var(--space-lg);
+      transition:
+        background-color var(--dur-short) var(--ease-out),
+        border-color var(--dur-short) var(--ease-out);
+    }
+
+    .path-card.is-active {
+      background-color: var(--surface-container-high);
+      border-color: var(--outline);
+      border-top-color: var(--primary);
+    }
+
+    .path-top {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .path-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .path-ref {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--tracking-label);
+      text-transform: uppercase;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .path-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      padding: 0.2rem 0.55rem;
+      border: var(--hairline);
+      border-radius: var(--rounded);
+    }
+
+    .path-title {
+      margin: var(--space-xs) 0 0;
+      font-family: var(--font-headline);
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.2rem);
+      font-weight: 500;
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+
+    .path-subtitle {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--tertiary);
+    }
+
+    .path-desc {
+      margin: var(--space-sm) 0 0;
+      color: var(--on-surface-variant);
+      line-height: 1.65;
+    }
+
+    .path-specs {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-top: var(--hairline-soft);
+    }
+
+    .path-specs li {
+      display: grid;
+      grid-template-columns: 7.5rem minmax(0, 1fr);
+      gap: var(--space-sm);
+      padding: var(--space-sm) 0;
+      border-bottom: var(--hairline-soft);
+      font-size: 0.9375rem;
+    }
+
+    @container (max-width: 360px) {
+      .path-specs li {
+        grid-template-columns: 1fr;
+        gap: var(--space-xs);
+      }
+    }
+
+    .spec-key {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      padding-top: 0.15rem;
+    }
+
+    .spec-val {
+      color: var(--on-surface);
+    }
+
+    .path-action-btn {
+      width: 100%;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.7rem 1rem;
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: var(--tracking-button);
+      text-transform: uppercase;
+      transition:
+        background-color var(--dur-short) var(--ease-out),
+        color var(--dur-short) var(--ease-out),
+        border-color var(--dur-short) var(--ease-out);
+    }
+
+    .path-action-btn:hover {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    .path-card.is-active .path-action-btn {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Path Trail Inspector (inline detail panel) */
+    .trail-inspector {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-xl) var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .inspector-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline-soft);
+    }
+
+    .inspector-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--tracking-label);
+      text-transform: uppercase;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .inspector-title {
+      margin: var(--space-xs) 0 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .inspector-note {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    .inspector-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .inspector-tile {
+      background-color: var(--surface-container);
+      border: var(--hairline-soft);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+
+    .tile-code {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .tile-heading {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      line-height: 1.2;
+    }
+
+    .tile-body {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+    }
+
+    /* Section 02: Epistemic Framework (4 Layers) */
+    .epistemic-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .lens-tabs {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .lens-btn {
+      min-height: 52px;
+      width: 100%;
+      text-align: left;
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--hairline-soft);
+      border-left: 2px solid transparent;
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition:
+        background-color var(--dur-short) var(--ease-out),
+        border-color var(--dur-short) var(--ease-out),
+        color var(--dur-short) var(--ease-out);
+    }
+
+    .lens-btn:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .lens-btn.is-active {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+      border-left: 3px solid var(--primary);
+      color: var(--on-surface);
+    }
+
+    .lens-btn-meta {
+      display: grid;
+      gap: 0.15rem;
+    }
+
+    .lens-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .lens-name {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-weight: 500;
+      line-height: 1.15;
+    }
+
+    .lens-detail-panel {
+      background-color: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded);
+      padding: var(--space-xl) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .lens-detail-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--tracking-label);
+      text-transform: uppercase;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .lens-detail-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: clamp(1.5rem, 1.25rem + 0.8vw, 1.95rem);
+      font-weight: 500;
+      color: var(--on-surface);
+      line-height: 1.15;
+    }
+
+    .lens-detail-body {
+      margin: 0;
+      color: var(--on-surface-variant);
+      line-height: 1.68;
+    }
+
+    .lens-rules-box {
+      padding-top: var(--space-md);
+      border-top: var(--hairline-soft);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .lens-rule-row {
+      display: grid;
+      grid-template-columns: 7.5rem minmax(0, 1fr);
+      gap: var(--space-sm);
+      font-size: 0.9375rem;
+    }
+
+    /* Section 03: 10-Part Installment Blueprint */
+    .blueprint-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline-soft);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .filter-btn,
+    .toggle-all-btn {
+      min-height: 44px;
+      padding: 0.5rem 0.95rem;
+      background-color: transparent;
+      color: var(--on-surface-variant);
+      border: var(--hairline-soft);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition:
+        background-color var(--dur-micro) var(--ease-out),
+        color var(--dur-micro) var(--ease-out),
+        border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .filter-btn:hover,
+    .toggle-all-btn:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+
+    .filter-btn.is-active {
+      background-color: var(--primary-container);
+      color: var(--on-surface);
+      border-color: var(--primary);
+    }
+
+    .installment-list {
+      display: grid;
+      gap: 0;
+      border-top: var(--hairline);
+    }
+
+    .installment-item {
+      border-bottom: var(--hairline-soft);
+    }
+
+    .installment-item.is-hidden {
+      display: none;
+    }
+
+    .installment-trigger {
+      width: 100%;
+      min-height: 56px;
+      padding: var(--space-md) var(--space-sm);
+      background: transparent;
+      border: 0;
+      color: var(--on-surface);
+      display: grid;
+      grid-template-columns: 3.25rem minmax(0, 1fr) auto;
+      align-items: center;
+      gap: var(--space-md);
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .installment-trigger:hover {
+      background-color: var(--surface-container-low);
+    }
+
+    .item-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.16em;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .item-head-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-xs) var(--space-md);
+    }
+
+    .item-title {
+      font-family: var(--font-headline);
+      font-size: 1.45rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      line-height: 1.2;
+    }
+
+    .item-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+
+    .item-chevron {
+      color: var(--primary);
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+
+    .installment-trigger[aria-expanded="true"] .item-chevron {
+      transform: rotate(180deg);
+    }
+
+    .installment-panel {
+      padding: 0 var(--space-sm) var(--space-lg) 4.25rem;
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .installment-panel[hidden] {
+      display: none;
+    }
+
+    .panel-copy {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      line-height: 1.65;
+    }
+
+    /* Reading 4-stack schematic inside Section 01 */
+    .reading-stack {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .stack-layer {
+      background-color: var(--surface-container);
+      border: var(--hairline-soft);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .stack-step {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .stack-label {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      color: var(--on-surface);
+    }
+
+    .stack-note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Footer */
+    .archive-footer {
+      padding-top: var(--space-xl);
+      border-top: var(--hairline);
+      display: grid;
+      gap: var(--space-md);
+      text-align: center;
+    }
+
+    .footer-title {
+      font-family: var(--font-headline);
+      font-size: 1.4rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .footer-meta {
+      margin: 0 auto;
+      max-width: 62ch;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      font-weight: 300;
+    }
+
+    .footer-sources {
+      margin: 0;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+
+    /* Responsive mobile rules */
+    @media (max-width: 640px) {
+      .archive-shell {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-2xl);
+      }
+
+      .hero-folio {
+        padding: var(--space-xl) 0 var(--space-lg);
+      }
+
+      .hero-colophon-strip {
+        grid-template-columns: 1fr;
+        gap: var(--space-md);
+        text-align: left;
+      }
+
+      .epistemic-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .lens-rule-row {
+        grid-template-columns: 1fr;
+        gap: var(--space-xs);
+      }
+
+      .installment-trigger {
+        grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+        gap: var(--space-sm);
+        padding: var(--space-md) 0;
+      }
+
+      .installment-panel {
+        padding: 0 0 var(--space-lg) 0;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  
+    /* How to Use (collapsed explanatory matter) */
+    .how-to-use {
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      overflow: hidden;
+    }
+    .how-to-use-trigger {
+      width: 100%;
+      min-height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background: transparent;
+      border: none;
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+    }
+    .how-to-use-trigger:hover {
+      background-color: var(--surface-container);
+    }
+    .how-to-use-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--tracking-label);
+      text-transform: uppercase;
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .how-to-use-title {
+      margin: 0.15rem 0 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+    }
+    .how-to-use-panel {
+      padding: 0 var(--space-lg) var(--space-xl);
+      border-top: var(--hairline-soft);
+      display: grid;
+      gap: var(--space-3xl);
+    }
+    .how-to-use-panel[hidden] {
+      display: none;
+    }
+    .hero-note a:hover {
+      text-decoration: underline;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="archive-shell">
+    <header>
+      <div class="masthead-bar">
+        <span class="archive-code">Archive · MS-00 · Nov 2026</span>
+        <nav class="masthead-nav" aria-label="Archive sections">
+          <a class="nav-link" href="#paths">Entry Paths</a>
+          <a class="nav-link" href="#method">Method</a>
+          <a class="nav-link" href="#format">Journal Format</a>
+        </nav>
+      </div>
+
+      <section class="hero-folio" aria-labelledby="archive-title">
+        <span class="hero-kicker">A Digital Archive</span>
+        <h1 id="archive-title" class="hero-title">The Ancient Texts</h1>
+        <p class="hero-subline">A Scholarly Learning Series · Revised Two-Path Edition</p>
+        <hr class="hero-rule" aria-hidden="true">
+        <p class="hero-lede">
+          An intimate, evidence-led anthology exploring the biblical corpus inside its historical, linguistic, political, and literary worlds—curated as an enduring multi-generational resource for independent inquiry.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="genesis-1_001.html">
+            <span>Begin with Genesis 1:1</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/>
+            </svg>
+          </a>
+          <a class="btn-secondary" href="library.html">
+            <span>Browse the Library</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/>
+            </svg>
+          </a>
+        </div>
+        <p class="hero-note" style="margin-top:1rem;font-size:0.9rem;color:var(--on-surface-variant);">
+          Prefer a path? Scroll down to choose Book Order Path or Ancient Tea, or open <a href="#how-to-use" style="color:var(--primary);">How to Use</a>.
+        </p>
+
+        <div class="hero-colophon-strip" aria-label="Archive overview metrics">
+          <div class="strip-item">
+            <span class="strip-label">Collection Trails</span>
+            <span class="strip-value">2 Curated Entry Paths</span>
+          </div>
+          <div class="strip-item">
+            <span class="strip-label">Textual Witnesses</span>
+            <span class="strip-value">Hebrew · Translit · KJV · OEB</span>
+          </div>
+          <div class="strip-item">
+            <span class="strip-label">Journal Blueprint</span>
+            <span class="strip-value">10 Numbered Sections</span>
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <main class="archive-main">
+      <!-- SECTION 01: TWO ENTRY PATHS -->
+      <section id="paths" class="section-block" aria-labelledby="paths-heading">
+        <div class="section-head">
+          <span class="section-num">01 · Collection Entry Paths</span>
+          <h2 id="paths-heading" class="section-title">Two Ways Into the Archive</h2>
+          <p class="section-intro">
+            Enter through the sequential canonical sequence or follow the standalone trail of surprising historical realities. Select either path to inspect its structure, reading layers, and scope.
+          </p>
+        </div>
+
+        <div class="paths-grid">
+          <div class="path-card-wrapper">
+            <article id="card-book-order" class="path-card is-active">
+              <div class="path-top">
+                <div class="path-meta-row">
+                  <span class="path-ref">Path 01 · ARC-CANON</span>
+                  <span class="path-badge">Primary Trail</span>
+                </div>
+                <h3 class="path-title">Book Order Path</h3>
+                <p class="path-subtitle">Genesis &rarr; Revelation</p>
+                <p class="path-desc">
+                  Read the anthology in canonical sequence while situating each passage inside its ancient Near Eastern, Second Temple Jewish, and Mediterranean environments.
+                </p>
+              </div>
+
+              <ul class="path-specs">
+                <li>
+                  <span class="spec-key">Sequence</span>
+                  <span class="spec-val">Canonical book order, chapter by chapter</span>
+                </li>
+                <li>
+                  <span class="spec-key">Text Stack</span>
+                  <span class="spec-val">Original language, transliteration, KJV, and OEB — with a literal rendering wherever the translation choice is the lesson</span>
+                </li>
+                <li>
+                  <span class="spec-key">Scope</span>
+                  <span class="spec-val">Hebrew Bible in book order, with Apocrypha, Pseudepigrapha &amp; Nag Hammadi notes added as entries are completed</span>
+                </li>
+              </ul>
+
+              <button
+                type="button"
+                id="btn-path-book-order"
+                class="path-action-btn"
+                aria-pressed="true"
+                onclick="selectEntryPath('book-order')"
+              >
+                <span>Inspect Book Order Trail</span>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/>
+                </svg>
+              </button>
+            </article>
+          </div>
+
+          <div class="path-card-wrapper">
+            <article id="card-ancient-tea" class="path-card">
+              <div class="path-top">
+                <div class="path-meta-row">
+                  <span class="path-ref">Path 02 · Ancient Tea</span>
+                  <span class="path-badge">Standalone Trail</span>
+                </div>
+                <h3 class="path-title">Ancient Tea Path</h3>
+                <p class="path-subtitle">Surprising, Human &amp; Historically Grounded</p>
+                <p class="path-desc">
+                  A self-contained trail highlighting concrete ancient details that feel strange, bodily, dramatic, or unexpectedly modern—told with conversational candor and scholarly care.
+                </p>
+              </div>
+
+              <ul class="path-specs">
+                <li>
+                  <span class="spec-key">Format</span>
+                  <span class="spec-val">Standalone 80–150 word scholarly dispatches</span>
+                </li>
+                <li>
+                  <span class="spec-key">Guardrail</span>
+                  <span class="spec-val">Speculation explicitly separated from evidence</span>
+                </li>
+              </ul>
+
+              <button
+                type="button"
+                id="btn-path-ancient-tea"
+                class="path-action-btn"
+                aria-pressed="false"
+                onclick="selectEntryPath('ancient-tea')"
+              >
+                <span>Inspect Ancient Tea Trail</span>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/>
+                </svg>
+              </button>
+            </article>
+          </div>
+        </div>
+
+        <!-- Inline Trail Inspector -->
+        <div id="trail-inspector" class="trail-inspector" aria-live="polite">
+          <div class="inspector-header">
+            <div>
+              <span id="inspector-kicker" class="inspector-kicker">Active Trail · Path 01 · Book Order Path</span>
+              <h3 id="inspector-title" class="inspector-title">Canonical Sequence With Comparative Context</h3>
+            </div>
+            <p id="inspector-note" class="inspector-note">
+              Designed for readers moving sequentially through the anthology without assuming theological training or a single religious default.
+            </p>
+          </div>
+          <div id="inspector-grid" class="inspector-grid"></div>
+        </div>
+      </section>
+
+      <!-- HOW TO USE (collapsed) -->
+      <section id="how-to-use" class="section-block" aria-labelledby="how-to-use-heading">
+        <div class="how-to-use">
+          <button type="button" class="how-to-use-trigger" aria-expanded="false" aria-controls="how-to-use-panel" onclick="toggleHowToUse(this)">
+            <span>
+              <span class="how-to-use-kicker">Orientation</span>
+              <h2 id="how-to-use-heading" class="how-to-use-title">How to Use This Archive</h2>
+            </span>
+            <svg class="item-chevron" width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/>
+            </svg>
+          </button>
+          <div id="how-to-use-panel" class="how-to-use-panel" hidden>
+      <!-- SECTION 02: EPISTEMIC FRAMEWORK -->
+      <section id="method" class="section-block" aria-labelledby="method-heading">
+        <div class="section-head">
+          <span class="section-num">02 · Scholarly Stance &amp; Method</span>
+          <h2 id="method-heading" class="section-title">Context Over Dogma, Language Over Assumption</h2>
+          <p class="section-intro">
+            This is not a devotion or apologetics project. Every installment refuses to shield the text from its own historical complexity, separating four distinct layers of knowledge so readers can think independently.
+          </p>
+        </div>
+
+        <div class="epistemic-layout">
+          <div class="lens-tabs" role="tablist" aria-label="Four epistemic layers">
+            <button
+              type="button"
+              role="tab"
+              id="lens-tab-1"
+              class="lens-btn is-active"
+              aria-selected="true"
+              onclick="selectLens(0)"
+            >
+              <span class="lens-btn-meta">
+                <span class="lens-num">Layer I</span>
+                <span class="lens-name">What the Text States</span>
+              </span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/>
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              id="lens-tab-2"
+              class="lens-btn"
+              aria-selected="false"
+              onclick="selectLens(1)"
+            >
+              <span class="lens-btn-meta">
+                <span class="lens-num">Layer II</span>
+                <span class="lens-name">Historical &amp; Archaeological Record</span>
+              </span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/>
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              id="lens-tab-3"
+              class="lens-btn"
+              aria-selected="false"
+              onclick="selectLens(2)"
+            >
+              <span class="lens-btn-meta">
+                <span class="lens-num">Layer III</span>
+                <span class="lens-name">Scholarly Inference &amp; Debate</span>
+              </span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/>
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              id="lens-tab-4"
+              class="lens-btn"
+              aria-selected="false"
+              onclick="selectLens(3)"
+            >
+              <span class="lens-btn-meta">
+                <span class="lens-num">Layer IV</span>
+                <span class="lens-name">Later Religious Tradition</span>
+              </span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/>
+              </svg>
+            </button>
+          </div>
+
+          <div id="lens-detail-panel" class="lens-detail-panel" role="tabpanel" aria-labelledby="lens-tab-1">
+            <span id="lens-detail-kicker" class="lens-detail-kicker">Layer I · Primary Witness</span>
+            <h3 id="lens-detail-title" class="lens-detail-title">What the Text Explicitly States</h3>
+            <p id="lens-detail-body" class="lens-detail-body">
+              Before any historical reconstruction or later theology enters the room, each lesson anchors on the literal wording across the original language, plain transliteration, King James Version (KJV), and Open English Bible (OEB).
+            </p>
+            <div class="lens-rules-box">
+              <div class="lens-rule-row">
+                <span class="spec-key">Standard</span>
+                <span id="lens-rule-standard" class="spec-val">Separate explicit textual claims from harmonizations added later.</span>
+              </div>
+              <div class="lens-rule-row">
+                <span class="spec-key">Boundary</span>
+                <span id="lens-rule-boundary" class="spec-val">Never assume later Christian readings as the default lens for the Hebrew Bible.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 03: 10-PART INSTALLMENT ANATOMY -->
+      <section id="format" class="section-block" aria-labelledby="format-heading">
+        <div class="section-head">
+          <span class="section-num">03 · Lesson Blueprint · Sections 01–10</span>
+          <h2 id="format-heading" class="section-title">Anatomy of a Journal Installment</h2>
+          <p class="section-intro">
+            Opening a lesson feels like opening a curated scholarly journal entry. Inspect any section below.
+          </p>
+        </div>
+
+        <div class="blueprint-toolbar">
+          <div class="filter-group" role="group" aria-label="Filter installment sections">
+            <button type="button" class="filter-btn is-active" onclick="filterSections('all', this)">All 10 Sections</button>
+            <button type="button" class="filter-btn" onclick="filterSections('evidence', this)">Text &amp; Evidence</button>
+            <button type="button" class="filter-btn" onclick="filterSections('inquiry', this)">Tea &amp; Inquiry</button>
+          </div>
+          <button type="button" id="toggle-all-btn" class="toggle-all-btn" onclick="toggleAllSections()">
+            Expand All Sections
+          </button>
+        </div>
+
+        <div id="installment-list" class="installment-list">
+          <!-- 01 -->
+          <div class="installment-item" data-group="evidence">
+            <button
+              type="button"
+              class="installment-trigger"
+              aria-expanded="true"
+              aria-controls="sec-panel-01"
+              onclick="toggleSection('sec-panel-01', this)"
+            >
+              <span class="item-num">01</span>
+              <span class="item-head-group">
+                <span class="item-title">The Reading</span>
+                <span class="item-tag">Primary Passage · 4-Tier Stack</span>
+              </span>
+              <svg class="item-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/>
+              </svg>
+            </button>
+            <div id="sec-panel-01" class="installment-panel">
+              <p class="panel-copy">
+                Book, chapter, and verse range presented in a disciplined four-part sequence, paired with an introductory note on approximate historical setting and composition period.
+              </p>
+              <div class="reading-stack" aria-label="Four-layer reading sequence">
+                <div class="stack-layer">
+                  <span class="stack-step">Step A</span>
+                  <span class="stack-label">Original Text</span>
+                  <span class="stack-note">Hebrew (or source script)</span>
+                </div>
+                <div class="stack-layer">
+                  <span class="stack-step">Step B</span>
+                  <span class="stack-label">Transliteration</span>
+                  <span class="stack-note">Clear, readable romanization</span>
+                </div>
+                <div class="stack-layer">
+                  <span class="stack-step">Step C</span>
+                  <span class="stack-label">OEB</span>
+                  <span class="stack-note">Primary modern English voice</span>
+                </div>
+                <div class="stack-layer">
+                  <span class="stack-step">Step D</span>
+                  <span class="stack-label">KJV</span>
+                  <span class="stack-note">Traditional literary cadence</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 02 -->
+          <div class="installment-item" data-group="evidence">
+            <button
+              type="button"
+              class="installment-trigger"
+              aria-expanded="false"
+              aria-controls="sec-panel-02"
+              onclick="toggleSection('sec-panel-02', this)"
+            >
+              <span class="item-num">02</span>
+              <span class="item-head-group">
+                <span class="item-title">Origins at a Glance</span>
+                <span class="item-tag">Scannable Fact Sheet</span>
+              </span>
+              <svg class="item-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/>
+              </svg>
+            </button>
+            <div id="sec-panel-02" class="installment-panel" hidden>
+              <p class="panel-copy">
+                Six concise fields—Who, What, When, Where, How, and Why—kept to one or two short lines each so readers can orient themselves in seconds.
+              </p>
+            </div>
+          </div>
+
+          <!-- 03 -->
+          <div class="installment-item" data-group="evidence">
+            <button
+              type="button"
+              class="installment-trigger"
+              aria-expanded="false"
+              aria-controls="sec-panel-03"
+              onclick="toggleSection('sec-panel-03', this)"
+            >
+              <span class="item-num">03</span>
+              <span class="item-head-group">
+                <span class="item-title">Set the Scene + Life in Their World</span>
+                <span class="item-tag">Cultural &amp; Political Reality</span>
+              </span>
+              <svg class="item-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/>
+              </svg>
+            </button>
+            <div id="sec-panel-03" class="installment-panel" hidden>
+              <p class="panel-copy">
+                Situates the passage inside everyday ancient realities—household structures, empire politics, honor norms, legal customs, and material constraints.
+              </p>
+            </div>
+          </div>
+
+          <!-- 04 -->
+          <div class="installment-item" data-group="evidence">
+            <button
+              type="button"
+              class="installment-trigger"
+              aria-expanded="false"
+              aria-controls="sec-panel-04"
+              onclick="toggleSection('sec-panel-04', this)"
+            >
+              <span class="item-num">04</span>
+              <span class="item-head-group">
+                <span class="item-title">The Historical Record</span>
+                <span class="item-tag">External Evidence &amp; Limits</span>
+              </span>
+              <svg class="item-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/>
+              </svg>
+            </button>
+            <div id="sec-panel-04" class="installment-panel" hidden>
+              <p class="panel-copy">
+                Examines archaeological, epigraphic, and extra-biblical evidence while explicitly stating both what external records establish and what they cannot prove.
+              </p>
+            </div>
+          </div>
+
+          <!-- 05 -->
+          <div class="installment-item" data-group="evidence">
+            <button
+              type="button"
+              class="installment-trigger"
+              aria-expanded="false"
+              aria-controls="sec-panel-05"
+              onclick="toggleSection('sec-panel-05', this)"
+            >
+              <span class="item-num">05</span>
+              <span class="item-head-group">
+                <span class="item-title">Language Under the Lens</span>
+                <span class="item-tag">Word of the Week</span>
+              </span>
+              <svg class="item-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/>
+              </svg>
+            </button>
+            <div id="sec-panel-05" class="installment-panel" hidden>
+              <p class="panel-copy">
+                Original spelling, plain transliteration, pronunciation, semantic range, translation divergences, and context constraints—using Strong’s numbers strictly as an introductory reference.
+              </p>
+            </div>
+          </div>
+
+          <!-- 06 -->
+          <div class="installment-item" data-group="inquiry">
+            <button
+              type="button"
+              class="installment-trigger"
+              aria-expanded="false"
+              aria-controls="sec-panel-06"
+              onclick="toggleSection('sec-panel-06', this)"
+            >
+              <span class="item-num">06</span>
+              <span class="item-head-group">
+                <span class="item-title">Read Between the Lines</span>
+                <span class="item-tag">Literary &amp; Interpretive Tension</span>
+              </span>
+              <svg class="item-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/>
+              </svg>
+            </button>
+            <div id="sec-panel-06" class="installment-panel" hidden>
+              <p class="panel-copy">
+                Highlights one overlooked textual detail, editorial seam, or literary tension that received traditions tend to smooth over.
+              </p>
+            </div>
+          </div>
+
+          <!-- 07 -->
+          <div class="installment-item" data-group="inquiry">
+            <button
+              type="button"
+              class="installment-trigger"
+              aria-expanded="false"
+              aria-controls="sec-panel-07"
+              onclick="toggleSection('sec-panel-07', this)"
+            >
+              <span class="item-num">07</span>
+              <span class="item-head-group">
+                <span class="item-title">Ancient Tea</span>
+                <span class="item-tag">80–150 Words · Path 02 Anchor</span>
+              </span>
+              <svg class="item-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/>
+              </svg>
+            </button>
+            <div id="sec-panel-07" class="installment-panel" hidden>
+              <p class="panel-copy">
+                One concrete, historically grounded detail that feels human, strange, bodily, dramatic, or slightly salacious—written in a conversational, slightly irreverent tone so it can stand alone on the Ancient Tea Path.
+              </p>
+            </div>
+          </div>
+
+          <!-- 08 -->
+          <div class="installment-item" data-group="inquiry">
+            <button
+              type="button"
+              class="installment-trigger"
+              aria-expanded="false"
+              aria-controls="sec-panel-08"
+              onclick="toggleSection('sec-panel-08', this)"
+            >
+              <span class="item-num">08</span>
+              <span class="item-head-group">
+                <span class="item-title">The Human Connection</span>
+                <span class="item-tag">Shared Experience</span>
+              </span>
+              <svg class="item-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/>
+              </svg>
+            </button>
+            <div id="sec-panel-08" class="installment-panel" hidden>
+              <p class="panel-copy">
+                One grounded, non-preachy observation connecting the anxieties, ambitions, or social pressures of the ancient world to recognizable human experience.
+              </p>
+            </div>
+          </div>
+
+          <!-- 09 -->
+          <div class="installment-item" data-group="inquiry">
+            <button
+              type="button"
+              class="installment-trigger"
+              aria-expanded="false"
+              aria-controls="sec-panel-09"
+              onclick="toggleSection('sec-panel-09', this)"
+            >
+              <span class="item-num">09</span>
+              <span class="item-head-group">
+                <span class="item-title">Consider This</span>
+                <span class="item-tag">Open Inquiry</span>
+              </span>
+              <svg class="item-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/>
+              </svg>
+            </button>
+            <div id="sec-panel-09" class="installment-panel" hidden>
+              <p class="panel-copy">
+                Closes the reading with one or two genuine questions designed to spark independent thought rather than steer the reader toward a predetermined conclusion.
+              </p>
+            </div>
+          </div>
+
+          <!-- 10 -->
+          <div class="installment-item" data-group="inquiry">
+            <button
+              type="button"
+              class="installment-trigger"
+              aria-expanded="false"
+              aria-controls="sec-panel-10"
+              onclick="toggleSection('sec-panel-10', this)"
+            >
+              <span class="item-num">10</span>
+              <span class="item-head-group">
+                <span class="item-title">Follow the Evidence</span>
+                <span class="item-tag">References &amp; Further Reading</span>
+              </span>
+              <svg class="item-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/>
+              </svg>
+            </button>
+            <div id="sec-panel-10" class="installment-panel" hidden>
+              <p class="panel-copy">
+                Provides 1–3 scholarly or primary references that open doors for further independent study.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+          </div>
+        </div>
+      </section>
+
+    <footer class="archive-footer">
+      <p class="footer-title">The Ancient Texts</p>
+      <p class="footer-meta">
+        A private digital archive curated for multi-generational biblical and historical literacy—prioritizing evidence, original language, and independent thought over inherited conclusions.
+      </p>
+      <p class="footer-sources">
+        The Ancient Texts Project Archive · Multi-Generational Study Edition · November 2026
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    const PATH_DATA = {
+      'book-order': {
+        kicker: `Active Trail · Path 01 · Book Order Path`,
+        title: `Canonical Sequence With Comparative Context`,
+        note: `Follows the anthology from Genesis through Revelation, situating every passage inside its historical setting while welcoming Jewish perspectives and early alternative texts.`,
+        tiles: [
+          {
+            code: `Division I`,
+            heading: `Hebrew Bible &amp; Jewish Context`,
+            body: `Reads Torah, Prophets, and Writings inside ancient Near Eastern culture while explicitly acknowledging Jewish interpretive perspectives.`
+          },
+          {
+            code: `Division II`,
+            heading: `Four-Layer Reading Stack`,
+            body: `Presents original Hebrew text, plain romanized transliteration, KJV, and OEB side by side with approximate composition periods.`
+          },
+          {
+            code: `Division III`,
+            heading: `Greco-Roman &amp; Early Christian Texts`,
+            body: `Traces the Gospels, Epistles, and Revelation within first-century imperial politics, Mediterranean households, and emerging communities.`
+          },
+          {
+            code: `Division IV`,
+            heading: `Comparative Margins`,
+            body: `Brings in Apocrypha, Pseudepigrapha, and Nag Hammadi witnesses where adjacent texts illuminate what made the cut—and why, added as entries are completed.`
+          }
+        ]
+      },
+      'ancient-tea': {
+        kicker: `Active Trail · Path 02 · Ancient Tea`,
+        title: `Curated Standalone Historical Dispatches`,
+        note: `A self-contained trail of 80–150 word dispatches highlighting the strangest, most human, bodily, or dramatic evidence in the ancient archive.`,
+        tiles: [
+          {
+            code: `Rule 01`,
+            heading: `Built to Stand Alone`,
+            body: `Each entry delivers a complete, concrete historical detail in 80–150 words so curious readers can enter anywhere without prior study.`
+          },
+          {
+            code: `Rule 02`,
+            heading: `Human &amp; Unfiltered`,
+            body: `Adopts a conversational, slightly irreverent voice—bringing ancient bodies, power struggles, translation quirks, and cultural taboos into focus.`
+          },
+          {
+            code: `Rule 03`,
+            heading: `Marked Speculation`,
+            body: `Grounded in credible primary and scholarly sources; wherever historians infer or speculate beyond hard evidence, it is flagged explicitly.`
+          },
+          {
+            code: `Rule 04`,
+            heading: `Self-Contained Entry Point`,
+            body: `Each Ancient Tea entry is written so a curious reader can drop in at any point and leave with one clear, memorable historical insight.`
+          }
+        ]
+      }
+    };
+
+    const LENS_DATA = [
+      {
+        kicker: `Layer I · Primary Witness`,
+        title: `What the Text Explicitly States`,
+        body: `Before any historical reconstruction or later theology enters the room, each lesson anchors on the literal wording across the original language, plain transliteration, King James Version (KJV), and Open English Bible (OEB).`,
+        standard: `Separate explicit textual claims from harmonizations added later.`,
+        boundary: `Never assume later Christian readings as the default lens for the Hebrew Bible.`
+      },
+      {
+        kicker: `Layer II · Material &amp; Documentary Evidence`,
+        title: `What Historical &amp; Archaeological Evidence Establishes`,
+        body: `Examines inscriptions, material culture, and contemporary Mediterranean or Near Eastern records outside the Bible—making clear what archaeology confirms, complicates, or leaves silent.`,
+        standard: `Prioritize credible scholarly and primary extra-biblical sources.`,
+        boundary: `State honestly what the material record cannot establish.`
+      },
+      {
+        kicker: `Layer III · Academic Reconstruction`,
+        title: `What Scholars Reasonably Infer or Debate`,
+        body: `Maps competing editorial theories, composition dates, and linguistic reconstructions while resisting the temptation to turn a plausible scholarly hypothesis into settled dogma.`,
+        standard: `Disclose uncertainty and represent active scholarly debate fairly.`,
+        boundary: `Never present speculation as established fact; mark speculation clearly.`
+      },
+      {
+        kicker: `Layer IV · Reception History`,
+        title: `What Later Religious Traditions Interpreted`,
+        body: `Tracks how Jewish, Christian, and alternative early communities—including readers behind the Apocrypha, Pseudepigrapha, and Nag Hammadi library—reshaped the text to answer later questions.`,
+        standard: `Treat reception history as evidence of later communities, not original authorial intent.`,
+        boundary: `Do not preach, proselytize, shame, or insist on any theological conclusion.`
+      }
+    ];
+
+    function selectEntryPath(pathKey) {
+      const data = PATH_DATA[pathKey];
+      if (!data) return;
+
+      const cardBook = document.getElementById('card-book-order');
+      const cardTea = document.getElementById('card-ancient-tea');
+      const btnBook = document.getElementById('btn-path-book-order');
+      const btnTea = document.getElementById('btn-path-ancient-tea');
+
+      if (cardBook) cardBook.classList.toggle('is-active', pathKey === 'book-order');
+      if (cardTea) cardTea.classList.toggle('is-active', pathKey === 'ancient-tea');
+      if (btnBook) btnBook.setAttribute('aria-pressed', pathKey === 'book-order' ? 'true' : 'false');
+      if (btnTea) btnTea.setAttribute('aria-pressed', pathKey === 'ancient-tea' ? 'true' : 'false');
+
+      const kickerEl = document.getElementById('inspector-kicker');
+      const titleEl = document.getElementById('inspector-title');
+      const noteEl = document.getElementById('inspector-note');
+      const gridEl = document.getElementById('inspector-grid');
+
+      if (kickerEl) kickerEl.textContent = data.kicker;
+      if (titleEl) titleEl.textContent = data.title;
+      if (noteEl) noteEl.textContent = data.note;
+
+      if (gridEl) {
+        gridEl.innerHTML = data.tiles.map(function (tile) {
+          return (
+            '<div class="inspector-tile">' +
+              '<span class="tile-code">' + tile.code + '</span>' +
+              '<h4 class="tile-heading">' + tile.heading + '</h4>' +
+              '<p class="tile-body">' + tile.body + '</p>' +
+            '</div>'
+          );
+        }).join('');
+      }
+    }
+
+    function selectLens(index) {
+      const item = LENS_DATA[index];
+      if (!item) return;
+
+      const tabs = document.querySelectorAll('.lens-btn');
+      tabs.forEach(function (tab, idx) {
+        const active = idx === index;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+
+      const panel = document.getElementById('lens-detail-panel');
+      if (panel) panel.setAttribute('aria-labelledby', 'lens-tab-' + (index + 1));
+
+      const kickerEl = document.getElementById('lens-detail-kicker');
+      const titleEl = document.getElementById('lens-detail-title');
+      const bodyEl = document.getElementById('lens-detail-body');
+      const stdEl = document.getElementById('lens-rule-standard');
+      const bndEl = document.getElementById('lens-rule-boundary');
+
+      if (kickerEl) kickerEl.textContent = item.kicker;
+      if (titleEl) titleEl.innerHTML = item.title;
+      if (bodyEl) bodyEl.textContent = item.body;
+      if (stdEl) stdEl.textContent = item.standard;
+      if (bndEl) bndEl.textContent = item.boundary;
+    }
+
+    function toggleSection(panelId, btn) {
+      const panel = document.getElementById(panelId);
+      if (!panel || !btn) return;
+      const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', isExpanded ? 'false' : 'true');
+      if (isExpanded) {
+        panel.setAttribute('hidden', '');
+      } else {
+        panel.removeAttribute('hidden');
+      }
+      syncToggleAllLabel();
+    }
+
+    function toggleAllSections() {
+      const items = document.querySelectorAll('.installment-item:not(.is-hidden)');
+      if (!items.length) return;
+
+      let anyCollapsed = false;
+      items.forEach(function (item) {
+        const btn = item.querySelector('.installment-trigger');
+        if (btn && btn.getAttribute('aria-expanded') !== 'true') {
+          anyCollapsed = true;
+        }
+      });
+
+      items.forEach(function (item) {
+        const btn = item.querySelector('.installment-trigger');
+        const panel = item.querySelector('.installment-panel');
+        if (!btn || !panel) return;
+        if (anyCollapsed) {
+          btn.setAttribute('aria-expanded', 'true');
+          panel.removeAttribute('hidden');
+        } else {
+          btn.setAttribute('aria-expanded', 'false');
+          panel.setAttribute('hidden', '');
+        }
+      });
+
+      syncToggleAllLabel();
+    }
+
+    function syncToggleAllLabel() {
+      const toggleBtn = document.getElementById('toggle-all-btn');
+      if (!toggleBtn) return;
+      const visibleItems = document.querySelectorAll('.installment-item:not(.is-hidden)');
+      let allExpanded = visibleItems.length > 0;
+      visibleItems.forEach(function (item) {
+        const btn = item.querySelector('.installment-trigger');
+        if (btn && btn.getAttribute('aria-expanded') !== 'true') {
+          allExpanded = false;
+        }
+      });
+      toggleBtn.textContent = allExpanded ? 'Collapse All Sections' : 'Expand All Sections';
+    }
+
+    function filterSections(group, btn) {
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      filterButtons.forEach(function (b) {
+        b.classList.toggle('is-active', b === btn);
+      });
+
+      const items = document.querySelectorAll('.installment-item');
+      items.forEach(function (item) {
+        const itemGroup = item.getAttribute('data-group');
+        const show = group === 'all' || itemGroup === group;
+        item.classList.toggle('is-hidden', !show);
+      });
+
+      syncToggleAllLabel();
+    }
+
+    
+    function toggleHowToUse(btn) {
+      const panel = document.getElementById('how-to-use-panel');
+      if (!panel || !btn) return;
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      if (expanded) {
+        panel.setAttribute('hidden', '');
+      } else {
+        panel.removeAttribute('hidden');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      selectEntryPath('book-order');
+      selectLens(0);
+      syncToggleAllLabel();
+    });
+  </script>
+</body>
+</html>

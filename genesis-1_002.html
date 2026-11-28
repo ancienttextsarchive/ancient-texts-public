@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="maison">
+  <title>The Ancient Texts — Entry 1_002 · Genesis 1:2–5</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Frank+Ruhl+Libre:wght@400;500;700&family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Palette: The Ancient Texts Design System + Maison archival ground */
+      --background: #171717;
+      --surface-container-low: #1f1e1c;
+      --surface-container: #292725;
+      --surface-container-high: #33302d;
+
+      --on-surface: #F4F0E8;
+      --on-surface-variant: #D8CCB6;
+      --muted-stone: #A89C88;
+
+      --outline: #6B5738;
+      --outline-variant: #3D362D;
+
+      --primary: #B08A50;
+      --on-primary: #171717;
+      --primary-container: #2D261C;
+      --on-primary-container: #F4F0E8;
+      --secondary: #A89C88;
+      --tertiary: #B08A50;
+      --bronze-muted: #8C7355;
+      --error: #E08A7E;
+      --on-error: #171717;
+
+      /* Semantic & Focus */
+      --positive: #8FA882;
+      --warning: #C9A263;
+      --focus: #B08A50;
+
+      /* Data / Diagram tokens */
+      --data-1: #B08A50;
+      --data-2: #F4F0E8;
+      --data-3: #D8CCB6;
+      --data-4: #7F97A0;
+      --data-context: #5A5247;
+
+      /* Fonts */
+      --font-headline: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-hebrew: 'Frank Ruhl Libre', 'Cormorant Garamond', serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline);
+      --hairline-soft: 1px solid var(--outline-variant);
+      --hairline-gold: 1px solid var(--primary);
+      --tracking-mast: 0.34em;
+      --tracking-label: 0.2em;
+      --tracking-button: 0.16em;
+      --gold-tint: rgba(176, 138, 80, 0.12);
+      --gold-tint-subtle: rgba(176, 138, 80, 0.06);
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.35rem, 1.5rem + 3.2vw, 3.75rem);
+      --headline-size: clamp(1.55rem, 1.2rem + 1.2vw, 2.15rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1.02rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: 0.75rem;
+
+      /* Spacing Scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      font-weight: 400;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Subtle archival grain / paper texture overlay via CSS gradient */
+    .archive-shell {
+      min-height: 100vh;
+      background-color: var(--background);
+      background-image: radial-gradient(circle at 50% 0%, var(--gold-tint-subtle), transparent 55%);
+    }
+
+    .page-container {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+    }
+
+    .page-container * {
+      min-width: 0;
+    }
+
+    /* ==========================================================================
+       HEADER (Masthead)
+       ========================================================================== */
+    .archive-header {
+      text-align: center;
+      padding-top: var(--space-xl);
+      padding-bottom: var(--space-2xl);
+      border-bottom: var(--hairline);
+    }
+
+    .series-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-mast);
+      color: var(--primary);
+      margin: 0 0 var(--space-md);
+    }
+
+    .path-line {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-label);
+      color: var(--muted-stone);
+      margin: 0 0 var(--space-lg);
+    }
+
+    .lesson-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 500;
+      line-height: 1.06;
+      letter-spacing: 0.01em;
+      color: var(--on-surface);
+      margin: 0 auto var(--space-lg);
+      max-width: 18ch;
+    }
+
+    .lesson-lede {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 300;
+      line-height: 1.55;
+      color: var(--on-surface-variant);
+      margin: 0 auto;
+      max-width: 52ch;
+    }
+
+    /* ==========================================================================
+       IN THIS ENTRY (Vertical List)
+       ========================================================================== */
+    .contents-nav {
+      padding: var(--space-xl) 0;
+      border-bottom: var(--hairline-soft);
+    }
+
+    .contents-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-label);
+      color: var(--primary);
+      margin: 0 0 var(--space-md);
+    }
+
+    .contents-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .contents-link {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-md);
+      padding: var(--space-sm) 0;
+      min-height: 44px;
+      text-decoration: none;
+      color: var(--on-surface-variant);
+      border-bottom: 1px solid transparent;
+      transition: color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+
+    .contents-link:hover {
+      color: var(--on-surface);
+      border-bottom-color: var(--outline);
+    }
+
+    .contents-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: var(--tracking-label);
+      color: var(--primary);
+      flex-shrink: 0;
+      min-width: 2.2rem;
+    }
+
+    .contents-name {
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      font-weight: 400;
+      letter-spacing: 0.01em;
+    }
+
+    /* ==========================================================================
+       CONTENT SECTIONS (01 - 10)
+       ========================================================================== */
+    .lesson-body {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2xl);
+      padding-top: var(--space-2xl);
+      padding-bottom: var(--space-2xl);
+    }
+
+    .entry-section {
+      padding-top: var(--space-xl);
+      border-top: var(--hairline-soft);
+      scroll-margin-top: var(--space-lg);
+    }
+
+    .entry-section:first-child {
+      padding-top: 0;
+      border-top: none;
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 500;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-lg);
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .section-num {
+      color: var(--primary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+    }
+
+    .section-sep {
+      color: var(--primary);
+      font-weight: 400;
+    }
+
+    .prose {
+      max-width: 65ch;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+    }
+
+    .prose:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose-muted {
+      color: var(--on-surface-variant);
+    }
+
+    /* ==========================================================================
+       01 · THE READING
+       ========================================================================== */
+    .reading-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline-soft);
+    }
+
+    .reading-ref {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-label);
+      color: var(--primary);
+    }
+
+    .verse-filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .archival-btn {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-button);
+      color: var(--on-surface-variant);
+      background-color: transparent;
+      border: var(--hairline-soft);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .archival-btn:hover {
+      color: var(--on-surface);
+      border-color: var(--primary);
+      background-color: var(--surface-container-low);
+    }
+
+    .archival-btn.is-active {
+      background-color: var(--primary-container);
+      color: var(--on-surface);
+      border-color: var(--primary);
+    }
+
+    .reading-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .reading-panel {
+      background-color: var(--surface-container-low);
+      border-top: var(--hairline);
+      border-left: var(--hairline-soft);
+      border-right: var(--hairline-soft);
+      border-bottom: var(--hairline-soft);
+      padding: var(--space-lg);
+    }
+
+    .reading-panel--primary {
+      background-color: var(--surface-container);
+      border-top: var(--hairline-gold);
+    }
+
+    .panel-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-label);
+      color: var(--primary);
+      margin: 0 0 var(--space-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .panel-subnote {
+      font-weight: 400;
+      color: var(--muted-stone);
+      letter-spacing: 0.08em;
+    }
+
+    .hebrew-block {
+      font-family: var(--font-hebrew);
+      font-size: clamp(1.35rem, 1.15rem + 0.9vw, 1.75rem);
+      line-height: 2.05;
+      color: var(--on-surface);
+      direction: rtl;
+      text-align: right;
+      margin: 0;
+    }
+
+    .verse-span {
+      transition: opacity var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    .verse-span.is-dimmed {
+      opacity: 0.34;
+    }
+
+    .verse-span.is-highlighted {
+      color: var(--on-surface);
+      background-color: var(--gold-tint);
+    }
+
+    .translit-block {
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      font-style: italic;
+      line-height: 1.75;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .english-block {
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.7;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .english-block--kjv {
+      font-family: var(--font-headline);
+      font-size: clamp(1.18rem, 1.1rem + 0.35vw, 1.35rem);
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+    }
+
+    /* ==========================================================================
+       02 · ORIGINS AT A GLANCE
+       ========================================================================== */
+    .origins-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .origin-item {
+      border-top: var(--hairline);
+      padding-top: var(--space-md);
+    }
+
+    .origin-key {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-label);
+      color: var(--primary);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .origin-val {
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    /* ==========================================================================
+       03 · SET THE SCENE + COSMOS SCHEMATIC
+       ========================================================================== */
+    .cosmos-box {
+      margin-top: var(--space-xl);
+      background-color: var(--surface-container-low);
+      border: var(--hairline-soft);
+      border-top: var(--hairline);
+      padding: var(--space-lg);
+    }
+
+    .cosmos-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .cosmos-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .cosmos-steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .cosmos-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    .cosmos-svg-wrap {
+      background-color: var(--background);
+      border: var(--hairline-soft);
+      padding: var(--space-md);
+      min-height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cosmos-svg {
+      width: 100%;
+      height: auto;
+      max-height: 260px;
+      display: block;
+    }
+
+    .cosmos-caption-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .cosmos-step-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-label);
+      color: var(--primary);
+    }
+
+    .cosmos-step-heading {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .cosmos-step-desc {
+      color: var(--on-surface-variant);
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       04 · THE HISTORICAL RECORD
+       ========================================================================== */
+    .comparison-table-wrap {
+      margin-top: var(--space-lg);
+      overflow-x: auto;
+    }
+
+    .archival-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .archival-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-label);
+      color: var(--primary);
+      padding: var(--space-md) var(--space-md) var(--space-md) 0;
+      border-bottom: var(--hairline);
+    }
+
+    .archival-table td {
+      padding: var(--space-md) var(--space-md) var(--space-md) 0;
+      border-bottom: var(--hairline-soft);
+      color: var(--on-surface-variant);
+      vertical-align: top;
+      font-size: 0.98rem;
+      line-height: 1.55;
+    }
+
+    .archival-table td:first-child {
+      color: var(--on-surface);
+      font-weight: 700;
+      width: 24%;
+    }
+
+    /* ==========================================================================
+       05 · LANGUAGE UNDER THE LENS
+       ========================================================================== */
+    .hebrew-inspector {
+      margin-bottom: var(--space-lg);
+    }
+    .inspector-kicker {
+      margin: 0 0 var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-label);
+      color: var(--primary);
+    }
+    .inspector-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .hebrew-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: transparent;
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .hebrew-chip:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+    .hebrew-chip[aria-pressed="true"] {
+      background-color: var(--surface-container);
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+    }
+    .chip-hebrew {
+      font-family: var(--font-hebrew);
+      font-size: 1.15rem;
+      line-height: 1.3;
+      direction: rtl;
+      unicode-bidi: isolate;
+    }
+    .chip-translit {
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      font-style: italic;
+    }
+    .inspector-readout {
+      background-color: var(--surface-container);
+      border-left: 2px solid var(--tertiary);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: var(--space-sm) var(--space-lg);
+      align-items: baseline;
+    }
+    .inspector-hebrew {
+      font-family: var(--font-hebrew);
+      font-size: 1.85rem;
+      line-height: 1.3;
+      color: var(--on-surface);
+      direction: rtl;
+      unicode-bidi: isolate;
+    }
+    .inspector-meta {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .inspector-translit {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-style: italic;
+      color: var(--tertiary);
+    }
+    .inspector-gloss {
+      font-size: 0.96rem;
+      color: var(--on-surface);
+    }
+    .inspector-badge {
+      display: block;
+      margin-top: 0.35rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      color: #B08A50;
+    }
+    .inspector-parse {
+      display: block;
+      margin-top: 0.35rem;
+      font-size: 0.95rem;
+    }
+    .inspector-note {
+      font-size: 0.9rem;
+      color: var(--secondary);
+    }
+    .source-line {
+      font-size: 0.85em;
+      color: var(--secondary);
+      margin-top: 0.75rem;
+    }
+    .source-line a {
+      color: var(--tertiary);
+    }
+
+    /* ==========================================================================
+       06 · READ BETWEEN THE LINES (Timekeeping schematic)
+       ========================================================================== */
+    .day-cycle-panel {
+      margin-top: var(--space-lg);
+      padding: var(--space-lg);
+      background-color: var(--surface-container-low);
+      border-top: var(--hairline);
+      border-bottom: var(--hairline-soft);
+    }
+
+    .day-cycle-track {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .cycle-phase {
+      padding: var(--space-md);
+      border-left: var(--hairline);
+      background-color: var(--background);
+    }
+
+    .cycle-phase--night {
+      border-left-color: var(--muted-stone);
+    }
+
+    .cycle-phase--dawn {
+      border-left-color: var(--primary);
+    }
+
+    .cycle-phase--day {
+      border-left-color: var(--on-surface);
+    }
+
+    .cycle-hebrew {
+      font-family: var(--font-hebrew);
+      font-size: 1.25rem;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+
+    .cycle-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-label);
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .cycle-desc {
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* ==========================================================================
+       07 · ANCIENT TEA
+       ========================================================================== */
+    .tea-callout {
+      background-color: var(--surface-container);
+      border-top: var(--hairline-gold);
+      border-bottom: var(--hairline);
+      padding: var(--space-xl) var(--space-lg);
+    }
+
+    .tea-toggle-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+
+    .tea-reading-box {
+      padding: var(--space-md);
+      background-color: var(--background);
+      border: var(--hairline-soft);
+    }
+
+    .tea-reading-quote {
+      font-family: var(--font-headline);
+      font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .tea-reading-note {
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* ==========================================================================
+       09 · CONSIDER THIS
+       ========================================================================== */
+    .question-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+
+    .question-card {
+      border-top: var(--hairline);
+      padding-top: var(--space-lg);
+    }
+
+    .question-index {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-label);
+      color: var(--primary);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .question-text {
+      font-family: var(--font-headline);
+      font-size: clamp(1.3rem, 1.15rem + 0.6vw, 1.65rem);
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* ==========================================================================
+       10 · FOLLOW THE EVIDENCE
+       ========================================================================== */
+    .evidence-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .evidence-item {
+      display: grid;
+      grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+      gap: var(--space-md);
+      padding: var(--space-md) 0;
+      border-bottom: var(--hairline-soft);
+    }
+
+    .evidence-item:first-child {
+      border-top: var(--hairline-soft);
+    }
+
+    .evidence-ref {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-label);
+      color: var(--primary);
+    }
+
+    .evidence-note {
+      color: var(--on-surface-variant);
+    }
+
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
+    .archive-footer {
+      border-top: var(--hairline);
+      padding-top: var(--space-xl);
+      padding-bottom: var(--space-2xl);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-lg);
+    }
+
+    .footer-colophon {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-label);
+      color: var(--muted-stone);
+      margin: 0;
+    }
+
+    .footer-nav {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      width: 100%;
+    }
+
+    .footer-nav-btn {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-button);
+      color: var(--on-surface-variant);
+      background-color: transparent;
+      border: var(--hairline-soft);
+      padding: var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+
+    .footer-nav-btn:hover {
+      background-color: var(--surface-container-low);
+      border-color: var(--primary);
+      color: var(--on-surface);
+    }
+
+    .footer-nav-btn--center {
+      border-color: var(--outline);
+      color: var(--primary);
+    }
+
+    .footer-nav-sub {
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: var(--muted-stone);
+    }
+
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 640px) {
+      .page-container {
+        padding: var(--space-lg) var(--space-md) var(--space-xl);
+      }
+
+      .archive-header {
+        padding-top: var(--space-lg);
+        padding-bottom: var(--space-xl);
+      }
+
+      .cosmos-stage {
+        grid-template-columns: 1fr;
+      }
+
+      .day-cycle-track {
+        grid-template-columns: 1fr;
+      }
+
+      .evidence-item {
+        grid-template-columns: 1fr;
+        gap: var(--space-xs);
+      }
+
+      .footer-nav {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="archive-shell">
+    <div class="page-container">
+
+      <!-- ==================================================================
+           HEADER
+           ================================================================== -->
+      <header class="archive-header">
+        <p class="series-kicker">The Ancient Texts</p>
+        <p class="path-line">Genesis · Entry 1_002</p>
+        <h1 class="lesson-title">Darkness, the Deep, and the First Light</h1>
+        <p class="lesson-lede">Genesis 1:2–5 — Before dry land or sun, a voice speaks light into a dark, watery deep and draws the first boundary of time.</p>
+      </header>
+
+      <!-- ==================================================================
+           IN THIS ENTRY (Vertical List)
+           ================================================================== -->
+      <nav class="contents-nav" aria-label="In This Entry">
+        <p class="contents-label">In This Entry</p>
+        <ol class="contents-list">
+          <li><a class="contents-link" href="#sec-01"><span class="contents-num">01</span><span class="contents-name">The Reading</span></a></li>
+          <li><a class="contents-link" href="#sec-02"><span class="contents-num">02</span><span class="contents-name">Origins at a Glance</span></a></li>
+          <li><a class="contents-link" href="#sec-03"><span class="contents-num">03</span><span class="contents-name">Set the Scene + Life in Their World</span></a></li>
+          <li><a class="contents-link" href="#sec-04"><span class="contents-num">04</span><span class="contents-name">The Historical Record</span></a></li>
+          <li><a class="contents-link" href="#sec-05"><span class="contents-num">05</span><span class="contents-name">Language Under the Lens</span></a></li>
+          <li><a class="contents-link" href="#sec-06"><span class="contents-num">06</span><span class="contents-name">Read Between the Lines</span></a></li>
+          <li><a class="contents-link" href="#sec-07"><span class="contents-num">07</span><span class="contents-name">Ancient Tea</span></a></li>
+          <li><a class="contents-link" href="#sec-08"><span class="contents-num">08</span><span class="contents-name">The Human Connection</span></a></li>
+          <li><a class="contents-link" href="#sec-09"><span class="contents-num">09</span><span class="contents-name">Consider This</span></a></li>
+          <li><a class="contents-link" href="#sec-10"><span class="contents-num">10</span><span class="contents-name">Follow the Evidence</span></a></li>
+        </ol>
+      </nav>
+
+      <!-- ==================================================================
+           MAIN READING BODY (Sections 01 - 10)
+           ================================================================== -->
+      <main class="lesson-body">
+
+        <!-- 01 · THE READING -->
+        <section id="sec-01" class="entry-section">
+          <h2 class="section-heading">
+            <span class="section-num">01</span>
+            <span class="section-sep">·</span>
+            <span>The Reading</span>
+          </h2>
+
+          <div class="reading-controls">
+            <span class="reading-ref">Genesis 1:2–5</span>
+            <div class="verse-filter-group" role="group" aria-label="Highlight verse across translations">
+              <button type="button" class="archival-btn is-active" data-verse="all" onclick="selectVerse('all')">All (2–5)</button>
+              <button type="button" class="archival-btn" data-verse="2" onclick="selectVerse('2')">v. 2</button>
+              <button type="button" class="archival-btn" data-verse="3" onclick="selectVerse('3')">v. 3</button>
+              <button type="button" class="archival-btn" data-verse="4" onclick="selectVerse('4')">v. 4</button>
+              <button type="button" class="archival-btn" data-verse="5" onclick="selectVerse('5')">v. 5</button>
+            </div>
+          </div>
+
+          <div class="reading-stack">
+            <!-- Hebrew -->
+            <div class="reading-panel reading-panel--primary">
+              <p class="panel-label">
+                <span>Hebrew</span>
+                <span class="panel-subnote">Masoretic Text</span>
+              </p>
+              <p class="hebrew-block" lang="he" dir="rtl">
+                <span class="verse-span" data-v="2">וְהָאָרֶץ הָיְתָה תֹהוּ וָבֹהוּ וְחֹשֶׁךְ עַל־פְּנֵי תְהוֹם וְרוּחַ אֱלֹהִים מְרַחֶפֶת עַל־פְּנֵי הַמָּיִם׃</span>
+                <span class="verse-span" data-v="3">וַיֹּאמֶר אֱלֹהִים יְהִי אוֹר וַיְהִי־אוֹר׃</span>
+                <span class="verse-span" data-v="4">וַיַּרְא אֱלֹהִים אֶת־הָאוֹר כִּי־טוֹב וַיַּבְדֵּל אֱלֹהִים בֵּין הָאוֹר וּבֵין הַחֹשֶׁךְ׃</span>
+                <span class="verse-span" data-v="5">וַיִּקְרָא אֱלֹהִים לָאוֹר יוֹם וְלַחֹשֶׁךְ קָרָא לָיְלָה וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם אֶחָד׃</span>
+              </p>
+            </div>
+
+            <!-- Transliteration -->
+            <div class="reading-panel">
+              <p class="panel-label">
+                <span>Transliteration</span>
+                <span class="panel-subnote">Romanized Reading</span>
+              </p>
+              <p class="translit-block">
+                <span class="verse-span" data-v="2">Veha’aretz hayetah tohu vabohu vechoshekh al-penei tehom veruach elohim merachefet al-penei hammayim.</span>
+                <span class="verse-span" data-v="3">Vayomer elohim yehi or vayehi-or.</span>
+                <span class="verse-span" data-v="4">Vayar elohim et-ha’or ki-tov vayavdel elohim bein ha’or uvein hachoshekh.</span>
+                <span class="verse-span" data-v="5">Vayiqra elohim la’or yom velachoshekh qara laylah vayehi-erev vayehi-voqer yom echad.</span>
+              </p>
+            </div>
+
+            <!-- OEB -->
+            <div class="reading-panel">
+              <p class="panel-label">
+                <span>OEB</span>
+                <span class="panel-subnote">Modern English</span>
+              </p>
+              <p class="english-block">
+                <span class="verse-span" data-v="2">the earth was still unformed and chaotic, with darkness on the surface of the abyss, and the spirit of God hovering over the waters.</span>
+                <span class="verse-span" data-v="3">God said, “Let there be light,” and there was light.</span>
+                <span class="verse-span" data-v="4">God saw that the light was good. He separated the light from the darkness,</span>
+                <span class="verse-span" data-v="5">calling the light ‘day’ and the darkness ‘night’. There was an evening and a morning, making the first day.</span>
+              </p>
+            </div>
+
+            <!-- KJV -->
+            <div class="reading-panel">
+              <p class="panel-label">
+                <span>KJV</span>
+                <span class="panel-subnote">Traditional Literary Voice</span>
+              </p>
+              <p class="english-block english-block--kjv">
+                <span class="verse-span" data-v="2">And the earth was without form, and void; and darkness was upon the face of the deep. And the Spirit of God moved upon the face of the waters.</span>
+                <span class="verse-span" data-v="3">And God said, Let there be light: and there was light.</span>
+                <span class="verse-span" data-v="4">And God saw the light, that it was good: and God divided the light from the darkness.</span>
+                <span class="verse-span" data-v="5">And God called the light Day, and the darkness he called Night. And the evening and the morning were the first day.</span>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 02 · ORIGINS AT A GLANCE -->
+        <section id="sec-02" class="entry-section">
+          <h2 class="section-heading">
+            <span class="section-num">02</span>
+            <span class="section-sep">·</span>
+            <span>Origins at a Glance</span>
+          </h2>
+
+          <div class="origins-grid">
+            <div class="origin-item">
+              <p class="origin-key">Who</p>
+              <p class="origin-val">Priestly tradition, as scholars infer (see Speiser, <em>Genesis</em>, Anchor Bible; Westermann, <em>Genesis 1–11</em>) — the same voice as 1:1</p>
+            </div>
+            <div class="origin-item">
+              <p class="origin-key">What</p>
+              <p class="origin-val">The state of the world before ordering + the creation of light and the first day</p>
+            </div>
+            <div class="origin-item">
+              <p class="origin-key">When</p>
+              <p class="origin-val">Composition: roughly 6th–5th century BCE, as scholars infer</p>
+            </div>
+            <div class="origin-item">
+              <p class="origin-key">Where</p>
+              <p class="origin-val">Exilic or early post-exilic Judean context, as scholars most often place it (Westermann; Sarna, <em>JPS Torah Commentary: Genesis</em>)</p>
+            </div>
+            <div class="origin-item">
+              <p class="origin-key">How</p>
+              <p class="origin-val">On the temporal reading, continues the opening sentence; introduces key terms <em>tohu vabohu</em>, <em>tehom</em>, and <em>ruach</em></p>
+            </div>
+            <div class="origin-item">
+              <p class="origin-key">Why</p>
+              <p class="origin-val">The move from unordered potential to the first act of distinction (light from darkness)</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 03 · SET THE SCENE + LIFE IN THEIR WORLD -->
+        <section id="sec-03" class="entry-section">
+          <h2 class="section-heading">
+            <span class="section-num">03</span>
+            <span class="section-sep">·</span>
+            <span>Set the Scene + Life in Their World</span>
+          </h2>
+
+          <p class="prose">On the temporal reading, the text does not begin with pure nothingness. It begins with a dark, unordered, watery state. In the ancient Near East this kind of description signaled the opposite of a safe, livable world. Dry land, clear boundaries, and reliable light were not assumed — they were achievements. Isaiah 45:18 says God “created it not in vain” but “formed it to be inhabited” — on that reading, <em>tohu</em> names a world not yet fit to live in.</p>
+          <p class="source-line">On the sea as chaos and destruction in the ancient world: <a href="https://www.bibleodyssey.org/articles/the-enuma-elish-and-the-bible/" target="_blank" rel="noopener">Bible Odyssey — The Enuma Elish and the Bible</a></p>
+          <p class="prose">On the temporal reading, the first divine act is not making matter appear, but speaking light into a dark, watery deep and then separating it from darkness.</p>
+
+          <!-- Interactive Cosmological Progression Schematic -->
+          <div class="cosmos-box">
+            <div class="cosmos-header">
+              <h3 class="cosmos-title">From Unordered Deep to First Boundary</h3>
+              <div class="cosmos-steps" role="group" aria-label="Genesis 1:2-5 cosmological stages">
+                <button type="button" class="archival-btn is-active" data-stage="0" onclick="setCosmosStage(0)">1. The Deep (v. 2)</button>
+                <button type="button" class="archival-btn" data-stage="1" onclick="setCosmosStage(1)">2. Spoken Light (v. 3)</button>
+                <button type="button" class="archival-btn" data-stage="2" onclick="setCosmosStage(2)">3. Day &amp; Night (vv. 4–5)</button>
+              </div>
+            </div>
+
+            <div class="cosmos-stage">
+              <div class="cosmos-svg-wrap">
+                <svg id="cosmos-svg" class="cosmos-svg" viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <!-- Background well -->
+                  <rect x="0" y="0" width="360" height="220" fill="var(--background)"/>
+
+                  <!-- Stage 2: Light/Darkness separation halves (hidden initially) -->
+                  <g id="svg-division" opacity="0">
+                    <rect x="20" y="20" width="160" height="120" fill="var(--surface-container-low)"/>
+                    <rect x="180" y="20" width="160" height="120" fill="var(--gold-tint)"/>
+                    <line x1="180" y1="16" x2="180" y2="146" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="4 3"/>
+                    <text x="100" y="75" text-anchor="middle" fill="var(--muted-stone)" font-family="Lato, sans-serif" font-size="11" letter-spacing="2">NIGHT / LAYLAH</text>
+                    <text x="260" y="75" text-anchor="middle" fill="var(--on-surface)" font-family="Lato, sans-serif" font-size="11" letter-spacing="2">DAY / YOM</text>
+                  </g>
+
+                  <!-- Stage 1: Radiating spoken light -->
+                  <g id="svg-light" opacity="0">
+                    <circle cx="180" cy="86" r="24" fill="none" stroke="var(--primary)" stroke-width="1.5"/>
+                    <circle cx="180" cy="86" r="46" fill="none" stroke="var(--primary)" stroke-width="0.75" opacity="0.65"/>
+                    <circle cx="180" cy="86" r="72" fill="none" stroke="var(--outline)" stroke-width="0.75" stroke-dasharray="3 4"/>
+                    <circle cx="180" cy="86" r="6" fill="var(--on-surface)"/>
+                  </g>
+
+                  <!-- Hovering ruach lines above waters -->
+                  <g id="svg-wind" opacity="1">
+                    <path d="M 48 112 Q 110 96, 175 110 T 308 104" fill="none" stroke="var(--primary)" stroke-width="1.5"/>
+                    <path d="M 70 124 Q 130 112, 195 122 T 318 118" fill="none" stroke="var(--on-surface-variant)" stroke-width="1" opacity="0.7"/>
+                  </g>
+
+                  <!-- Surging deep waters (tehom) -->
+                  <g id="svg-waters">
+                    <path d="M 20 148 Q 62 138, 105 148 T 190 148 T 275 148 T 340 148" fill="none" stroke="var(--data-4)" stroke-width="1.5"/>
+                    <path d="M 20 166 Q 62 156, 105 166 T 190 166 T 275 166 T 340 166" fill="none" stroke="var(--data-4)" stroke-width="1" opacity="0.6"/>
+                    <path d="M 20 184 Q 62 174, 105 184 T 190 184 T 275 184 T 340 184" fill="none" stroke="var(--outline-variant)" stroke-width="1"/>
+                    <text x="180" y="206" text-anchor="middle" fill="var(--muted-stone)" font-family="Lato, sans-serif" font-size="10" letter-spacing="2">TEHOM · THE UNORDERED DEEP</text>
+                  </g>
+
+                  <!-- Outer archival frame -->
+                  <rect x="16" y="16" width="328" height="188" fill="none" stroke="var(--outline-variant)" stroke-width="1"/>
+                </svg>
+              </div>
+
+              <div class="cosmos-caption-block">
+                <span id="cosmos-step-tag" class="cosmos-step-tag">Verse 2 · Uninhabitable Potential</span>
+                <h4 id="cosmos-step-heading" class="cosmos-step-heading">Darkness over the Deep &amp; Ruach Above the Waters</h4>
+                <p id="cosmos-step-desc" class="cosmos-step-desc">The world opens in a watery, unformed expanse (<em>tohu vabohu</em>) shrouded in darkness over the deep (<em>tehom</em>), while <em>ruach elohim</em> hovers over the surface.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 04 · THE HISTORICAL RECORD -->
+        <section id="sec-04" class="entry-section">
+          <h2 class="section-heading">
+            <span class="section-num">04</span>
+            <span class="section-sep">·</span>
+            <span>The Historical Record</span>
+          </h2>
+
+          <p class="prose">The phrase “the deep” (<em>tehom</em>) is related to the Babylonian chaos figure Tiamat, yet here it is not a monster to be slain. It is simply the deep. Some scholars infer a quiet move away from the myth: the same cultural vocabulary is used, but the violent divine combat common in other ancient stories is absent. Others, like David Toshio Tsumura, argue <em>tehom</em> is simply a common noun for underground water, with no necessary link to chaos at all. Light appears by command, not by battle.</p>
+
+          <div class="comparison-table-wrap">
+            <table class="archival-table">
+              <thead>
+                <tr>
+                  <th>Aspect</th>
+                  <th>Mesopotamian Combat Tradition (Enuma Elish)</th>
+                  <th>Genesis 1:2–5</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Primordial Waters</td>
+                  <td>Personified chaos deity (such as Babylonian Tiamat)</td>
+                  <td>Unpersonified deep sea (<em>tehom</em>)</td>
+                </tr>
+                <tr>
+                  <td>Creative Action</td>
+                  <td>Violent divine battle to subdue chaos</td>
+                  <td>Spoken command (“Let there be light”)</td>
+                </tr>
+                <tr>
+                  <td>Establishment of Order</td>
+                  <td>Victory over rival powers</td>
+                  <td>Drawing boundaries (separating light from darkness)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 05 · LANGUAGE UNDER THE LENS -->
+        <section id="sec-05" class="entry-section">
+          <h2 class="section-heading">
+            <span class="section-num">05</span>
+            <span class="section-sep">·</span>
+            <span>Language Under the Lens</span>
+          </h2>
+
+          <p class="prose">Six Hebrew words in Genesis 1:2–5 carry much of the passage’s weight — and force translators to make interpretive choices.</p>
+
+          <div class="hebrew-inspector" role="region" aria-label="Hebrew Word Inspector">
+            <p class="inspector-kicker">Hebrew Word Inspector</p>
+            <div class="inspector-chips" role="group" aria-label="Select a Hebrew word to inspect">
+              <button type="button" class="hebrew-chip" data-insp="tohu" aria-pressed="true" onclick="selectInspectorTerm('tohu')"><span class="chip-hebrew" lang="he" dir="rtl">תֹהוּ וָבֹהוּ</span><span class="chip-translit">tohu vabohu</span></button>
+              <button type="button" class="hebrew-chip" data-insp="choshek" aria-pressed="false" onclick="selectInspectorTerm('choshek')"><span class="chip-hebrew" lang="he" dir="rtl">חֹשֶׁךְ</span><span class="chip-translit">choshek</span></button>
+              <button type="button" class="hebrew-chip" data-insp="tehom" aria-pressed="false" onclick="selectInspectorTerm('tehom')"><span class="chip-hebrew" lang="he" dir="rtl">תְהוֹם</span><span class="chip-translit">tehom</span></button>
+              <button type="button" class="hebrew-chip" data-insp="ruach" aria-pressed="false" onclick="selectInspectorTerm('ruach')"><span class="chip-hebrew" lang="he" dir="rtl">רוּחַ אֱלֹהִים</span><span class="chip-translit">ruach elohim</span></button>
+              <button type="button" class="hebrew-chip" data-insp="merachefet" aria-pressed="false" onclick="selectInspectorTerm('merachefet')"><span class="chip-hebrew" lang="he" dir="rtl">מְרַחֶפֶת</span><span class="chip-translit">merachefet</span></button>
+              <button type="button" class="hebrew-chip" data-insp="boqer" aria-pressed="false" onclick="selectInspectorTerm('boqer')"><span class="chip-hebrew" lang="he" dir="rtl">בֹּקֶר</span><span class="chip-translit">boqer</span></button>
+            </div>
+            <div class="inspector-readout" id="inspector-readout" aria-live="polite">
+              <span class="inspector-hebrew" id="insp-hebrew">תֹהוּ וָבֹהוּ</span>
+              <div class="inspector-meta">
+                <span class="inspector-translit" id="insp-translit">tohu vabohu</span>
+                <span class="inspector-gloss" id="insp-gloss">“formless and void” (KJV)</span>
+                <span class="inspector-badge" id="insp-badge">Gen 1:2 · Strong’s H8414 &amp; H922</span>
+                <span class="inspector-parse" id="insp-parse">Two nouns, both masculine singular — tohu (“emptiness”) joined to vabohu (“and void”) by the conjunction va-.</span>
+                <span class="inspector-note" id="insp-note">Root t-h-w, “emptiness, futility.” Bohu has no known meaning outside this pair — Robert Alter suggests it was coined to rhyme with and reinforce tohu. The pair recurs in Isaiah 34:11 and Jeremiah 4:23, both pictures of a world undone.</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="prose">Rashi reads <em>tohu</em> as astonishment — the word, he says, describes a person standing amazed at the emptiness — and <em>bohu</em> as empty space.</p>
+          <p class="prose"><em>Ruach</em> can mean wind, breath, or spirit, and <em>elohim</em> can also work as an intensifier, so some hear “a great wind” where others hear the Spirit of God. The text leaves the choice open; Section 07 takes it up.</p>
+        </section>
+
+        <!-- 06 · READ BETWEEN THE LINES -->
+        <section id="sec-06" class="entry-section">
+          <h2 class="section-heading">
+            <span class="section-num">06</span>
+            <span class="section-sep">·</span>
+            <span>Read Between the Lines</span>
+          </h2>
+
+          <p class="prose">Evening comes before morning in the refrain — and the Talmud (<em>Berakhot</em> 2a) reads the evening-first order from this very verse, so the liturgical day in Judaism still begins at nightfall. But that evening-first reading is a later tradition, not the settled sense of Genesis 1 itself: Bible Odyssey’s <em>The Calendar in the Hebrew Bible</em> notes that the creation story describes the working day as beginning in the morning, and that sunset-to-sunset reckoning appears in later layers (Exod 12:18; Lev 23:32). The first “day” is measured from evening to morning on the evening-first reading.</p>
+
+          <div class="day-cycle-panel">
+            <p class="panel-label">
+              <span>Structure of Day One (Yom Echad)</span>
+              <span class="panel-subnote">Genesis 1:5</span>
+            </p>
+            <div class="day-cycle-track">
+              <div class="cycle-phase cycle-phase--night">
+                <div class="cycle-hebrew" lang="he" dir="rtl">עֶרֶב</div>
+                <div class="cycle-label">1. Evening (Erev)</div>
+                <p class="cycle-desc">The cycle opens with evening, as the refrain lists it.</p>
+              </div>
+              <div class="cycle-phase cycle-phase--dawn">
+                <div class="cycle-hebrew" lang="he" dir="rtl">בֹקֶר</div>
+                <div class="cycle-label">2. Morning (Boqer)</div>
+                <p class="cycle-desc">Light appears through the boundary spoken in verse 3.</p>
+              </div>
+              <div class="cycle-phase cycle-phase--day">
+                <div class="cycle-hebrew" lang="he" dir="rtl">יוֹם אֶחָד</div>
+                <div class="cycle-label">3. One Day (Yom Echad)</div>
+                <p class="cycle-desc">Measured from evening to morning. The Hebrew says “day one” (<em>yom echad</em>) — a cardinal number, where KJV and OEB say “first day”; the ordinals begin with day two.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 07 · ANCIENT TEA -->
+        <section id="sec-07" class="entry-section">
+          <h2 class="section-heading">
+            <span class="section-num">07</span>
+            <span class="section-sep">·</span>
+            <span>Ancient Tea</span>
+          </h2>
+
+          <div class="tea-callout">
+            <p class="tea-label">Speculative reading — a provocative take. What the text says, what scholars argue, and what I'm speculating are marked as we go.</p>
+            <p class="prose">Genesis 1:2 says the <em>ruach elohim</em> was <em>merachefet</em> over the waters — the same verb an eagle uses over its young in Deuteronomy 32:11.</p>
+            <p class="prose">Tradition hears the Spirit of God hovering — the verb suggests a personal presence, brooding like a bird over its nest, as Rashi pictures it. Victor Hamilton tentatively agrees, though he notes it need not mean the Christian Holy Spirit. I’m speculating that the older sound is wind: my rendering is “a wind from God hovering over the waters.” <em>Ruach</em> also means wind, <em>elohim</em> can intensify it (“a great wind”), and Targum Onkelos hears the same — a wind from before the Lord, blowing over the waters.</p>
+            <p class="prose">What would change my mind is a passage where <em>ruach elohim</em> acts as a person. Test it at Genesis 8:1, where God’s wind returns after the Flood: read the two together — weather, or a person?</p>
+
+            <div class="tea-toggle-row" role="group" aria-label="Compare translation tone for ruach elohim">
+              <button type="button" class="archival-btn is-active" data-tea="wind" onclick="selectTeaReading('wind')">My alternative: wind</button>
+              <button type="button" class="archival-btn" data-tea="spirit" onclick="selectTeaReading('spirit')">Hovering Spirit (OEB)</button>
+            </div>
+
+            <div class="tea-reading-box" aria-live="polite">
+              <p id="tea-quote" class="tea-reading-quote">“…a wind from God hovering over the waters…”</p>
+              <p id="tea-note" class="tea-reading-note">My own rendering: <em>ruach elohim</em> as wind — the same hovering verb, a different noun.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 08 · THE HUMAN CONNECTION -->
+        <section id="sec-08" class="entry-section">
+          <h2 class="section-heading">
+            <span class="section-num">08</span>
+            <span class="section-sep">·</span>
+            <span>The Human Connection</span>
+          </h2>
+
+          <p class="prose">Many ancient Near Eastern origin stories begin with conflict — in the <em>Enuma Elish</em>, order comes only after Marduk defeats the goddess Tiamat. On the temporal reading, Genesis 1 begins with a dark, formless deep and a voice that speaks distinction into it. The first creative act is separation: light from darkness, and later, waters from waters, land from sea. Order is portrayed as the result of drawing boundaries.</p>
+          <p class="source-line">On the <em>Enuma Elish</em> comparison: <a href="https://www.bibleodyssey.org/articles/the-enuma-elish-and-the-bible/" target="_blank" rel="noopener">Bible Odyssey — The Enuma Elish and the Bible</a></p>
+        </section>
+
+        <!-- 09 · CONSIDER THIS -->
+        <section id="sec-09" class="entry-section">
+          <h2 class="section-heading">
+            <span class="section-num">09</span>
+            <span class="section-sep">·</span>
+            <span>Consider This</span>
+          </h2>
+
+          <div class="question-list">
+            <div class="question-card">
+              <p class="question-index">Question 01</p>
+              <p class="question-text">Why does the text spend time describing the unordered state instead of starting directly with “Let there be light”?</p>
+            </div>
+
+            <div class="question-card">
+              <p class="question-index">Question 02</p>
+              <p class="question-text">What changes in the story if <em>ruach elohim</em> is heard primarily as “wind” rather than “Spirit”?</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 10 · FOLLOW THE EVIDENCE -->
+        <section id="sec-10" class="entry-section">
+          <h2 class="section-heading">
+            <span class="section-num">10</span>
+            <span class="section-sep">·</span>
+            <span>Follow the Evidence</span>
+          </h2>
+
+          <ul class="evidence-list">
+            <li class="evidence-item">
+              <span class="evidence-ref"><a href="https://netbible.org/bible/Genesis+1" target="_blank" rel="noopener">Genesis 1:6–8</a></span>
+              <span class="evidence-note">The next act of separation</span>
+            </li>
+            <li class="evidence-item">
+              <span class="evidence-ref"><a href="https://www.bibleodyssey.org/articles/the-enuma-elish-and-the-bible/" target="_blank" rel="noopener">Babylonian Enuma Elish</a></span>
+              <span class="evidence-note">Opening lines — for comparison of watery chaos</span>
+            </li>
+            <li class="evidence-item">
+              <span class="evidence-ref"><a href="https://www.sefaria.org/Jeremiah.4.23" target="_blank" rel="noopener">Jeremiah 4:23</a></span>
+              <span class="evidence-note">A text that uses the same pair of words — the rabbis of Genesis Rabbah 2:4 read the two passages together.</span>
+            </li>
+            <li class="evidence-item">
+              <span class="evidence-ref"><a href="https://www.sefaria.org/Genesis.1.2" target="_blank" rel="noopener">Sefaria — Genesis 1:2</a></span>
+              <span class="evidence-note">Hebrew text with translations, side by side.</span>
+            </li>
+            <li class="evidence-item">
+              <span class="evidence-ref"><a href="https://www.sefaria.org/Onkelos_Genesis.1.2" target="_blank" rel="noopener">Sefaria — Targum Onkelos on Genesis 1:2</a></span>
+              <span class="evidence-note">The ancient Aramaic translation hears a wind from before the Lord blowing over the waters.</span>
+            </li>
+            <li class="evidence-item">
+              <span class="evidence-ref"><a href="https://www.sefaria.org/Rashi_on_Genesis.1.2.4?lang=bi" target="_blank" rel="noopener">Sefaria — Rashi on Genesis 1:2</a></span>
+              <span class="evidence-note">The Spirit of God hovering, “even as a dove hovers over its nest” (Rosenbaum &amp; Silbermann translation).</span>
+            </li>
+            <li class="evidence-item">
+              <span class="evidence-ref"><a href="https://netbible.org/bible/Genesis+1" target="_blank" rel="noopener">NET Bible — Genesis 1</a></span>
+              <span class="evidence-note">Translator notes on the Hebrew of Genesis 1.</span>
+            </li>
+            <li class="evidence-item">
+              <span class="evidence-ref"><a href="https://www.bibleodyssey.org/articles/the-enuma-elish-and-the-bible/" target="_blank" rel="noopener">Bible Odyssey — The Enuma Elish and the Bible</a></span>
+              <span class="evidence-note">How the Babylonian epic compares with Genesis 1 — shared images, different story.</span>
+            </li>
+          </ul>
+        </section>
+
+      </main>
+
+      <!-- ==================================================================
+           FOOTER
+           ================================================================== -->
+      <footer class="archive-footer">
+        <p class="footer-colophon">The Ancient Texts · Genesis · Entry 1_002</p>
+        <nav class="footer-nav" aria-label="Entry navigation">
+          <a class="footer-nav-btn" href="genesis-1_001.html">
+            <span>Previous</span>
+            <span class="footer-nav-sub">When God Began · Genesis 1:1</span>
+          </a>
+          <a class="footer-nav-btn footer-nav-btn--center" href="library.html">
+            <span>Back to Library</span>
+            <span class="footer-nav-sub">Genesis</span>
+          </a>
+          <a class="footer-nav-btn" href="genesis-1_003.html">
+            <span>Next</span>
+            <span class="footer-nav-sub">The Expanse Between the Waters · Genesis 1:6–8</span>
+          </a>
+        </nav>
+      </footer>
+
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const INSPECTOR_WORDS = {
+      tohu: {
+        hebrew: `תֹהוּ וָבֹהוּ`,
+        translit: `tohu vabohu`,
+        gloss: `“formless and void” (KJV)`,
+        badge: `Gen 1:2 · Strong’s H8414 & H922`,
+        parse: `Two nouns, both masculine singular — tohu (“emptiness”) joined to vabohu (“and void”) by the conjunction va-.`,
+        note: `Root t-h-w, “emptiness, futility.” Bohu has no known meaning outside this pair — Robert Alter suggests it was coined to rhyme with and reinforce tohu. The pair recurs in Isaiah 34:11 and Jeremiah 4:23, both pictures of a world undone.`
+      },
+      choshek: {
+        hebrew: `חֹשֶׁךְ`,
+        translit: `choshek`,
+        gloss: `“darkness”`,
+        badge: `Gen 1:2 · Strong’s H2822`,
+        parse: `Noun, masculine singular — “darkness.” Here joined to the conjunction ve- (“and”).`,
+        note: `Root ch-sh-k, “to be dark.” Darkness is the first thing named after the unformed earth, and in verses 4–5 God names it “night.”`
+      },
+      tehom: {
+        hebrew: `תְהוֹם`,
+        translit: `tehom`,
+        gloss: `“the deep”`,
+        badge: `Gen 1:2 · Strong’s H8415`,
+        parse: `Noun — “the deep,” in the phrase “the face of the deep” (al-penei tehom).`,
+        note: `Root t-h-m. Cognate with Tiamat, the Babylonian goddess of salty waters — yet here the deep is not a person or an enemy, only water.`
+      },
+      ruach: {
+        hebrew: `רוּחַ אֱלֹהִים`,
+        translit: `ruach elohim`,
+        gloss: `“wind, breath, or spirit of God”`,
+        badge: `Gen 1:2 · Strong’s H7307 & H430`,
+        parse: `Noun in construct state (ruach, “wind / spirit / breath”) + elohim, plural in form — “of God.” The construction leaves the exact force open.`,
+        note: `The ancient witnesses split: Targum Onkelos hears a wind from before the Lord, while Rashi hears the Spirit hovering like a dove over its nest.`
+      },
+      merachefet: {
+        hebrew: `מְרַחֶפֶת`,
+        translit: `merachefet`,
+        gloss: `“hovering” (or “fluttering”)`,
+        badge: `Gen 1:2 · Strong’s H7363`,
+        parse: `Verb, Piel participle, feminine singular — “hovering.” The participle describes an action in progress.`,
+        note: `Root r-ch-f, “to hover, flutter.” Its only other Piel use is the eagle hovering over its young in Deuteronomy 32:11 — a bird image, not a storm.`
+      },
+      boqer: {
+        hebrew: `בֹּקֶר`,
+        translit: `boqer`,
+        gloss: `“morning”`,
+        badge: `Gen 1:5 · Strong’s H1242`,
+        parse: `Noun, masculine singular — “morning.” Paired with erev (“evening”) to frame the first day.`,
+        note: `Root b-q-r, “to break forth, dawn.” Morning closes the day here, not opens it — evening comes first.`
+      }
+    };
+
+    const COSMOS_STAGES = [
+      {
+        tag: `Verse 2 · Uninhabitable Potential`,
+        heading: `Darkness over the Deep & Ruach Above the Waters`,
+        desc: `The world opens in a watery, unformed expanse (tohu vabohu) shrouded in darkness over the deep (tehom), while ruach elohim hovers over the surface.`,
+        showWind: true,
+        showLight: false,
+        showDivision: false
+      },
+      {
+        tag: `Verse 3 · Spoken Command`,
+        heading: `“Let there be light.”`,
+        desc: `Light enters by speech, not by combat with a sea monster. On the temporal reading, matter is not fashioned from nothing here; light breaks into an existing dark, watery state.`,
+        showWind: true,
+        showLight: true,
+        showDivision: false
+      },
+      {
+        tag: `Verses 4–5 · First Boundary`,
+        heading: `Separation into Day and Night`,
+        desc: `God separates light from darkness and names them Day (yom) and Night (laylah). Evening then morning completes the first day (yom echad).`,
+        showWind: false,
+        showLight: false,
+        showDivision: true
+      }
+    ];
+
+    const TEA_READINGS = {
+      wind: {
+        quote: `“…a wind from God hovering over the waters…”`,
+        note: `My own rendering: ruach elohim as wind — the same hovering verb, a different noun.`
+      },
+      spirit: {
+        quote: `“…the spirit of God hovering over the waters…”`,
+        note: `The traditional reading: ruach elohim as the Spirit of God — Rashi pictures it like a dove hovering over its nest.`
+      }
+    };
+
+
+    let currentState = {
+      verse: 'all',
+      term: 'tohu',
+      cosmosStage: 0,
+      tea: 'wind'
+    };
+
+    function selectVerse(verse) {
+      currentState.verse = verse;
+      const buttons = document.querySelectorAll('.verse-filter-group .archival-btn');
+      buttons.forEach(function (btn) {
+        if (btn.dataset.verse === verse) {
+          btn.classList.add('is-active');
+        } else {
+          btn.classList.remove('is-active');
+        }
+      });
+
+      const spans = document.querySelectorAll('.verse-span');
+      spans.forEach(function (span) {
+        if (verse === 'all') {
+          span.classList.remove('is-dimmed', 'is-highlighted');
+        } else if (span.dataset.v === verse) {
+          span.classList.remove('is-dimmed');
+          span.classList.add('is-highlighted');
+        } else {
+          span.classList.remove('is-highlighted');
+          span.classList.add('is-dimmed');
+        }
+      });
+      persistState();
+    }
+
+    function setCosmosStage(idx) {
+      const safeIdx = Number(idx);
+      const stage = COSMOS_STAGES[safeIdx];
+      if (!stage) return;
+      currentState.cosmosStage = safeIdx;
+
+      const buttons = document.querySelectorAll('.cosmos-steps .archival-btn');
+      buttons.forEach(function (btn) {
+        if (Number(btn.dataset.stage) === safeIdx) {
+          btn.classList.add('is-active');
+        } else {
+          btn.classList.remove('is-active');
+        }
+      });
+
+      const tagEl = document.getElementById('cosmos-step-tag');
+      const headEl = document.getElementById('cosmos-step-heading');
+      const descEl = document.getElementById('cosmos-step-desc');
+      if (tagEl) tagEl.textContent = stage.tag;
+      if (headEl) headEl.textContent = stage.heading;
+      if (descEl) descEl.textContent = stage.desc;
+
+      const windEl = document.getElementById('svg-wind');
+      const lightEl = document.getElementById('svg-light');
+      const divEl = document.getElementById('svg-division');
+      if (windEl) windEl.setAttribute('opacity', stage.showWind ? '1' : '0.18');
+      if (lightEl) lightEl.setAttribute('opacity', stage.showLight ? '1' : '0');
+      if (divEl) divEl.setAttribute('opacity', stage.showDivision ? '1' : '0');
+
+      persistState();
+    }
+
+    function selectInspectorTerm(termKey) {
+      const word = INSPECTOR_WORDS[termKey];
+      if (!word) return;
+      currentState.term = termKey;
+
+      const chips = document.querySelectorAll('.hebrew-chip');
+      chips.forEach(function (btn) {
+        btn.setAttribute('aria-pressed', btn.dataset.insp === termKey ? 'true' : 'false');
+      });
+
+      const hebrewEl = document.getElementById('insp-hebrew');
+      const translitEl = document.getElementById('insp-translit');
+      const glossEl = document.getElementById('insp-gloss');
+      const badgeEl = document.getElementById('insp-badge');
+      const parseEl = document.getElementById('insp-parse');
+      const noteEl = document.getElementById('insp-note');
+
+      if (hebrewEl) hebrewEl.textContent = word.hebrew;
+      if (translitEl) translitEl.textContent = word.translit;
+      if (glossEl) glossEl.textContent = word.gloss;
+      if (badgeEl) badgeEl.textContent = word.badge;
+      if (parseEl) parseEl.textContent = word.parse;
+      if (noteEl) noteEl.textContent = word.note;
+
+      persistState();
+    }
+
+    function selectTeaReading(mode) {
+      const reading = TEA_READINGS[mode];
+      if (!reading) return;
+      currentState.tea = mode;
+
+      const btns = document.querySelectorAll('.tea-toggle-row .archival-btn');
+      btns.forEach(function (btn) {
+        if (btn.dataset.tea === mode) {
+          btn.classList.add('is-active');
+        } else {
+          btn.classList.remove('is-active');
+        }
+      });
+
+      const quoteEl = document.getElementById('tea-quote');
+      const noteEl = document.getElementById('tea-note');
+      if (quoteEl) quoteEl.textContent = reading.quote;
+      if (noteEl) noteEl.textContent = reading.note;
+
+      persistState();
+    }
+
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(currentState);
+        }
+      } catch (err) {
+        // Standalone HTML — no host state available
+      }
+    }
+
+    async function initArchiveEntry() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            currentState = Object.assign(currentState, saved);
+            if (saved.verse) selectVerse(saved.verse);
+            if (typeof saved.cosmosStage === 'number') setCosmosStage(saved.cosmosStage);
+            if (saved.term) selectInspectorTerm(saved.term);
+            if (saved.tea) selectTeaReading(saved.tea);
+          }
+        }
+      } catch (err) {
+        // Proceed with default view state if host state is unavailable
+      } finally {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+          window.notebookAppApi.notifyAppReady();
+        }
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initArchiveEntry);
+  </script>
+</body>
+</html>

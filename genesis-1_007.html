@@ -1,0 +1,1820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>The Ancient Texts — Genesis · Entry 1_007: Living Creatures of the Earth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Frank+Ruhl+Libre:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Lato:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Nocturne surface tiers tuned to the Archive charcoal & parchment palette */
+      --background: #171717;
+      --surface-container-low: #1e1d1b;
+      --surface-container: #292725;
+      --surface-container-high: #34312e;
+
+      /* Text */
+      --on-surface: #F4F0E8;
+      --on-surface-variant: #D8CCB6;
+
+      /* Borders */
+      --outline: #756142;
+      --outline-variant: #3b3630;
+
+      /* Accents */
+      --primary: #B08A50;
+      --primary-bright: #C9A467;
+      --on-primary: #171717;
+      --primary-container: #2b2419;
+      --on-primary-container: #F4F0E8;
+      --secondary: #8c7e6a;
+      --tertiary: #C9A467;
+      --error: #e07a5f;
+      --on-error: #1a0906;
+
+      /* Data & diagram series */
+      --data-1: #B08A50;
+      --data-2: #D8CCB6;
+      --data-3: #8fa893;
+      --data-4: #c47d5e;
+      --data-context: #524b42;
+
+      /* Semantic & focus */
+      --positive: #8fa893;
+      --warning: #C9A467;
+      --focus: #C9A467;
+
+      /* Fonts */
+      --font-headline: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+      --font-hebrew: 'Frank Ruhl Libre', 'Cormorant Garamond', serif;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.5rem, 1.6rem + 3.6vw, 4.25rem);
+      --headline-size: clamp(1.75rem, 1.35rem + 1.5vw, 2.375rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --gold-rule: 1px solid color-mix(in srgb, var(--primary) 45%, transparent);
+      --panel-highlight: inset 0 1px 0 color-mix(in srgb, var(--on-surface) 6%, transparent);
+      --brass-glow: radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--primary) 12%, transparent), transparent 60%);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --brass-tint-strong: color-mix(in srgb, var(--primary) 24%, transparent);
+      --stone-tint: color-mix(in srgb, var(--on-surface-variant) 8%, transparent);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.12em;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-medium: 360ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      background-repeat: no-repeat;
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: var(--space-md);
+      z-index: 100;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-decoration: none;
+      border-radius: var(--rounded);
+    }
+
+    .skip-link:focus {
+      left: var(--space-md);
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .archive-shell {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+    }
+
+    /* LOCKED MASTHEAD HEADER */
+    .archive-masthead {
+      text-align: center;
+      padding: var(--space-xl) var(--space-md) var(--space-xl);
+      border-bottom: var(--gold-rule);
+      margin-bottom: var(--space-xl);
+    }
+
+    .series-kicker {
+      margin: 0 0 var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--primary-bright);
+    }
+
+    .path-line {
+      margin: 0 0 var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+    }
+
+    .lesson-title {
+      margin: 0 auto var(--space-md);
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      max-width: 18ch;
+    }
+
+    .lesson-lede {
+      margin: 0 auto;
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4rem);
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+      max-width: 52ch;
+    }
+
+    /* IN THIS ENTRY (VERTICAL CONTENTS) */
+    .contents-panel {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-2xl);
+    }
+
+    .contents-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+
+    .contents-heading {
+      margin: 0;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary-bright);
+      font-weight: 500;
+    }
+
+    .contents-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: transparent;
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .contents-toggle:hover {
+      background: var(--brass-tint);
+      color: var(--on-surface);
+    }
+
+    .contents-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .contents-link {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-md);
+      padding: 0.35rem var(--space-sm);
+      min-height: 44px;
+      align-items: center;
+      border-radius: var(--rounded);
+      text-decoration: none;
+      color: var(--on-surface-variant);
+      font-size: 0.96rem;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .contents-link:hover,
+    .contents-link.is-active {
+      background: var(--brass-tint);
+      color: var(--on-surface);
+    }
+
+    .contents-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary-bright);
+      min-width: 1.75rem;
+      flex-shrink: 0;
+    }
+
+    /* SECTIONS */
+    .entry-section {
+      padding: var(--space-xl) 0;
+      border-bottom: var(--hairline);
+    }
+
+    .entry-section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-header {
+      margin-bottom: var(--space-lg);
+    }
+
+    .section-num {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary-bright);
+      margin-bottom: var(--space-xs);
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+    }
+
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 68ch;
+      color: var(--on-surface);
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    .muted-note {
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+    }
+
+    /* SECTION 01: SCRIPTURE WELL, SIDE-BY-SIDE, INSPECTOR & SYNTAX */
+    .scripture-well {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+
+    .well-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary-bright);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .hebrew-block {
+      direction: rtl;
+      text-align: right;
+      font-family: var(--font-hebrew);
+      font-size: clamp(1.5rem, 1.25rem + 1.1vw, 2rem);
+      line-height: 1.85;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+
+    .verse-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary-bright);
+      margin-left: var(--space-sm);
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .translit-block {
+      font-style: italic;
+      color: var(--on-surface-variant);
+      font-size: 1rem;
+      line-height: 1.65;
+      margin: 0 0 var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+      max-width: none;
+    }
+
+    .translation-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+
+    .translation-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .translation-card p {
+      max-width: none;
+      margin: 0;
+      color: var(--on-surface-variant);
+    }
+
+    /* INTERACTIVE PANELS */
+    .interactive-box {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+
+    .interactive-box:last-child {
+      margin-bottom: 0;
+    }
+
+    .interactive-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .interactive-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .interactive-hint {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .token-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      direction: rtl;
+    }
+
+    .token-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-hebrew);
+      font-size: 1.3rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .token-btn:hover {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+
+    .token-btn.is-selected,
+    .token-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .readout-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .readout-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-md);
+      margin-bottom: var(--space-sm);
+    }
+
+    .readout-hebrew {
+      font-family: var(--font-hebrew);
+      font-size: 1.5rem;
+      color: var(--primary-bright);
+      direction: rtl;
+    }
+
+    .readout-translit {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0.05em;
+    }
+
+    .readout-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary-bright);
+      background: var(--brass-tint);
+      padding: 0.15rem var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    .readout-gloss {
+      margin: 0 0 var(--space-xs);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .readout-note {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.96rem;
+      max-width: none;
+    }
+
+    /* SYNTAX MODEL TOGGLE */
+    .toggle-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .mode-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .mode-btn:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    .mode-btn.is-active,
+    .mode-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 500;
+    }
+
+    .sequence-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+
+    .sequence-col {
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+    }
+
+    .sequence-col strong {
+      color: var(--primary-bright);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      display: block;
+      margin-bottom: var(--space-xs);
+      font-weight: 500;
+    }
+
+    /* SECTION 02: ORIGINS FACT GRID */
+    .origins-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .origin-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .origin-label {
+      margin: 0 0 var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary-bright);
+    }
+
+    .origin-value {
+      margin: 0;
+      color: var(--on-surface);
+      font-size: 0.98rem;
+      line-height: 1.5;
+    }
+
+    /* SECTION 03: TAXONOMY SVG & ECOLOGICAL EXPLORER */
+    .taxonomy-shell {
+      container-type: inline-size;
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+
+    .taxonomy-svg-wrap {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .taxonomy-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .zone-group {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+
+    .zone-group:focus-visible {
+      outline: 2px solid var(--focus);
+    }
+
+    .zone-rect {
+      transition: fill var(--dur-short) var(--ease-out), stroke var(--dur-short) var(--ease-out);
+    }
+
+    .taxonomy-controls {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .taxon-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      min-height: 54px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .taxon-tab:hover {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+
+    .taxon-tab.is-active,
+    .taxon-tab[aria-pressed="true"] {
+      background: var(--brass-tint-strong);
+      border-color: var(--primary);
+      color: var(--on-surface);
+    }
+
+    .taxon-tab-heb {
+      font-family: var(--font-hebrew);
+      font-size: 1.15rem;
+      color: var(--primary-bright);
+    }
+
+    .taxon-tab-name {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.04em;
+    }
+
+    .taxon-detail-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: var(--space-md);
+      align-items: start;
+    }
+
+    .taxon-facts {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      font-size: 0.94rem;
+      color: var(--on-surface-variant);
+    }
+
+    .taxon-facts li strong {
+      color: var(--primary-bright);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+    }
+
+    @container (max-width: 560px) {
+      .taxonomy-controls {
+        grid-template-columns: 1fr;
+      }
+      .taxon-detail-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* SECTION 04: EVIDENCE TWO-COLUMN SPLIT */
+    .evidence-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+
+    .evidence-col {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .evidence-col--limits {
+      background: var(--surface-container-low);
+    }
+
+    .evidence-heading {
+      margin: 0 0 var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--gold-rule);
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .evidence-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.98rem;
+    }
+
+    .evidence-list li::marker {
+      color: var(--primary);
+    }
+
+    /* SECTION 05: LEXICON DOSSIER */
+    .lexicon-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+
+    .lexicon-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .lexicon-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+
+    .lexicon-heb {
+      font-family: var(--font-hebrew);
+      font-size: 1.65rem;
+      color: var(--primary-bright);
+      direction: rtl;
+    }
+
+    .lexicon-strongs {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      background: var(--stone-tint);
+      padding: 0.15rem var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    .lexicon-translit {
+      margin: 0 0 var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0.04em;
+    }
+
+    .lexicon-body {
+      margin: 0;
+      font-size: 0.96rem;
+      color: var(--on-surface);
+    }
+
+    .verb-shift-bar {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-left: 2px solid var(--primary);
+      border-radius: 0 var(--rounded-lg) var(--rounded-lg) 0;
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    /* SECTION 06: DAY 6 SPLIT TIMELINE & COMMENTARY */
+    .day6-split-viz {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin: var(--space-lg) 0;
+    }
+
+    .day6-track {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .day6-half {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .day6-half--active {
+      border-color: var(--primary);
+      background: var(--primary-container);
+    }
+
+    .day6-badge {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary-bright);
+      margin-bottom: var(--space-xs);
+    }
+
+    .day6-half h3 {
+      margin: 0 0 var(--space-xs);
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .day6-half p {
+      margin: 0;
+      font-size: 0.93rem;
+      color: var(--on-surface-variant);
+    }
+
+    .source-quote {
+      border-left: 2px solid var(--primary);
+      padding: var(--space-sm) var(--space-lg);
+      margin: var(--space-lg) 0 0;
+      background: var(--surface-container-low);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+    }
+
+    .source-quote p {
+      font-style: italic;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .source-quote cite {
+      font-style: normal;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary-bright);
+    }
+
+    /* SECTION 07: ANCIENT TEA */
+    .tea-card {
+      background: var(--primary-container);
+      border: 1px solid color-mix(in srgb, var(--primary) 45%, transparent);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+    }
+
+    .tea-disclaimer {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.03em;
+      color: var(--primary-bright);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-md);
+      border-bottom: var(--gold-rule);
+      max-width: none;
+    }
+
+    .tea-prose {
+      font-size: 1.06rem;
+      line-height: 1.72;
+      color: var(--on-surface);
+      max-width: 65ch;
+      margin: 0;
+    }
+
+    /* SECTION 08: HUMAN CONNECTION */
+    .reflection-block {
+      font-family: var(--font-headline);
+      font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      line-height: 1.55;
+      color: var(--on-surface);
+      border-left: 2px solid var(--primary);
+      padding-left: var(--space-lg);
+      max-width: 56ch;
+    }
+
+    /* SECTION 09: CONSIDER THIS */
+    .question-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .question-item {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      gap: var(--space-md);
+      align-items: baseline;
+    }
+
+    .question-index {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary-bright);
+      flex-shrink: 0;
+    }
+
+    /* SECTION 10: FOLLOW THE EVIDENCE */
+    .evidence-refs {
+      list-style: none;
+      margin: 0 0 var(--space-lg);
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .evidence-ref-item {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .evidence-ref-title {
+      font-weight: 700;
+      color: var(--primary-bright);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+
+    .evidence-ref-desc {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+      max-width: none;
+    }
+
+    .source-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .source-list li {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      padding: var(--space-xs) 0;
+      border-bottom: var(--hairline);
+    }
+
+    .source-list li:last-child {
+      border-bottom: none;
+    }
+
+    .source-domain {
+      color: var(--primary-bright);
+    }
+
+    /* LOCKED ARCHIVE FOOTER */
+    .archive-footer {
+      margin-top: var(--space-2xl);
+      padding-top: var(--space-xl);
+      border-top: var(--gold-rule);
+    }
+
+    .footer-colophon {
+      margin: 0 0 var(--space-lg);
+      text-align: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+    }
+
+    .footer-nav {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .footer-ctrl {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 64px;
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      text-decoration: none;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .footer-ctrl:hover {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+
+    .footer-ctrl--muted {
+      opacity: 0.72;
+    }
+
+    .footer-ctrl-dir {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary-bright);
+      margin-bottom: var(--space-xs);
+    }
+
+    .footer-ctrl-title {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    /* RESPONSIVE MOBILE-FIRST BREAKPOINTS */
+    @media (max-width: 640px) {
+      .archive-shell {
+        padding: var(--space-md) var(--space-md) var(--space-xl);
+      }
+
+      .contents-toggle {
+        display: inline-flex;
+      }
+
+      .contents-list.is-collapsed {
+        display: none;
+      }
+
+      .translation-grid,
+      .evidence-split,
+      .sequence-strip,
+      .day6-track,
+      .footer-nav {
+        grid-template-columns: 1fr;
+      }
+
+      .tea-card {
+        padding: var(--space-lg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to entry content</a>
+
+  <div class="archive-shell">
+    <header class="archive-masthead">
+      <p class="series-kicker">The Ancient Texts</p>
+      <p class="path-line">Genesis · Entry 1_007</p>
+      <h1 class="lesson-title">Living Creatures of the Earth</h1>
+      <p class="lesson-lede">An exploration of Genesis 1:24–25, the land brought to life, and the double agency of earth and maker.</p>
+    </header>
+
+    <nav class="contents-panel" aria-label="In This Entry">
+      <div class="contents-header">
+        <h2 class="contents-heading">In This Entry</h2>
+        <button
+          type="button"
+          class="contents-toggle"
+          id="contents-toggle-btn"
+          aria-expanded="true"
+          aria-controls="contents-list"
+          onclick="toggleContentsList()"
+        >Hide</button>
+      </div>
+      <ol class="contents-list" id="contents-list">
+        <li><a class="contents-link" href="#sec-01"><span class="contents-num">01</span><span>The Reading</span></a></li>
+        <li><a class="contents-link" href="#sec-02"><span class="contents-num">02</span><span>Origins at a Glance</span></a></li>
+        <li><a class="contents-link" href="#sec-03"><span class="contents-num">03</span><span>Set the Scene + Life in Their World</span></a></li>
+        <li><a class="contents-link" href="#sec-04"><span class="contents-num">04</span><span>The Historical Record</span></a></li>
+        <li><a class="contents-link" href="#sec-05"><span class="contents-num">05</span><span>Language Under the Lens</span></a></li>
+        <li><a class="contents-link" href="#sec-06"><span class="contents-num">06</span><span>Read Between the Lines</span></a></li>
+        <li><a class="contents-link" href="#sec-07"><span class="contents-num">07</span><span>Ancient Tea</span></a></li>
+        <li><a class="contents-link" href="#sec-08"><span class="contents-num">08</span><span>The Human Connection</span></a></li>
+        <li><a class="contents-link" href="#sec-09"><span class="contents-num">09</span><span>Consider This</span></a></li>
+        <li><a class="contents-link" href="#sec-10"><span class="contents-num">10</span><span>Follow the Evidence</span></a></li>
+      </ol>
+    </nav>
+
+    <main id="main-content">
+      <!-- 01. THE READING -->
+      <section class="entry-section" id="sec-01" aria-labelledby="heading-01">
+        <div class="section-header">
+          <span class="section-num">01</span>
+          <h2 class="section-title" id="heading-01">The Reading</h2>
+        </div>
+
+        <div class="scripture-well">
+          <p class="well-label">Masoretic Hebrew · Genesis 1:24–25</p>
+          <div class="hebrew-block" lang="he" dir="rtl">
+            <div><span class="verse-tag">1:24</span> וַיֹּאמֶר אֱלֹהִים תּוֹצֵא הָאָרֶץ נֶפֶשׁ חַיָּה לְמִינָהּ בְּהֵמָה וָרֶמֶשׂ וְחַיְתוֹ־אֶרֶץ לְמִינָהּ וַיְהִי־כֵן׃</div>
+            <div><span class="verse-tag">1:25</span> וַיַּעַשׂ אֱלֹהִים אֶת־חַיַּת הָאָרֶץ לְמִינָהּ וְאֶת־הַבְּהֵמָה לְמִינָהּ וְאֵת כָּל־רֶמֶשׂ הָאֲדָמָה לְמִינֵהוּ וַיַּרְא אֱלֹהִים כִּי־טוֹב׃</div>
+          </div>
+
+          <p class="well-label">Transliteration</p>
+          <p class="translit-block">
+            Vayomer elohim totze ha’aretz nefesh chayah leminah behemah varames vechayeto-erets leminah vayehi-khen. Vaya‘as elohim et-chayyat ha’aretz leminah ve’et-habbehemah leminah ve’et kol-remes ha’adamah leminehu vayyar’ elohim ki-tov.
+          </p>
+
+        </div>
+
+        <div class="translation-grid">
+          <article class="translation-card">
+            <p class="well-label">OEB · Open English Bible (Public Domain)</p>
+            <p>Then God said, “Let the earth produce all kinds of living creatures: cattle and reptiles and wild beasts.” It was so. So God made all the different kinds of wild beasts, and the cattle, and everything that crawls upon the ground. God saw that it was good.</p>
+          </article>
+          <article class="translation-card">
+            <p class="well-label">KJV · King James Version (Public Domain)</p>
+            <p>And God said, Let the earth bring forth the living creature after his kind, cattle, and creeping thing, and beast of the earth after his kind: and it was so. And God made the beast of the earth after his kind, and cattle after their kind, and every thing that creepeth upon the earth after his kind: and God saw that it was good.</p>
+          </article>
+        </div>
+
+        <!-- Syntax Comparison Toggle -->
+        <div class="interactive-box">
+          <div class="interactive-head">
+            <h3 class="interactive-title">Agency &amp; Syntax Comparison</h3>
+            <span class="interactive-hint">Compare how readers relate v.24 and v.25</span>
+          </div>
+          <div class="toggle-group" role="group" aria-label="Syntax reading models">
+            <button type="button" class="mode-btn is-active" data-syntax="dual" aria-pressed="true" onclick="setSyntaxMode('dual')">Dual-Agency Reading</button>
+            <button type="button" class="mode-btn" data-syntax="mediated" aria-pressed="false" onclick="setSyntaxMode('mediated')">Mediated-Execution Reading</button>
+          </div>
+          <div class="readout-well" id="syntax-readout" aria-live="polite">
+            <p class="readout-gloss" id="sr-title">Dual-Agency Reading (Generative Earth + Divine Craft)</p>
+            <p class="readout-note" id="sr-desc">Verse 24 summons the land with a causative jussive (totze, “let the earth bring forth”), casting the earth as an active generative medium — as in Day 3 (command tadshe’, v. 11; the earth “brought forth,” vatotze, v. 12). Verse 25 then shifts subject to God (vaya‘as, “and God made”), anchoring the resulting creatures within ordered divine craftsmanship.</p>
+            <div class="sequence-strip">
+              <div class="sequence-col">
+                <strong>Verse 24 Sequence (Command)</strong>
+                <span>1. behemah (domestic) → 2. remes (creeping) → 3. chayeto-erets (wild)</span>
+              </div>
+              <div class="sequence-col">
+                <strong>Verse 25 Sequence (Execution)</strong>
+                <span>1. chayyat ha’aretz (wild) → 2. behemah (domestic) → 3. remes ha’adamah (soil-creeping)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02. ORIGINS AT A GLANCE -->
+      <section class="entry-section" id="sec-02" aria-labelledby="heading-02">
+        <div class="section-header">
+          <span class="section-num">02</span>
+          <h2 class="section-title" id="heading-02">Origins at a Glance</h2>
+        </div>
+
+        <div class="origins-grid">
+          <div class="origin-card">
+            <p class="origin-label">Who</p>
+            <p class="origin-value">Priestly tradition (P) — scholarly attribution</p>
+          </div>
+          <div class="origin-card">
+            <p class="origin-label">What</p>
+            <p class="origin-value">Creation of land animals—livestock, wild beasts, and creeping things—ordered by kind</p>
+          </div>
+          <div class="origin-card">
+            <p class="origin-label">When</p>
+            <p class="origin-value">Composition roughly 6th–5th century BCE — scholarly dating</p>
+          </div>
+          <div class="origin-card">
+            <p class="origin-label">Where</p>
+            <p class="origin-value">Exilic or early post-exilic Judean context — scholarly reconstruction</p>
+          </div>
+          <div class="origin-card">
+            <p class="origin-label">How</p>
+            <p class="origin-value">The earth is commanded to bring forth life; God then makes each category</p>
+          </div>
+          <div class="origin-card">
+            <p class="origin-label">Why</p>
+            <p class="origin-value">The passage completes the population of the dry land before humanity arrives</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03. SET THE SCENE + LIFE IN THEIR WORLD -->
+      <section class="entry-section" id="sec-03" aria-labelledby="heading-03">
+        <div class="section-header">
+          <span class="section-num">03</span>
+          <h2 class="section-title" id="heading-03">Set the Scene + Life in Their World</h2>
+        </div>
+
+        <p>The dry land that emerged from the waters and sprouted vegetation on Day 3 is now summoned to bring forth animal life. In an ancient Levantine world of terraced hills, seasonal pasture, and untamed steppe, the text divides terrestrial creatures into household herds, small ground-crawlers, and wild beasts.</p>
+
+        <div class="taxonomy-shell">
+          <div class="interactive-head">
+            <h3 class="interactive-title">Ancient Judean Land-Life Zones</h3>
+            <span class="interactive-hint">Select a stratum in the diagram or below</span>
+          </div>
+
+          <div class="taxonomy-svg-wrap">
+            <svg class="taxonomy-svg" viewBox="0 0 760 250" role="img" aria-label="Three ecological strata of Day 6 land creatures: pasture herds, ground-level crawlers, and wild steppe beasts">
+              <defs>
+                <linearGradient id="skyWash" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--surface-container-low)" />
+                  <stop offset="100%" stop-color="var(--background)" />
+                </linearGradient>
+              </defs>
+              <rect x="0" y="0" width="760" height="250" fill="url(#skyWash)" rx="4" />
+
+              <!-- Horizon line (Day 3 dry land) -->
+              <line x1="20" y1="54" x2="740" y2="54" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4" />
+              <text x="30" y="38" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.5">DAY 3 DRY LAND · SUMMONED ON DAY 6</text>
+
+              <!-- Zone 1: Behemah (Settlement & Pasture) -->
+              <g class="zone-group" id="svg-zone-behemah" tabindex="0" role="button" aria-label="Inspect Behemah: Domestic Herds" onclick="selectTaxon('behemah')" onkeydown="handleTaxonKey(event, 'behemah')">
+                <rect class="zone-rect" id="rect-behemah" x="24" y="72" width="224" height="154" rx="4" fill="var(--brass-tint-strong)" stroke="var(--primary)" stroke-width="1.5" />
+                <text x="42" y="100" fill="var(--primary-bright)" font-family="JetBrains Mono, monospace" font-size="11">01 · SETTLED PASTURE</text>
+                <text x="42" y="128" fill="var(--on-surface)" font-family="Cormorant Garamond, serif" font-size="22" font-weight="600">Domestic Herds</text>
+                <!-- Minimalist geometric enclosure & horned silhouette -->
+                <path d="M 42 198 L 228 198 M 58 198 L 58 182 M 118 198 L 118 182 M 58 186 L 118 186" stroke="var(--on-surface-variant)" stroke-width="1.25" fill="none" />
+                <path d="M 148 198 L 148 176 L 188 176 L 194 166 L 204 166 L 200 174 L 196 198 M 156 176 L 156 198 M 184 176 L 184 198 M 192 166 C 188 158 182 158 180 162" stroke="var(--primary-bright)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+
+              <!-- Zone 2: Remes (Surface & Soil) -->
+              <g class="zone-group" id="svg-zone-remes" tabindex="0" role="button" aria-label="Inspect Remes: Ground-Level Crawlers" onclick="selectTaxon('remes')" onkeydown="handleTaxonKey(event, 'remes')">
+                <rect class="zone-rect" id="rect-remes" x="268" y="72" width="224" height="154" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1" />
+                <text x="286" y="100" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="11">02 · SOIL &amp; STONE LAYER</text>
+                <text x="286" y="128" fill="var(--on-surface)" font-family="Cormorant Garamond, serif" font-size="22" font-weight="600">Creeping Things</text>
+                <!-- Minimalist ground strata & undulating track -->
+                <line x1="286" y1="198" x2="472" y2="198" stroke="var(--on-surface-variant)" stroke-width="1.25" />
+                <line x1="286" y1="208" x2="472" y2="208" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3" />
+                <path d="M 304 190 Q 324 178 344 190 T 384 190 T 424 190 L 444 186" stroke="var(--data-3)" stroke-width="1.75" fill="none" stroke-linecap="round" />
+                <circle cx="448" cy="186" r="2.5" fill="var(--data-3)" />
+              </g>
+
+              <!-- Zone 3: Chayyat Ha'arets (Steppe & Ridge) -->
+              <g class="zone-group" id="svg-zone-chayyat" tabindex="0" role="button" aria-label="Inspect Chayyat Ha'arets: Wild Beasts" onclick="selectTaxon('chayyat')" onkeydown="handleTaxonKey(event, 'chayyat')">
+                <rect class="zone-rect" id="rect-chayyat" x="512" y="72" width="224" height="154" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1" />
+                <text x="530" y="100" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="11">03 · UNTAMED STEPPE</text>
+                <text x="530" y="128" fill="var(--on-surface)" font-family="Cormorant Garamond, serif" font-size="22" font-weight="600">Wild Beasts</text>
+                <!-- Minimalist ridge line & alert predator contour -->
+                <path d="M 530 198 L 570 170 L 615 188 L 665 162 L 716 198" stroke="var(--outline)" stroke-width="1.25" fill="none" />
+                <path d="M 605 198 L 614 176 L 642 174 L 654 166 L 662 170 L 656 178 L 652 198 M 622 176 L 622 198" stroke="var(--data-4)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+            </svg>
+          </div>
+
+          <div class="taxonomy-controls" role="group" aria-label="Animal categories">
+            <button type="button" class="taxon-tab is-active" id="tab-behemah" aria-pressed="true" onclick="selectTaxon('behemah')">
+              <span class="taxon-tab-heb" lang="he" dir="rtl">בְּהֵמָה</span>
+              <span class="taxon-tab-name">Behemah · Livestock</span>
+            </button>
+            <button type="button" class="taxon-tab" id="tab-remes" aria-pressed="false" onclick="selectTaxon('remes')">
+              <span class="taxon-tab-heb" lang="he" dir="rtl">רֶמֶשׂ</span>
+              <span class="taxon-tab-name">Remes · Crawling Things</span>
+            </button>
+            <button type="button" class="taxon-tab" id="tab-chayyat" aria-pressed="false" onclick="selectTaxon('chayyat')">
+              <span class="taxon-tab-heb" lang="he" dir="rtl">חַיַּת הָאָרֶץ</span>
+              <span class="taxon-tab-name">Chayyat Ha’arets · Wild Beasts</span>
+            </button>
+          </div>
+
+          <div class="readout-well" id="taxon-readout" aria-live="polite">
+            <div class="taxon-detail-grid">
+              <div>
+                <p class="readout-gloss" id="tr-title">Domestic Herds &amp; Working Animals</p>
+                <p class="readout-note" id="tr-desc">Domestic herds and working animals anchored household wealth, plow agriculture, milk, wool, and sacrificial practice across Iron Age and Persian-period Judah.</p>
+              </div>
+              <ul class="taxon-facts" id="tr-facts">
+                <li><strong>Daily Role:</strong> Traction, dairy, fiber, and herd wealth</li>
+                <li><strong>Boundary:</strong> Fenced pastures &amp; village pens</li>
+                <li><strong>Verse 25 Shift:</strong> Moves from 1st to 2nd position</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04. THE HISTORICAL RECORD -->
+      <section class="entry-section" id="sec-04" aria-labelledby="heading-04">
+        <div class="section-header">
+          <span class="section-num">04</span>
+          <h2 class="section-title" id="heading-04">The Historical Record</h2>
+        </div>
+
+        <p>The text says five times in two verses that land creatures emerge “after his kind” (KJV), echoing the taxonomic cadence used earlier for plants, birds, and sea life. The refrain can be read as an ancient interest in boundary-keeping and order — a concern with kinds and categories, not with modern evolutionary biology. Equally striking is what is absent: unlike Day 5, where verse 21 singles out the “great sea monsters” (<em>tanninim</em>), Day 6 names no terrestrial monsters.</p>
+
+        <div class="evidence-split">
+          <article class="evidence-col">
+            <h3 class="evidence-heading">What Evidence Establishes</h3>
+            <ul class="evidence-list">
+              <li>The text groups all terrestrial fauna into three broad observational domains—domestic herds, ground-level crawlers, and wild beasts—organized by habitat and relationship to settled life.</li>
+              <li>Mesopotamian cosmogonies such as the Babylonian <em>Enuma Elish</em> (Tablets IV–VI, translated by Stephanie Dalley, 1989) portray cosmic formation — sky and earth from Tiamat’s body — out of divine warfare. Genesis 1:24–25 contains no combat myth and no divine birth.</li>
+              <li>Zooarchaeological work at Iron Age Jerusalem and its hinterland (Sapir-Hen, Gadot &amp; Finkelstein, BASOR 375, 2016) shows an agrarian economy centered on sheep, goats, and cattle, with hunted wild species a minor part of the assemblages.</li>
+            </ul>
+          </article>
+
+          <article class="evidence-col evidence-col--limits">
+            <h3 class="evidence-heading">What Evidence Cannot Establish</h3>
+            <ul class="evidence-list">
+              <li>Historical evidence cannot prove whether the Priestly authors were directly polemicizing against a written Babylonian tablet or drawing on broader West Semitic traditions in exile.</li>
+              <li>The text does not state why verse 24 places domestic beasts first while verse 25 places wild beasts first, leaving stylistic variation and thematic emphasis open to debate.</li>
+              <li>Archaeology cannot determine exactly how an ancient Judean scribe classified borderline species—such as small burrowing mammals—between <em>remes</em> and <em>chayyat ha’aretz</em>.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- 05. LANGUAGE UNDER THE LENS -->
+      <section class="entry-section" id="sec-05" aria-labelledby="heading-05">
+        <div class="section-header">
+          <span class="section-num">05</span>
+          <h2 class="section-title" id="heading-05">Language Under the Lens</h2>
+        </div>
+
+        <!-- Interactive Hebrew Word Inspector -->
+        <div class="interactive-box">
+          <div class="interactive-head">
+            <h3 class="interactive-title">Hebrew Word Inspector</h3>
+            <span class="interactive-hint">Select a term from vv. 24–25 to inspect its grammar</span>
+          </div>
+          <div class="token-row" role="group" aria-label="Hebrew terms in Genesis 1:24–25">
+            <button type="button" class="token-btn is-selected" data-word="totze" aria-pressed="true" onclick="inspectWord('totze')">תּוֹצֵא</button>
+            <button type="button" class="token-btn" data-word="nefesh" aria-pressed="false" onclick="inspectWord('nefesh')">נֶפֶשׁ חַיָּה</button>
+            <button type="button" class="token-btn" data-word="leminah" aria-pressed="false" onclick="inspectWord('leminah')">לְמִינָהּ</button>
+            <button type="button" class="token-btn" data-word="behemah" aria-pressed="false" onclick="inspectWord('behemah')">בְּהֵמָה</button>
+            <button type="button" class="token-btn" data-word="remes" aria-pressed="false" onclick="inspectWord('remes')">וָרֶמֶשׂ</button>
+            <button type="button" class="token-btn" data-word="chayeto" aria-pressed="false" onclick="inspectWord('chayeto')">וְחַיְתוֹ־אֶרֶץ</button>
+            <button type="button" class="token-btn" data-word="vayaas" aria-pressed="false" onclick="inspectWord('vayaas')">וַיַּעַשׂ</button>
+          </div>
+          <div class="readout-well" id="word-readout" aria-live="polite">
+            <div class="readout-meta">
+              <span class="readout-hebrew" id="wr-hebrew" lang="he" dir="rtl">תּוֹצֵא</span>
+              <span class="readout-translit" id="wr-translit">totze — “Let [the earth] bring forth / cause to come out”</span>
+              <span class="readout-tag" id="wr-badge">Gen 1:24 · Strong’s H3318</span>
+            </div>
+            <p class="readout-gloss" id="wr-parse">Hiphil jussive, 3rd person feminine singular, of the verb yatsa (“to go out”).</p>
+            <p class="readout-note" id="wr-desc">From yatsa (“to go out, come forth”). Its grammatical subject is ha’aretz (“the earth”), making the land the immediate agent of the jussive — “let the earth bring forth” — rather than a direct address.</p>
+          </div>
+        </div>
+
+
+        <div class="lexicon-grid">
+          <article class="lexicon-card">
+            <div class="lexicon-top">
+              <span class="lexicon-heb" lang="he" dir="rtl">נֶפֶשׁ חַיָּה</span>
+              <span class="lexicon-strongs">H5315 + H2416</span>
+            </div>
+            <p class="lexicon-translit">nefesh chayah · NEH-fesh khah-YAH</p>
+            <p class="lexicon-body">First applied to aquatic creatures (1:20–21), it now covers land animals (1:24) — and will cover all animals including birds (1:30) and the human (2:7), pointing to embodied breath rather than an immaterial soul.</p>
+          </article>
+
+          <article class="lexicon-card">
+            <div class="lexicon-top">
+              <span class="lexicon-heb" lang="he" dir="rtl">בְּהֵמָה</span>
+              <span class="lexicon-strongs">H929</span>
+            </div>
+            <p class="lexicon-translit">behemah · beh-heh-MAH</p>
+            <p class="lexicon-body">Collective singular for four-footed domesticated livestock—cattle, sheep, goats, and beasts of burden. Both KJV and OEB render it “cattle,” though its semantic range extends to large herd animals generally.</p>
+          </article>
+
+          <article class="lexicon-card">
+            <div class="lexicon-top">
+              <span class="lexicon-heb" lang="he" dir="rtl">רֶמֶשׂ</span>
+              <span class="lexicon-strongs">H7431</span>
+            </div>
+            <p class="lexicon-translit">remes · REH-mes</p>
+            <p class="lexicon-body">From the root <em>ramas</em> (“to glide, crawl, or teem close to the ground”). Covers reptiles and small ground-skimming creatures. Verse 25 pairs it with <em>ha’adamah</em> (“the soil/ground”), tying these creatures closely to the earth’s surface.</p>
+          </article>
+
+        </div>
+
+      </section>
+
+      <!-- 06. READ BETWEEN THE LINES -->
+      <section class="entry-section" id="sec-06" aria-labelledby="heading-06">
+        <div class="section-header">
+          <span class="section-num">06</span>
+          <h2 class="section-title" id="heading-06">Read Between the Lines</h2>
+        </div>
+
+        <p>Unlike Days 1, 2, 4, and 5, the sixth day is split in two. Verses 24–25 complete the non-human animal world and seal it with the verdict <em>ki-tov</em> (“that it was good”) before a single human sentence is spoken. Only in verse 26 does the narrative pivot to humanity.</p>
+
+        <div class="day6-split-viz" aria-label="Structural comparison of the two halves of Day 6">
+          <p class="well-label">Day 6 Literary Architecture</p>
+          <div class="day6-track">
+            <div class="day6-half day6-half--active">
+              <span class="day6-badge">PART A · GENESIS 1:24–25</span>
+              <h3>Land Animals Complete</h3>
+              <p>Divine speech summons the earth (<em>totze</em>); God makes three ordered categories; sealed independently as <em>ki-tov</em> (“good”).</p>
+            </div>
+            <div class="day6-half">
+              <span class="day6-badge">PART B · GENESIS 1:26–31</span>
+              <h3>Humanity Enters an Alive World</h3>
+              <p>Divine deliberation (“Let us make”); humanity commissioned over existing fauna; whole day sealed as <em>tov me’od</em> (“very good”).</p>
+            </div>
+          </div>
+        </div>
+
+        <p>By declaring the land animals good prior to humanity’s arrival, the text gives terrestrial wildlife value and order: the biosphere is already inhabited, moving, and complete before humans step onto it. Rashi, commenting on <em>totze ha’aretz</em>, reads the verb as bringing out into the open what was already created on the first day, only now brought forth — pointing back to his note on 1:14, where he cites Genesis Rabbah 12:4: all things were created on Day 1 and put in place when commanded (Rashi on Genesis 1:24, 11th century CE). That reading cuts against treating the earth as generating life on its own.</p>
+      </section>
+
+      <!-- 07. ANCIENT TEA -->
+      <section class="entry-section" id="sec-07" aria-labelledby="heading-07">
+        <div class="section-header">
+          <span class="section-num">07</span>
+          <h2 class="section-title" id="heading-07">Ancient Tea</h2>
+        </div>
+
+        <div class="tea-card">
+          <p class="tea-disclaimer">Speculative reading — a provocative take. What the text says, what scholars argue, and what I'm speculating are marked as we go.</p>
+          <p class="tea-prose">The text says in Genesis 1:24, <em>totze ha’aretz</em> — “let the earth bring forth” living creatures — just as Day 3 summoned plants. Rashi reads the earth as bringing out only what was already created on the first day: the land releases life, it does not originate it. In Genesis 1:24–25 there is no combat — the earth brings forth living creatures, and God makes them. I’m speculating that the Priestly writer walks a tightrope: granting the earth generative agency in verse 24, then adding in verse 25 that God “made” (<em>vaya‘as</em>) every kind so the land never rivals the maker. Why does Day 3’s plant life get “brought forth” with no “God made,” while the animals do? Does the land look like a partner to you, or a tool?</p>
+        </div>
+      </section>
+
+      <!-- 08. THE HUMAN CONNECTION -->
+      <section class="entry-section" id="sec-08" aria-labelledby="heading-08">
+        <div class="section-header">
+          <span class="section-num">08</span>
+          <h2 class="section-title" id="heading-08">The Human Connection</h2>
+        </div>
+
+        <p class="reflection-block">Before humans appear, the ground is already crowded with creatures that belong to their own ordered kinds. Humanity does not step onto an empty, waiting stage—it arrives as a latecomer inside a world that is already alive and already declared good.</p>
+      </section>
+
+      <!-- 09. CONSIDER THIS -->
+      <section class="entry-section" id="sec-09" aria-labelledby="heading-09">
+        <div class="section-header">
+          <span class="section-num">09</span>
+          <h2 class="section-title" id="heading-09">Consider This</h2>
+        </div>
+
+        <ol class="question-list">
+          <li class="question-item">
+            <span class="question-index">01</span>
+            <p>Why might the text give the earth the active verb “bring forth” (<em>totze</em>) in verse 24 while adding that God “made” (<em>vaya‘as</em>) every category in verse 25?</p>
+          </li>
+          <li class="question-item">
+            <span class="question-index">02</span>
+            <p>How does it change your sense of human dominion in verse 26 to notice that the animal world is finished and declared good before humanity exists?</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- 10. FOLLOW THE EVIDENCE -->
+      <section class="entry-section" id="sec-10" aria-labelledby="heading-10">
+        <div class="section-header">
+          <span class="section-num">10</span>
+          <h2 class="section-title" id="heading-10">Follow the Evidence</h2>
+        </div>
+
+        <ul class="evidence-refs">
+          <li class="evidence-ref-item">
+            <span class="evidence-ref-title">Genesis 1:26–28</span>
+            <p class="evidence-ref-desc">The second half of Day 6, where humanity is created and given a commission relative to the animals already introduced in vv. 24–25.</p>
+          </li>
+          <li class="evidence-ref-item">
+            <span class="evidence-ref-title">Genesis 2:19–20</span>
+            <p class="evidence-ref-desc">The parallel creation account — attributed by scholars to a non-Priestly source — in which YHWH Elohim forms land animals and birds directly from the ground (<em>adamah</em>) and brings them to the human to name.</p>
+          </li>
+          <li class="evidence-ref-item">
+            <span class="evidence-ref-title">Leviticus 11 &amp; Deuteronomy 14</span>
+            <p class="evidence-ref-desc">Priestly and Deuteronomic dietary classifications that subdivide <em>behemah</em>, <em>chayyah</em>, and <em>sheretz</em> into clean and unclean categories.</p>
+          </li>
+          <li class="evidence-ref-item">
+            <span class="evidence-ref-title">Enuma Elish (Tablets IV–VI)</span>
+            <p class="evidence-ref-desc">Ancient Mesopotamian creation epic (translated by Stephanie Dalley, <em>Myths from Mesopotamia</em>, 1989, Oxford University Press) illustrating cosmic formation through divine combat.</p>
+          </li>
+          <li class="evidence-ref-item">
+            <span class="evidence-ref-title"><a href="https://www.sefaria.org/Genesis.1.24" target="_blank" rel="noopener">Sefaria — Genesis 1:24</a></span>
+            <p class="evidence-ref-desc">Hebrew text and English translation of the passage.</p>
+          </li>
+          <li class="evidence-ref-item">
+            <span class="evidence-ref-title"><a href="https://www.sefaria.org/Rashi_on_Genesis.1.24.1?lang=bi" target="_blank" rel="noopener">Sefaria — Rashi on Genesis 1:24</a></span>
+            <p class="evidence-ref-desc">Rashi’s reading of <em>totze</em>, Hebrew with English translation.</p>
+          </li>
+          <li class="evidence-ref-item">
+            <span class="evidence-ref-title"><a href="https://netbible.org/bible/Genesis+1" target="_blank" rel="noopener">NET Bible — Genesis 1</a></span>
+            <p class="evidence-ref-desc">Translator notes on <em>behemah</em>, <em>remes</em>, and <em>chayyat ha’aretz</em>.</p>
+          </li>
+          <li class="evidence-ref-item">
+            <span class="evidence-ref-title"><a href="https://www.bibleodyssey.org/articles/the-creation-of-the-animals/" target="_blank" rel="noopener">Bible Odyssey — The Creation of Animals</a></span>
+            <p class="evidence-ref-desc">Society of Biblical Literature essay on the creation of animals and humanity’s place in the cosmos, including the Genesis 1:29 plant-based diet.</p>
+          </li>
+          <li class="evidence-ref-item">
+            <span class="evidence-ref-title"><a href="https://www.bibleodyssey.org/articles/the-first-creation/" target="_blank" rel="noopener">Bible Odyssey — The First Creation</a></span>
+            <p class="evidence-ref-desc">Society of Biblical Literature essay on Genesis 1:1–2:3 as the ordering of a chaotic cosmos.</p>
+          </li>
+        </ul>
+
+      </section>
+    </main>
+
+    <footer class="archive-footer">
+      <p class="footer-colophon">The Ancient Texts · Genesis · Entry 1_007</p>
+      <nav class="footer-nav" aria-label="Entry Navigation">
+        <a class="footer-ctrl" href="genesis-1_006.html">
+          <span class="footer-ctrl-dir">Previous</span>
+          <span class="footer-ctrl-title">Creatures of Sky and Sea</span>
+        </a>
+        <a class="footer-ctrl" href="library.html">
+          <span class="footer-ctrl-dir">Back to Library</span>
+          <span class="footer-ctrl-title">Genesis</span>
+        </a>
+        <a class="footer-ctrl" href="genesis-1_008.html">
+          <span class="footer-ctrl-dir">Next</span>
+          <span class="footer-ctrl-title">The Creation of Humanity</span>
+        </a>
+      </nav>
+    </footer>
+  </div>
+
+  <script>
+    const WORD_DATA = {
+      totze: {
+        hebrew: `תּוֹצֵא`,
+        translit: `totze`,
+        gloss: `“Let [the earth] bring forth / cause to come out”`,
+        badge: `Gen 1:24 · Strong’s H3318`,
+        parse: `Hiphil jussive, 3rd person feminine singular, of the verb yatsa (“to go out”).`,
+        desc: `From yatsa (“to go out, come forth”). Its grammatical subject is ha’aretz (“the earth”), making the land the immediate agent of the jussive — “let the earth bring forth” — rather than a direct address.`
+      },
+      nefesh: {
+        hebrew: `נֶפֶשׁ חַיָּה`,
+        translit: `nefesh chayah`,
+        gloss: `“Living creature / breath-animated being”`,
+        badge: `Gen 1:24 · Strong’s H5315 + H2416`,
+        parse: `Feminine singular noun nefesh (“throat, breath, appetite, embodied life”) + feminine singular adjective chayah (“living”).`,
+        desc: `Literally “living breath” or “living creature.” First applied to aquatic creatures (1:20–21), now extended to land animals (1:24) — and later to all animals including birds (1:30) and the human (2:7).`
+      },
+      leminah: {
+        hebrew: `לְמִינָהּ`,
+        translit: `leminah`,
+        gloss: `“According to its kind”`,
+        badge: `Gen 1:24–25 · Strong’s H4327`,
+        parse: `Preposition le- (“according to”) + masculine singular noun min (“kind”) + 3rd person feminine singular suffix.`,
+        desc: `From min (“kind, sort”). Repeated five times across vv. 24–25 — switching to the masculine suffix leminehu at the end of v. 25 for kol-remes — marking ordered category boundaries rather than modern species.`
+      },
+      behemah: {
+        hebrew: `בְּהֵמָה`,
+        translit: `behemah`,
+        gloss: `“Domestic animals / livestock / cattle”`,
+        badge: `Gen 1:24–25 · Strong’s H929`,
+        parse: `Collective feminine singular noun.`,
+        desc: `Covers four-footed domesticated herd animals — cattle, sheep, goats, beasts of burden. Stands first in the spoken command of v. 24 and second in the execution report of v. 25.`
+      },
+      remes: {
+        hebrew: `וָרֶמֶשׂ`,
+        translit: `varemes (remes)`,
+        gloss: `“And creeping / crawling things”`,
+        badge: `Gen 1:24–25 · Strong’s H7431`,
+        parse: `Collective masculine singular noun, with the conjunction ve- (“and”), from the root ramas (“to glide, crawl”).`,
+        desc: `From ramas (“to glide or creep low”). Covers reptiles and small ground-skimming creatures; verse 25 expands the phrase to kol-remes ha’adamah (“every creeping thing of the ground”).`
+      },
+      chayeto: {
+        hebrew: `וְחַיְתוֹ־אֶרֶץ`,
+        translit: `vechayeto-erets`,
+        gloss: `“And wild beast(s) of the earth”`,
+        badge: `Gen 1:24 · Strong’s H2416 + H776`,
+        parse: `Archaic construct phrase: feminine singular noun chayyah (“living thing”) + erets (“earth, land”).`,
+        desc: `The v. 24 form chayeto-erets and the v. 25 form chayyat ha’aretz both name the wild beasts of the earth — the same category in two wordings.`
+      },
+      vayaas: {
+        hebrew: `וַיַּעַשׂ`,
+        translit: `vaya‘as`,
+        gloss: `“And [God] made”`,
+        badge: `Gen 1:25 · Strong’s H6213`,
+        parse: `Qal wayyiqtol (sequential narrative past), 3rd person masculine singular, of the verb ‘asah (“to make, fashion”).`,
+        desc: `From ‘asah (“to make, do, fashion”). Shifts grammatical agency from the earth in v. 24 directly back to God in v. 25.`
+      }
+    };
+
+    const SYNTAX_MODES = {
+      dual: {
+        title: `Dual-Agency Reading (Generative Earth + Divine Craft)`,
+        desc: `Verse 24 summons the land with a causative jussive (totze, “let the earth bring forth”), casting the earth as an active generative medium — as in Day 3 (command tadshe’, v. 11; the earth “brought forth,” vatotze, v. 12). Verse 25 then shifts subject to God (vaya‘as, “and God made”), anchoring the resulting creatures within ordered divine craftsmanship.`
+      },
+      mediated: {
+        title: `Mediated-Execution Reading (Speech + Fulfillment Cadence)`,
+        desc: `Verse 25 interprets verse 24: the earth’s “bringing forth” describes the visible emergence of creatures, while “and God made” clarifies who remains the sole creator behind that emergence—matching the command-then-making cadence of Days 2, 4, and 6. Day 3 breaks the pattern: the earth brings forth vegetation, and no “God made” follows.`
+      }
+    };
+
+    const TAXON_DATA = {
+      behemah: {
+        title: `Domestic Herds & Working Animals`,
+        desc: `Domestic herds and working animals anchored household wealth, plow agriculture, milk, wool, and sacrificial practice across Iron Age and Persian-period Judah.`,
+        facts: [
+          `<strong>Daily Role:</strong> Traction, dairy, fiber, and herd wealth`,
+          `<strong>Boundary:</strong> Fenced pastures &amp; village pens`,
+          `<strong>Verse 25 Shift:</strong> Moves from 1st to 2nd position`
+        ]
+      },
+      remes: {
+        title: `Ground-Level Crawlers &amp; Swarmers`,
+        desc: `Small ground-skimming creatures occupied the immediate soil interface — encountered under stones, along mudbrick walls, and across cultivated furrows. Verse 25 explicitly ties them to ha’adamah, the arable ground.`,
+        facts: [
+          `<strong>Daily Role:</strong> Ubiquitous household &amp; field neighbors`,
+          `<strong>Boundary:</strong> Soil surface, stones, and wall crevices`,
+          `<strong>Verse 25 Shift:</strong> Paired with ha’adamah (“the ground”)`
+        ]
+      },
+      chayyat: {
+        title: `Wild Beasts of the Steppe &amp; Hill Country`,
+        desc: `Wild beasts inhabited the uncultivated hills and arid margins beyond village walls. Unlike Day 5’s great sea monsters, Genesis 1:24–25 treats these wild land creatures as ordinary, ordered creatures — never cosmic rivals.`,
+        facts: [
+          `<strong>Daily Role:</strong> Herd predators &amp; undomesticated game`,
+          `<strong>Boundary:</strong> Open steppe, thickets, and highland ridges`,
+          `<strong>Verse 25 Shift:</strong> Moves from 3rd to 1st position`
+        ]
+      }
+    };
+
+    function inspectWord(key) {
+      const data = WORD_DATA[key];
+      if (!data) return;
+
+      const btns = document.querySelectorAll('.token-btn');
+      btns.forEach(function (btn) {
+        const active = btn.getAttribute('data-word') === key;
+        btn.classList.toggle('is-selected', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+
+      const hebEl = document.getElementById('wr-hebrew');
+      const trEl = document.getElementById('wr-translit');
+      const badgeEl = document.getElementById('wr-badge');
+      const parseEl = document.getElementById('wr-parse');
+      const descEl = document.getElementById('wr-desc');
+
+      if (hebEl) hebEl.textContent = data.hebrew;
+      if (trEl) trEl.textContent = data.translit + ' — ' + data.gloss;
+      if (badgeEl) badgeEl.textContent = data.badge;
+      if (parseEl) parseEl.textContent = data.parse;
+      if (descEl) descEl.textContent = data.desc;
+    }
+
+    function setSyntaxMode(mode) {
+      const info = SYNTAX_MODES[mode];
+      if (!info) return;
+
+      const btns = document.querySelectorAll('.mode-btn');
+      btns.forEach(function (btn) {
+        const active = btn.getAttribute('data-syntax') === mode;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+
+      const titleEl = document.getElementById('sr-title');
+      const descEl = document.getElementById('sr-desc');
+      if (titleEl) titleEl.textContent = info.title;
+      if (descEl) descEl.textContent = info.desc;
+    }
+
+    function selectTaxon(key) {
+      const data = TAXON_DATA[key];
+      if (!data) return;
+
+      const tabs = document.querySelectorAll('.taxon-tab');
+      tabs.forEach(function (tab) {
+        const active = tab.id === 'tab-' + key;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+
+      const keys = ['behemah', 'remes', 'chayyat'];
+      keys.forEach(function (k) {
+        const rect = document.getElementById('rect-' + k);
+        if (!rect) return;
+        if (k === key) {
+          rect.setAttribute('fill', 'var(--brass-tint-strong)');
+          rect.setAttribute('stroke', 'var(--primary)');
+          rect.setAttribute('stroke-width', '1.5');
+        } else {
+          rect.setAttribute('fill', 'var(--surface-container-low)');
+          rect.setAttribute('stroke', 'var(--outline-variant)');
+          rect.setAttribute('stroke-width', '1');
+        }
+      });
+
+      const titleEl = document.getElementById('tr-title');
+      const descEl = document.getElementById('tr-desc');
+      const factsEl = document.getElementById('tr-facts');
+      if (titleEl) titleEl.innerHTML = data.title;
+      if (descEl) descEl.textContent = data.desc;
+      if (factsEl) {
+        factsEl.innerHTML = data.facts.map(function (item) {
+          return `<li>${item}</li>`;
+        }).join('');
+      }
+    }
+
+    function handleTaxonKey(event, key) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        selectTaxon(key);
+      }
+    }
+
+    function toggleContentsList() {
+      const list = document.getElementById('contents-list');
+      const btn = document.getElementById('contents-toggle-btn');
+      if (!list || !btn) return;
+      const collapsed = list.classList.toggle('is-collapsed');
+      btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      btn.textContent = collapsed ? 'Show' : 'Hide';
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const sections = document.querySelectorAll('.entry-section[id]');
+      const links = document.querySelectorAll('.contents-link');
+      if (!('IntersectionObserver' in window) || sections.length === 0) return;
+
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          const id = entry.target.getAttribute('id');
+          links.forEach(function (link) {
+            const matches = link.getAttribute('href') === '#' + id;
+            link.classList.toggle('is-active', matches);
+          });
+        });
+      }, { rootMargin: '-20% 0px -65% 0px', threshold: 0.05 });
+
+      sections.forEach(function (sec) {
+        observer.observe(sec);
+      });
+    });
+  </script>
+</body>
+</html>

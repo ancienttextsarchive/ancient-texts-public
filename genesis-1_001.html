@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="maison">
+  <title>When God Began — Genesis 1:1 | The Ancient Texts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Frank+Ruhl+Libre:wght@400;500;700&family=Lato:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces (Design System + Maison) */
+      --background: #171717;
+      --surface-container-low: #1e1c1a;
+      --surface-container: #292725;
+      --surface-container-high: #34312e;
+
+      /* Type */
+      --on-surface: #F4F0E8;
+      --on-surface-variant: #D8CCB6;
+
+      /* Rules (hairlines only, never text) */
+      --outline: #6B5839;
+      --outline-variant: #3E362B;
+
+      /* Accents */
+      --primary: #F4F0E8;
+      --on-primary: #171717;
+      --primary-container: #292725;
+      --on-primary-container: #F4F0E8;
+      --secondary: #A69B8A;
+      --tertiary: #B08A50;
+      --error: #E08A7E;
+      --on-error: #171717;
+
+      /* Data series */
+      --data-1: #B08A50;
+      --data-2: #F4F0E8;
+      --data-3: #D8CCB6;
+      --data-4: #7F97A0;
+      --data-context: #786D5F;
+
+      /* Semantic */
+      --positive: #8AA88E;
+      --warning: #D4A359;
+      --focus: #B08A50;
+
+      /* Fonts */
+      --font-headline: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-hebrew: 'Frank Ruhl Libre', 'Noto Serif Hebrew', serif;
+
+      /* Shape (archival editorial square geometry) */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline);
+      --hairline-soft: 1px solid var(--outline-variant);
+      --hairline-gold: 1px solid var(--tertiary);
+      --tracking-mast: 0.36em;
+      --tracking-label: 0.2em;
+      --tracking-button: 0.16em;
+      --tint-gold: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --tint-panel: color-mix(in srgb, var(--surface-container) 78%, var(--background));
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.85rem, 1.8rem + 4vw, 4.75rem);
+      --headline-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.25rem, 1.1rem + 0.55vw, 1.5rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.15rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface-variant);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      font-weight: 400;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Page container */
+    .archive-shell {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: var(--space-2xl) var(--space-lg) var(--space-2xl);
+    }
+    .archive-shell * {
+      min-width: 0;
+    }
+
+    /* =====================================================================
+       HEADER (Masthead)
+       ===================================================================== */
+    .archive-masthead {
+      text-align: center;
+      padding-bottom: var(--space-2xl);
+      border-bottom: var(--hairline);
+    }
+    .series-kicker {
+      margin: 0 0 var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: var(--tracking-mast);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+    .path-line {
+      margin: 0 0 var(--space-xl);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 400;
+      letter-spacing: var(--tracking-label);
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+    .lesson-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 500;
+      line-height: 1.04;
+      letter-spacing: 0.01em;
+      color: var(--on-surface);
+    }
+    .lesson-lede {
+      margin: var(--space-lg) auto 0;
+      max-width: 48ch;
+      font-family: var(--font-body);
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      font-weight: 300;
+      line-height: 1.55;
+      color: var(--on-surface-variant);
+    }
+
+    /* =====================================================================
+       INSTALLMENT CONTENTS (Vertical List)
+       ===================================================================== */
+    .contents-nav {
+      padding: var(--space-xl) 0 var(--space-2xl);
+      border-bottom: var(--hairline-soft);
+    }
+    .contents-label {
+      margin: 0 0 var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 400;
+      letter-spacing: var(--tracking-label);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+    .contents-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .contents-item {
+      border-top: var(--hairline-soft);
+    }
+    .contents-item:last-child {
+      border-bottom: var(--hairline-soft);
+    }
+    .contents-link {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-lg);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-xs);
+      text-decoration: none;
+      color: var(--on-surface-variant);
+      transition: color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .contents-link:hover,
+    .contents-link:focus-visible {
+      color: var(--on-surface);
+      background-color: var(--surface-container-low);
+    }
+    .contents-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: var(--tracking-label);
+      color: var(--tertiary);
+      flex-shrink: 0;
+      width: 2.25rem;
+    }
+    .contents-title {
+      font-family: var(--font-body);
+      font-size: 0.98rem;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+    }
+
+    /* =====================================================================
+       CONTENT SECTIONS (01 - 10)
+       ===================================================================== */
+    .lesson-body {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3xl);
+      padding-top: var(--space-2xl);
+    }
+    .lesson-section {
+      padding-top: var(--space-xl);
+      border-top: var(--hairline);
+      scroll-margin-top: var(--space-lg);
+    }
+    .section-heading {
+      margin: 0 0 var(--space-lg);
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 500;
+      line-height: 1.15;
+      color: var(--on-surface);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .section-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: var(--tracking-label);
+      color: var(--tertiary);
+      text-transform: uppercase;
+    }
+    .section-prose {
+      max-width: 64ch;
+    }
+    .section-prose p {
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface-variant);
+    }
+    .section-prose p:last-child {
+      margin-bottom: 0;
+    }
+    .section-prose strong {
+      color: var(--on-surface);
+      font-weight: 700;
+    }
+    .section-prose em {
+      font-style: italic;
+      color: var(--on-surface);
+    }
+
+    /* =====================================================================
+       SECTION 01: THE READING & HEBREW WORD INSPECTOR
+       ===================================================================== */
+    .passage-reference {
+      margin: 0 0 var(--space-lg);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--tracking-label);
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+    .reading-plate {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      padding: var(--space-xl) var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .voice-label {
+      display: block;
+      margin-bottom: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 400;
+      letter-spacing: var(--tracking-label);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+    .hebrew-interactive-line {
+      direction: rtl;
+      unicode-bidi: isolate;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-start;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline-soft);
+    }
+    .hebrew-token {
+      font-family: var(--font-hebrew);
+      font-size: clamp(1.75rem, 1.35rem + 1.5vw, 2.35rem);
+      font-weight: 400;
+      line-height: 1.5;
+      letter-spacing: 0;
+      color: var(--on-surface);
+      background: transparent;
+      border: 1px solid transparent;
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 44px;
+      cursor: pointer;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .hebrew-token:hover {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .hebrew-token[aria-pressed="true"] {
+      background-color: var(--surface-container);
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+    }
+    .word-inspector-bar {
+      background-color: var(--surface-container);
+      border-left: 2px solid var(--tertiary);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-lg);
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: var(--space-sm) var(--space-lg);
+      align-items: baseline;
+    }
+    .inspector-hebrew {
+      font-family: var(--font-hebrew);
+      font-size: 1.85rem;
+      line-height: 1.3;
+      color: var(--on-surface);
+      direction: rtl;
+      unicode-bidi: isolate;
+      letter-spacing: 0;
+    }
+    .inspector-meta {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .inspector-translit {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-style: italic;
+      color: var(--tertiary);
+    }
+    .inspector-gloss {
+      font-size: 0.96rem;
+      color: var(--on-surface);
+    }
+    .inspector-badge {
+      display: block;
+      margin-top: 0.35rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      color: #B08A50;
+    }
+    .inspector-parse {
+      display: block;
+      margin-top: 0.35rem;
+      font-size: 0.95rem;
+    }
+    .inspector-note {
+      font-size: 0.9rem;
+      color: var(--secondary);
+    }
+    .reading-versions {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .version-block {
+      padding-top: var(--space-md);
+      border-top: var(--hairline-soft);
+    }
+    .version-block:first-child {
+      padding-top: 0;
+      border-top: none;
+    }
+    .translit-text {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.45rem);
+      font-style: italic;
+      color: var(--on-surface);
+      line-height: 1.5;
+    }
+    .translation-text {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.2rem);
+      color: var(--on-surface);
+      line-height: 1.6;
+    }
+    .syntax-highlight {
+      background-color: var(--tint-gold);
+      color: var(--on-surface);
+      border-bottom: 1px solid var(--tertiary);
+      padding: 0 0.2em;
+    }
+
+    /* =====================================================================
+       SECTION 02: ORIGINS AT A GLANCE (FACT SHEET)
+       ===================================================================== */
+    .origins-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg) var(--space-xl);
+      margin-top: var(--space-md);
+    }
+    .origin-cell {
+      border-top: var(--hairline-soft);
+      padding-top: var(--space-md);
+    }
+    .origin-key {
+      display: block;
+      margin-bottom: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: var(--tracking-label);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+    .origin-val {
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 1.55;
+      color: var(--on-surface-variant);
+    }
+
+    /* =====================================================================
+       SECTION 04: THE HISTORICAL RECORD (COSMOLOGY SCHEMATIC)
+       ===================================================================== */
+    .cosmology-module {
+      margin-top: var(--space-xl);
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      padding: var(--space-lg);
+    }
+    .module-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-start;
+      align-items: center;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline-soft);
+      margin-bottom: var(--space-lg);
+    }
+    .module-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+    .segmented-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .tab-btn {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 400;
+      letter-spacing: var(--tracking-button);
+      text-transform: uppercase;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: transparent;
+      color: var(--secondary);
+      border: var(--hairline-soft);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .tab-btn:hover {
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+    .tab-btn[aria-pressed="true"] {
+      background-color: var(--surface-container);
+      color: var(--tertiary);
+      border-color: var(--tertiary);
+    }
+    .schematic-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .schematic-svg-wrap {
+      width: 100%;
+      background-color: var(--background);
+      border: var(--hairline-soft);
+      padding: var(--space-md);
+    }
+    .schematic-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .schematic-caption {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .schematic-note {
+      padding: var(--space-md);
+      background-color: var(--surface-container);
+      border-top: var(--hairline-gold);
+    }
+    .schematic-note h4 {
+      margin: 0 0 var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--tracking-label);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+    .schematic-note p {
+      margin: 0;
+      font-size: 0.94rem;
+      line-height: 1.55;
+      color: var(--on-surface-variant);
+    }
+
+    /* =====================================================================
+       SECTION 05: LANGUAGE UNDER THE LENS (WORD OF THE WEEK)
+       ===================================================================== */
+    .word-spotlight {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-md) var(--space-xl);
+      padding: var(--space-lg);
+      background-color: var(--surface-container);
+      border-top: var(--hairline-gold);
+      margin-bottom: var(--space-lg);
+    }
+    .spotlight-hebrew {
+      font-family: var(--font-hebrew);
+      font-size: clamp(2.25rem, 1.8rem + 1.5vw, 3rem);
+      color: var(--on-surface);
+      direction: rtl;
+      unicode-bidi: isolate;
+      letter-spacing: 0;
+      line-height: 1.2;
+    }
+    .spotlight-details {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .spotlight-term {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-style: italic;
+      color: var(--tertiary);
+    }
+    .spotlight-ref {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--tracking-label);
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+    .grammar-switcher {
+      margin-top: var(--space-lg);
+      border: var(--hairline);
+      background-color: var(--surface-container-low);
+      padding: var(--space-lg);
+    }
+    .grammar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .grammar-readout {
+      padding-top: var(--space-md);
+      border-top: var(--hairline-soft);
+    }
+    .grammar-quote {
+      margin: 0 0 var(--space-sm);
+      font-family: var(--font-headline);
+      font-size: clamp(1.35rem, 1.15rem + 0.6vw, 1.7rem);
+      color: var(--on-surface);
+      line-height: 1.3;
+    }
+    .grammar-analysis {
+      margin: 0;
+      font-size: 0.98rem;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+    }
+
+    /* =====================================================================
+       SECTION 06 & 07: CALLOUT / ANCIENT TEA EDITORIAL TREATMENT
+       ===================================================================== */
+    .riddle-callout {
+      border-left: 2px solid var(--tertiary);
+      padding: var(--space-xs) 0 var(--space-xs) var(--space-lg);
+      max-width: 60ch;
+    }
+    .riddle-callout p {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: clamp(1.3rem, 1.1rem + 0.5vw, 1.6rem);
+      line-height: 1.45;
+      color: var(--on-surface);
+    }
+    .tea-panel {
+      background-color: var(--surface-container);
+      border-top: var(--hairline-gold);
+      border-bottom: var(--hairline-soft);
+      padding: var(--space-xl) var(--space-lg);
+    }
+    .tea-panel p {
+      margin: 0 0 var(--space-md);
+      max-width: 62ch;
+      color: var(--on-surface);
+    }
+    .tea-panel p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* =====================================================================
+       SECTION 09: CONSIDER THIS (INQUIRY PROMPTS)
+       ===================================================================== */
+    .question-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .question-card {
+      border-top: var(--hairline-soft);
+      padding-top: var(--space-lg);
+    }
+    .question-prompt {
+      margin: 0 0 var(--space-md);
+      font-family: var(--font-headline);
+      font-size: clamp(1.35rem, 1.15rem + 0.6vw, 1.65rem);
+      line-height: 1.35;
+      color: var(--on-surface);
+    }
+    .prompt-toggle {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--tracking-button);
+      text-transform: uppercase;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: transparent;
+      color: var(--tertiary);
+      border: var(--hairline);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .prompt-toggle:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .prompt-note {
+      margin-top: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background-color: var(--surface-container-low);
+      border-left: 2px solid var(--outline);
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+    }
+    .prompt-note[hidden] {
+      display: none;
+    }
+
+    /* =====================================================================
+       SECTION 10: FOLLOW THE EVIDENCE
+       ===================================================================== */
+    .evidence-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .evidence-item {
+      padding: var(--space-md) 0;
+      border-top: var(--hairline-soft);
+      display: grid;
+      grid-template-columns: minmax(140px, 210px) 1fr;
+      gap: var(--space-sm) var(--space-lg);
+      align-items: baseline;
+    }
+    .evidence-item:last-child {
+      border-bottom: var(--hairline-soft);
+    }
+    .evidence-ref {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: var(--tracking-label);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+    .evidence-desc {
+      color: var(--on-surface-variant);
+    }
+
+    /* =====================================================================
+       FOOTER
+       ===================================================================== */
+    .archive-footer {
+      margin-top: var(--space-3xl);
+      padding-top: var(--space-xl);
+      border-top: var(--hairline);
+      text-align: center;
+    }
+    .footer-colophon {
+      margin: 0 0 var(--space-xl);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--tracking-label);
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+    .footer-nav {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      align-items: stretch;
+    }
+    .footer-ctrl {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 54px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: transparent;
+      border: var(--hairline-soft);
+      color: var(--on-surface-variant);
+      font-family: var(--font-body);
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .footer-ctrl:hover {
+      border-color: var(--tertiary);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .footer-ctrl--muted {
+      color: var(--secondary);
+    }
+    .footer-ctrl-dir {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--tracking-label);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+    .footer-ctrl--muted .footer-ctrl-dir {
+      color: var(--secondary);
+    }
+    .footer-ctrl-title {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      line-height: 1.2;
+    }
+
+    /* Reveal animation (progressive enhancement — content always visible) */
+    .reveal-section {
+      opacity: 1;
+      transform: none;
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Mobile adaptation */
+    @media (max-width: 640px) {
+      .archive-shell {
+        padding: var(--space-xl) var(--space-md) var(--space-xl);
+      }
+      .reading-plate,
+      .cosmology-module,
+      .grammar-switcher,
+      .tea-panel {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .word-inspector-bar {
+        grid-template-columns: 1fr;
+      }
+      .evidence-item {
+        grid-template-columns: 1fr;
+        gap: var(--space-xs);
+      }
+      .footer-nav {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-section {
+        opacity: 1;
+        transform: none;
+      }
+    }
+    .source-line {
+      font-size: 0.85em;
+      color: var(--secondary);
+      margin-top: 0.75rem;
+    }
+    .source-line a {
+      color: var(--tertiary);
+    }
+  </style>
+</head>
+<body id="top">
+  <div class="archive-shell">
+
+    <!-- =================================================================
+         HEADER
+         ================================================================= -->
+    <header class="archive-masthead">
+      <p class="series-kicker">The Ancient Texts</p>
+      <p class="path-line">Genesis · Entry 1_001</p>
+      <h1 class="lesson-title">When God Began</h1>
+      <p class="lesson-lede">
+        The opening sentence of the Hebrew Bible—an act of cosmic ordering, on one reading, balanced on a grammatical tightrope.
+      </p>
+    </header>
+
+    <!-- =================================================================
+         IN THIS ENTRY (VERTICAL LIST)
+         ================================================================= -->
+    <nav class="contents-nav" aria-label="In This Entry">
+      <p class="contents-label">In This Entry</p>
+      <ol class="contents-list">
+        <li class="contents-item">
+          <a class="contents-link" href="#sec-01">
+            <span class="contents-num">01</span>
+            <span class="contents-title">The Reading</span>
+          </a>
+        </li>
+        <li class="contents-item">
+          <a class="contents-link" href="#sec-02">
+            <span class="contents-num">02</span>
+            <span class="contents-title">Origins at a Glance</span>
+          </a>
+        </li>
+        <li class="contents-item">
+          <a class="contents-link" href="#sec-03">
+            <span class="contents-num">03</span>
+            <span class="contents-title">Set the Scene + Life in Their World</span>
+          </a>
+        </li>
+        <li class="contents-item">
+          <a class="contents-link" href="#sec-04">
+            <span class="contents-num">04</span>
+            <span class="contents-title">The Historical Record</span>
+          </a>
+        </li>
+        <li class="contents-item">
+          <a class="contents-link" href="#sec-05">
+            <span class="contents-num">05</span>
+            <span class="contents-title">Language Under the Lens</span>
+          </a>
+        </li>
+        <li class="contents-item">
+          <a class="contents-link" href="#sec-06">
+            <span class="contents-num">06</span>
+            <span class="contents-title">Read Between the Lines</span>
+          </a>
+        </li>
+        <li class="contents-item">
+          <a class="contents-link" href="#sec-07">
+            <span class="contents-num">07</span>
+            <span class="contents-title">Ancient Tea</span>
+          </a>
+        </li>
+        <li class="contents-item">
+          <a class="contents-link" href="#sec-08">
+            <span class="contents-num">08</span>
+            <span class="contents-title">The Human Connection</span>
+          </a>
+        </li>
+        <li class="contents-item">
+          <a class="contents-link" href="#sec-09">
+            <span class="contents-num">09</span>
+            <span class="contents-title">Consider This</span>
+          </a>
+        </li>
+        <li class="contents-item">
+          <a class="contents-link" href="#sec-10">
+            <span class="contents-num">10</span>
+            <span class="contents-title">Follow the Evidence</span>
+          </a>
+        </li>
+      </ol>
+    </nav>
+
+    <main class="lesson-body">
+
+      <!-- ===============================================================
+           01 · THE READING
+           =============================================================== -->
+      <section id="sec-01" class="lesson-section">
+        <h2 class="section-heading">
+          <span class="section-num">01 ·</span>
+          <span>The Reading</span>
+        </h2>
+        <p class="passage-reference">Genesis 1:1</p>
+
+        <div class="reading-plate">
+          <span class="voice-label">Hebrew (Select a word to inspect)</span>
+          <div class="hebrew-interactive-line" role="group" aria-label="Genesis 1:1 Hebrew word-by-word inspector">
+            <button type="button" class="hebrew-token" data-idx="0" aria-pressed="true" onclick="selectHebrewWord(0)">בְּרֵאשִׁית</button>
+            <button type="button" class="hebrew-token" data-idx="1" aria-pressed="false" onclick="selectHebrewWord(1)">בָּרָא</button>
+            <button type="button" class="hebrew-token" data-idx="2" aria-pressed="false" onclick="selectHebrewWord(2)">אֱלֹהִים</button>
+            <button type="button" class="hebrew-token" data-idx="3" aria-pressed="false" onclick="selectHebrewWord(3)">אֵת</button>
+            <button type="button" class="hebrew-token" data-idx="4" aria-pressed="false" onclick="selectHebrewWord(4)">הַשָּׁמַיִם</button>
+            <button type="button" class="hebrew-token" data-idx="5" aria-pressed="false" onclick="selectHebrewWord(5)">וְאֵת</button>
+            <button type="button" class="hebrew-token" data-idx="6" aria-pressed="false" onclick="selectHebrewWord(6)">הָאָרֶץ׃</button>
+          </div>
+
+          <div class="word-inspector-bar" id="word-inspector" aria-live="polite">
+            <span class="inspector-hebrew" id="insp-hebrew">בְּרֵאשִׁית</span>
+            <div class="inspector-meta">
+              <span class="inspector-translit" id="insp-translit">Bereshit</span>
+              <span class="inspector-gloss" id="insp-gloss">“In [the] beginning” or “When [God] began”</span>
+              <span class="inspector-badge" id="insp-badge">Gen 1:1 · Strong’s H7225</span>
+              <span class="inspector-parse" id="insp-parse">Preposition <em>be-</em> (“in”) + noun <em>reshit</em> (“beginning”), probably in construct state — “in the beginning of” something that follows.</span>
+              <span class="inspector-note" id="insp-note">Noun <em>reshit</em>, from <em>rosh</em> (“head”). The Masoretic vocalization has no definite article (<em>be-</em>, not <em>ba-</em>) — so the opening may introduce a temporal clause, my rendering “When God began to create…”, rather than stand alone as “In the beginning God created…”.</span>
+            </div>
+          </div>
+
+          <div class="reading-versions">
+            <div class="version-block">
+              <span class="voice-label">Transliteration</span>
+              <p class="translit-text"><em>Bereshit</em> bara elohim et hashamayim ve’et ha’aretz.</p>
+            </div>
+            <div class="version-block">
+              <span class="voice-label">OEB · 2025.6</span>
+              <p class="translation-text">In the beginning <span class="syntax-highlight">when God created</span> the heavens and the earth,</p>
+            </div>
+            <div class="version-block">
+              <span class="voice-label">KJV</span>
+              <p class="translation-text"><span class="syntax-highlight">In the beginning</span> God created the heaven and the earth.</p>
+            </div>
+          </div>
+          <p class="source-line">On the temporal reading, this sentence continues into the following verses — verse 1 should not be read in isolation. OEB text: Open English Bible, 2025.6 release (U.S. spelling).</p>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           02 · ORIGINS AT A GLANCE
+           =============================================================== -->
+      <section id="sec-02" class="lesson-section reveal-section">
+        <h2 class="section-heading">
+          <span class="section-num">02 ·</span>
+          <span>Origins at a Glance</span>
+        </h2>
+
+        <div class="origins-grid">
+          <div class="origin-cell">
+            <span class="origin-key">Who</span>
+            <p class="origin-val">Anonymous. Most scholars attribute this section to the Priestly tradition (the P source; see e.g. Speiser, <em>Genesis</em>, Anchor Bible, and Westermann, <em>Genesis 1–11</em>).</p>
+          </div>
+          <div class="origin-cell">
+            <span class="origin-key">What</span>
+            <p class="origin-val">The opening sentence of the Hebrew Bible / Christian Old Testament.</p>
+          </div>
+          <div class="origin-cell">
+            <span class="origin-key">When</span>
+            <p class="origin-val">Narrative setting: the beginning of creation. Whether verse 1 independently announces creation or introduces the scene in verses 2–3 is a translation question discussed below. Composition: roughly 6th–5th century BCE, as scholars infer (exilic or early post-exilic).</p>
+          </div>
+          <div class="origin-cell">
+            <span class="origin-key">Where</span>
+            <p class="origin-val">Scholars most often associate the final shaping with Judean communities in or after the Babylonian exile (see Westermann, <em>Genesis 1–11</em>; Sarna, <em>JPS Torah Commentary: Genesis</em>).</p>
+          </div>
+          <div class="origin-cell">
+            <span class="origin-key">How</span>
+            <p class="origin-val">Preserved in the Masoretic Text. The Septuagint and Origen’s transliteration of the Hebrew agree with the Masoretic reading — no definite article on the opening word (Bible Odyssey Q&amp;A, Chris Hooker).</p>
+          </div>
+          <div class="origin-cell">
+            <span class="origin-key">Why</span>
+            <p class="origin-val">An opening statement about origins, order, and divine agency.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           03 · SET THE SCENE + LIFE IN THEIR WORLD
+           =============================================================== -->
+      <section id="sec-03" class="lesson-section reveal-section">
+        <h2 class="section-heading">
+          <span class="section-num">03 ·</span>
+          <span>Set the Scene + Life in Their World</span>
+        </h2>
+        <div class="section-prose">
+          <p>
+            This is not a neutral scientific report. It reads as a carefully crafted opening to a sacred text, written in a world full of competing origin stories.
+          </p>
+          <p>
+            In the ancient Near East, accounts of how the world began explained why things are the way they are, who holds power, and how humans fit into the cosmic order. Many of those stories involved conflict between gods. Genesis 1 begins differently: one God, no battle, and an act of ordering.
+          </p>
+          <p>
+            The people who shaped this text lived with the memory of empire, displacement, and the loss of their temple. Origin stories become especially important when a community’s world has been shattered.
+          </p>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           04 · THE HISTORICAL RECORD
+           =============================================================== -->
+      <section id="sec-04" class="lesson-section reveal-section">
+        <h2 class="section-heading">
+          <span class="section-num">04 ·</span>
+          <span>The Historical Record</span>
+        </h2>
+        <div class="section-prose">
+          <p>
+            The Hebrew word for “the deep” in the next verse (<em>tehom</em>) is linguistically related to <em>Tiamat</em>, the goddess of salty waters in the Babylonian <em>Enuma Elish</em>. Some scholars infer that Genesis 1 reworks that imagery — the deep is not a goddess to be killed, but material that waits to be ordered — though whether the Genesis writers purposefully reworked the epic is an open question (Bible Odyssey, “The Enuma Elish and the Bible”).
+          </p>
+          <p>
+            The text participates in the same cultural conversation as Mesopotamian creation accounts. What it shows is different: no combat appears in Genesis 1:1–3, and no rival god is named. Whether the writers meant to reject the polytheistic and violent framework is a scholarly inference, not something the text states. Direct literary dependence is debated; the shared vocabulary — <em>tehom</em> and Tiamat — is visible in the texts themselves.
+          </p>
+          <p class="source-line">On the comparison: <a href="https://www.bibleodyssey.org/articles/the-enuma-elish-and-the-bible/" target="_blank" rel="noopener">Bible Odyssey — The Enuma Elish and the Bible</a></p>
+        </div>
+
+        <div class="cosmology-module">
+          <div class="module-header">
+            <h3 class="module-title">Enuma Elish and Genesis 1</h3>
+          </div>
+
+          <div class="schematic-grid">
+            <div class="schematic-svg-wrap">
+              <svg class="schematic-svg" viewBox="0 0 680 220" role="img" aria-label="Schematic comparing Mesopotamian Tiamat and Biblical Tehom">
+                <!-- Background framing lines -->
+                <line x1="340" y1="18" x2="340" y2="202" stroke="#3E362B" stroke-width="1" stroke-dasharray="4 4" id="svg-divider"/>
+
+                <!-- Left panel: Enuma Elish -->
+                <g id="svg-group-babylon" opacity="1">
+                  <text x="170" y="34" text-anchor="middle" fill="#A69B8A" font-family="Lato, sans-serif" font-size="11" letter-spacing="2">MESOPOTAMIAN EPIC</text>
+                  <text x="170" y="56" text-anchor="middle" fill="#F4F0E8" font-family="Cormorant Garamond, serif" font-size="22">Tiamat · Divine Combat</text>
+                  <!-- Chaotic opposing forces -->
+                  <circle cx="135" cy="122" r="34" fill="none" stroke="#7F97A0" stroke-width="1.5"/>
+                  <circle cx="205" cy="122" r="34" fill="none" stroke="#B08A50" stroke-width="1.5"/>
+                  <line x1="158" y1="108" x2="182" y2="136" stroke="#E08A7E" stroke-width="1.5"/>
+                  <line x1="182" y1="108" x2="158" y2="136" stroke="#E08A7E" stroke-width="1.5"/>
+                  <text x="170" y="185" text-anchor="middle" fill="#D8CCB6" font-family="Lato, sans-serif" font-size="12">Gods clash · Chaos goddess slain</text>
+                </g>
+
+                <!-- Right panel: Genesis 1 -->
+                <g id="svg-group-genesis" opacity="1">
+                  <text x="510" y="34" text-anchor="middle" fill="#B08A50" font-family="Lato, sans-serif" font-size="11" letter-spacing="2">PRIESTLY PROLOGUE</text>
+                  <text x="510" y="56" text-anchor="middle" fill="#F4F0E8" font-family="Cormorant Garamond, serif" font-size="22">Tehom · Ordered Deep</text>
+                  <!-- Horizontal ordered strata -->
+                  <line x1="425" y1="96" x2="595" y2="96" stroke="#B08A50" stroke-width="1.5"/>
+                  <line x1="445" y1="120" x2="575" y2="120" stroke="#F4F0E8" stroke-width="1"/>
+                  <line x1="425" y1="144" x2="595" y2="144" stroke="#7F97A0" stroke-width="1.5"/>
+                  <circle cx="510" cy="120" r="3.5" fill="#B08A50"/>
+                  <text x="510" y="185" text-anchor="middle" fill="#D8CCB6" font-family="Lato, sans-serif" font-size="12">One God · No rival · Material ordered</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="schematic-caption" id="cosmo-caption">
+              <div class="schematic-note" id="note-babylon">
+                <h4>Enuma Elish</h4>
+                <p>A Babylonian creation epic in which Marduk defeats Tiamat, a goddess associated with primordial salt waters, and creates the world. Compare the epic’s divine conflict with the absence of such a battle in Genesis 1.</p>
+              </div>
+              <div class="schematic-note" id="note-genesis">
+                <h4>Genesis 1 (Tehom)</h4>
+                <p>Uses the Hebrew word <em>tehom</em> (“the deep”), but gives it no personality, no speech, and no fight. Some scholars infer this is a move away from the myth; others think it's simply shared vocabulary.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           05 · LANGUAGE UNDER THE LENS
+           =============================================================== -->
+      <section id="sec-05" class="lesson-section reveal-section">
+        <h2 class="section-heading">
+          <span class="section-num">05 ·</span>
+          <span>Language Under the Lens</span>
+        </h2>
+
+        <div class="word-spotlight">
+          <span class="spotlight-hebrew">בְּרֵאשִׁית</span>
+          <div class="spotlight-details">
+            <span class="spotlight-term">bereshit · Hebrew</span>
+            <span class="spotlight-ref">Word of the Week · Gen 1:1 · Strong’s H7225</span>
+          </div>
+        </div>
+
+        <div class="section-prose">
+          <p>
+            English translations commonly present this opening in two ways: “In the beginning God created…” or “When God began to create…”. The Masoretic vocalization lacks the definite article, but that feature alone does not settle the translation. The larger question is how the opening words connect grammatically with the verses that follow.
+          </p>
+          <p>
+            The KJV presents verse 1 as an independent statement. Other translations treat it as a temporal opening to the scene that unfolds in verses 2–3. These readings give the passage different emphases; the disagreement cannot be reduced to whether English should include the word “the.”
+          </p>
+          <p class="source-line">On the two readings: <a href="https://www.bibleodyssey.org/articles/why-are-there-different-translations-of-the-very-first-words-of-genesis/" target="_blank" rel="noopener">Bible Odyssey — Why are there different translations of the very first words of Genesis?</a></p>
+        </div>
+
+        <div class="grammar-switcher">
+          <span class="voice-label">Inspect the Grammatical Tightrope</span>
+          <div class="grammar-controls" role="group" aria-label="Compare translations of Bereshit">
+            <button type="button" class="tab-btn" id="gram-btn-temporal" aria-pressed="true" onclick="setGrammarReading('temporal')">Temporal reading (Alternate Literal Rendering)</button>
+            <button type="button" class="tab-btn" id="gram-btn-absolute" aria-pressed="false" onclick="setGrammarReading('absolute')">Absolute Beginning (KJV)</button>
+          </div>
+          <div class="grammar-readout" id="grammar-readout" aria-live="polite">
+            <p class="grammar-label" id="gram-label">Alternate Literal Rendering</p>
+            <p class="grammar-quote" id="gram-quote">“When God began to create the heavens and the earth—”</p>
+            <p class="grammar-analysis" id="gram-analysis">
+              Temporal reading: treats the opening as dependent on what follows. Read Genesis 1:1–3 together to see how the description of the earth and God’s first command complete the scene. No public-domain translation opens “When God began” — this rendering is my own, in my own words.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           06 · READ BETWEEN THE LINES
+           =============================================================== -->
+      <section id="sec-06" class="lesson-section reveal-section">
+        <h2 class="section-heading">
+          <span class="section-num">06 ·</span>
+          <span>Read Between the Lines</span>
+        </h2>
+        <div class="riddle-callout">
+          <p>
+            The first word of the Bible is already a riddle. Later theology often smooths it into a clear philosophical statement (<em>creatio ex nihilo</em>). The text itself is more restrained and more interesting.
+          </p>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           07 · ANCIENT TEA
+           =============================================================== -->
+      <section id="sec-07" class="lesson-section reveal-section">
+        <h2 class="section-heading">
+          <span class="section-num">07 ·</span>
+          <span>Ancient Tea</span>
+        </h2>
+        <div class="tea-panel">
+          <p class="tea-label">Speculative reading — a provocative take. What the text says, what scholars argue, and what I'm speculating are marked as we go.</p>
+          <p>
+            The text says <em>bereshit</em> opens with <em>be-</em>, not <em>ba-</em>: “in the beginning of,” not “in the beginning.” Read Genesis 1:1–3 as “When God began…,” and the scene opens with an unformed earth, darkness, and the deep. That is one scholarly reading, not a grammatical knockout.
+          </p>
+          <p>
+            The traditional doctrine — that God created everything from nothing — was formulated later; Gerhard May argues its Christian form took shape in second-century debate with Gnostic and Middle Platonic ideas (May, <em>Creatio ex Nihilo</em>, 1994). My provocative take? The question may be less “How did something emerge from nothing?” and more “How does a world become livable?”
+          </p>
+          <p>
+            A verse where God makes the deep itself would change the reading. It doesn’t settle whether matter existed eternally. It asks something narrower: when you read these three verses together, what does the narrator actually describe — and what have you brought to the page?
+          </p>
+        </div>
+        <p class="source-line">On the opening and primordial matter: Edward L. Greenstein, Bible Odyssey — <a href="https://www.bibleodyssey.org/articles/in-the-beginning-or-when-god-began-word-study/" target="_blank" rel="noopener">In the beginning … or When God began…? (Word Study)</a></p>
+      </section>
+
+      <!-- ===============================================================
+           08 · THE HUMAN CONNECTION
+           =============================================================== -->
+      <section id="sec-08" class="lesson-section reveal-section">
+        <h2 class="section-heading">
+          <span class="section-num">08 ·</span>
+          <span>The Human Connection</span>
+        </h2>
+        <div class="section-prose">
+          <p>
+            Every culture tells stories about how the world began. Those stories shape how people understand power, order, and their own place in the scheme of things. Genesis 1 opens without divine combat. No battle is described in verses 1–3 — though other biblical texts do show God battling the sea.
+          </p>
+          <p>
+            Whether you read the verse as absolute origin or as the start of ordering, it invites the question: what kind of beginning makes a coherent world possible?
+          </p>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           09 · CONSIDER THIS
+           =============================================================== -->
+      <section id="sec-09" class="lesson-section reveal-section">
+        <h2 class="section-heading">
+          <span class="section-num">09 ·</span>
+          <span>Consider This</span>
+        </h2>
+
+        <div class="question-list">
+          <div class="question-card">
+            <p class="question-prompt">
+              How does your understanding of verses 2–3 change when verse 1 is read as an independent statement rather than a temporal opening?
+            </p>
+            <button type="button" class="prompt-toggle" id="q1-btn" aria-expanded="false" aria-controls="q1-note" onclick="toggleQuestionNote('q1-btn', 'q1-note')">
+              View textual context
+            </button>
+            <div class="prompt-note" id="q1-note" hidden>
+              Because the opening can be read as either an independent statement or a temporal clause, the grammar resists locking down a single philosophical claim. For communities navigating exile and displacement, the weight falls on divine agency and order rather than abstract metaphysics.
+            </div>
+          </div>
+
+          <div class="question-card">
+            <p class="question-prompt">
+              What changes if the “beginning” is the absolute start of everything versus the beginning of God’s ordering of already-existing material?
+            </p>
+            <button type="button" class="prompt-toggle" id="q2-btn" aria-expanded="false" aria-controls="q2-note" onclick="toggleQuestionNote('q2-btn', 'q2-note')">
+              View textual context
+            </button>
+            <div class="prompt-note" id="q2-note" hidden>
+              Some readers take an absolute start as framing verse 1 as a summary of creation out of nothing (<em>creatio ex nihilo</em>). Reading it as a temporal clause turns verse 1 into the opening frame for verse 2—where the unformed earth and the deep (<em>tehom</em>) are already present, awaiting separation and order.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           10 · FOLLOW THE EVIDENCE
+           =============================================================== -->
+      <section id="sec-10" class="lesson-section reveal-section">
+        <h2 class="section-heading">
+          <span class="section-num">10 ·</span>
+          <span>Follow the Evidence</span>
+        </h2>
+        <ul class="evidence-list">
+          <li class="evidence-item">
+            <span class="evidence-ref"><a href="https://netbible.org/bible/Genesis+1" target="_blank" rel="noopener">Genesis 1:2</a></span>
+            <span class="evidence-desc">The immediate continuation, introducing the unformed earth and <em>tehom</em> (“the deep”).</span>
+          </li>
+          <li class="evidence-item">
+            <span class="evidence-ref"><a href="https://www.bibleodyssey.org/articles/in-the-beginning-or-when-god-began-word-study/" target="_blank" rel="noopener">Genesis 2:4 &amp; 5:1</a></span>
+            <span class="evidence-desc">Comparable temporal constructions elsewhere in Genesis that parallel the “When…” syntax — Greenstein argues these support the temporal reading.</span>
+          </li>
+          <li class="evidence-item">
+            <span class="evidence-ref"><a href="https://www.bibleodyssey.org/articles/in-the-beginning-or-when-god-began-word-study/" target="_blank" rel="noopener">Enuma Elish, Tablet I</a></span>
+            <span class="evidence-desc">The epic’s opening lines — “when above the heavens had not been named” — a temporal clause like the opening of Genesis 1:1. (For Tiamat’s introduction and the later battle, see the Enuma Elish article linked in Section 04.)</span>
+          </li>
+                  <li class="evidence-item">
+            <span class="evidence-ref"><a href="https://www.sefaria.org/Genesis.1.1" target="_blank" rel="noopener">Sefaria — Genesis 1:1</a></span>
+            <span class="evidence-desc">Hebrew text with translations, side by side.</span>
+          </li>
+          <li class="evidence-item">
+            <span class="evidence-ref"><a href="https://www.sefaria.org/Rashi_on_Genesis.1.1.1?lang=bi" target="_blank" rel="noopener">Sefaria — Rashi on Genesis 1:1</a></span>
+            <span class="evidence-desc">Rashi on the opening word — the temporal reading this entry discusses.</span>
+          </li>
+          <li class="evidence-item">
+            <span class="evidence-ref"><a href="https://www.sefaria.org/Ibn_Ezra_on_Genesis.1.1.1?lang=bi" target="_blank" rel="noopener">Sefaria — Ibn Ezra on Genesis 1:1</a></span>
+            <span class="evidence-desc">Ibn Ezra on the same opening — he too reads <em>bereshit</em> as bound (in construct state), another early voice for the temporal reading.</span>
+          </li>
+          <li class="evidence-item">
+            <span class="evidence-ref"><a href="https://netbible.org/bible/Genesis+1" target="_blank" rel="noopener">NET Bible — Genesis 1</a></span>
+            <span class="evidence-desc">Translator notes on the Hebrew, including the bereshit reading.</span>
+          </li>
+          <li class="evidence-item">
+            <span class="evidence-ref"><a href="https://www.bibleodyssey.org/articles/the-first-creation/" target="_blank" rel="noopener">Bible Odyssey — The First Creation</a></span>
+            <span class="evidence-desc">A scholar-written overview of Genesis 1:1–2:3 as the ordering of a chaotic cosmos.</span>
+          </li>
+          <li class="evidence-item">
+            <span class="evidence-ref"><a href="https://www.bibleodyssey.org/articles/why-are-there-different-translations-of-the-very-first-words-of-genesis/" target="_blank" rel="noopener">Bible Odyssey — Why are there different translations of the very first words of Genesis?</a></span>
+            <span class="evidence-desc">The article question versus the clause question — why translators render the opening differently.</span>
+          </li>
+          <li class="evidence-item">
+            <span class="evidence-ref"><a href="https://www.bibleodyssey.org/articles/in-the-beginning-or-when-god-began-word-study/" target="_blank" rel="noopener">Bible Odyssey — In the beginning … or When God began…? (Word Study)</a></span>
+            <span class="evidence-desc">The grammar of the opening words and what it does — and does not — say about primordial matter.</span>
+          </li>
+        </ul>
+      </section>
+
+    </main>
+
+    <!-- =================================================================
+         FOOTER
+         ================================================================= -->
+    <footer class="archive-footer">
+      <p class="footer-colophon">The Ancient Texts · Genesis · Entry 1_001</p>
+      <nav class="footer-nav" aria-label="Entry Navigation">
+        <a class="footer-ctrl footer-ctrl--muted" href="library.html">
+          <span class="footer-ctrl-dir">Previous</span>
+          <span class="footer-ctrl-title">Start Here</span>
+        </a>
+        <a class="footer-ctrl" href="library.html">
+          <span class="footer-ctrl-dir">Back to Library</span>
+          <span class="footer-ctrl-title">Genesis</span>
+        </a>
+        <a class="footer-ctrl" href="genesis-1_002.html">
+          <span class="footer-ctrl-dir">Next</span>
+          <span class="footer-ctrl-title">Genesis 1:2 · The Deep</span>
+        </a>
+      </nav>
+    </footer>
+
+  </div>
+
+  <script>
+    const HEBREW_WORDS = [
+      {
+        hebrew: `בְּרֵאשִׁית`,
+        translit: `Bereshit`,
+        gloss: `“In [the] beginning” or “When [God] began”`,
+        badge: `Gen 1:1 · Strong’s H7225`,
+        parse: `Preposition be- (“in”) + noun reshit (“beginning”), probably in construct state — “in the beginning of” something that follows.`,
+        note: `Noun reshit, from rosh (“head”). The Masoretic vocalization has no definite article (be-, not ba-) — so the opening may introduce a temporal clause, my rendering “When God began to create…”, rather than stand alone as “In the beginning God created…”.`
+      },
+      {
+        hebrew: `בָּרָא`,
+        translit: `bara`,
+        gloss: `“created” / “to create”`,
+        badge: `Gen 1:1 · Strong’s H1254`,
+        parse: `Qal perfect, third person masculine singular — “he created.” The perfect views the action as a whole.`,
+        note: `Root b-r-ʾ, “to create.” In the Qal, God alone is the subject — but the verb itself does not say “from nothing.”`
+      },
+      {
+        hebrew: `אֱלֹהִים`,
+        translit: `elohim`,
+        gloss: `“God”`,
+        badge: `Gen 1:1 · Strong’s H430`,
+        parse: `Noun, plural in form — “God.” Scholars infer a singular referent from the singular verb.`,
+        note: `Plural of eloah (H433). With a singular verb it refers to the one God, though elohim can mean “gods” elsewhere.`
+      },
+      {
+        hebrew: `אֵת`,
+        translit: `et`,
+        gloss: `(direct object marker)`,
+        badge: `Gen 1:1 · Strong’s H853`,
+        parse: `Untranslated particle — it marks the definite direct object that follows.`,
+        note: `A grammatical particle with no English equivalent of its own; it flags the definite direct object that follows. Not the same word as the preposition “with” (H854).`
+      },
+      {
+        hebrew: `הַשָּׁמַיִם`,
+        translit: `hashamayim`,
+        gloss: `“the heavens”`,
+        badge: `Gen 1:1 · Strong’s H8064`,
+        parse: `Definite article ha- (“the”) + masculine noun shamayim (“heavens”), plural in form (the -ayim ending looks dual).`,
+        note: `The root is obscure (Strong’s: from an unused root, “to be lofty”). Carries the definite article ha- (“the”); its absence in bereshit is discussed in chip 1.`
+      },
+      {
+        hebrew: `וְאֵת`,
+        translit: `ve’et`,
+        gloss: `“and” + (direct object marker)`,
+        badge: `Gen 1:1 · Strong’s H853`,
+        parse: `Conjunction ve- (“and”) + the direct-object marker et.`,
+        note: `Conjunction ve- (“and”) joined to the direct object marker before the second object. Same particle (H853) as chip 4.`
+      },
+      {
+        hebrew: `הָאָרֶץ׃`,
+        translit: `ha’aretz`,
+        gloss: `“the earth”`,
+        badge: `Gen 1:1 · Strong’s H776`,
+        parse: `Definite article ha- (“the”) + noun eretz (“earth”).`,
+        note: `Root ʾ-r-ṣ, “earth” or “land.” Carries the definite article ha-; paired with “the heavens” as a merism for the whole cosmos (BDB, s.v. shamayim: “the heavens and the earth = universe”).`
+      }
+    ];
+
+    function selectHebrewWord(index) {
+      const word = HEBREW_WORDS[index];
+      if (!word) return;
+
+      const tokens = document.querySelectorAll('.hebrew-token');
+      tokens.forEach(function (btn, i) {
+        btn.setAttribute('aria-pressed', i === index ? 'true' : 'false');
+      });
+
+      const hebrewEl = document.getElementById('insp-hebrew');
+      const translitEl = document.getElementById('insp-translit');
+      const glossEl = document.getElementById('insp-gloss');
+      const badgeEl = document.getElementById('insp-badge');
+      const parseEl = document.getElementById('insp-parse');
+      const noteEl = document.getElementById('insp-note');
+
+      if (hebrewEl) hebrewEl.textContent = word.hebrew;
+      if (translitEl) translitEl.textContent = word.translit;
+      if (glossEl) glossEl.textContent = word.gloss;
+      if (badgeEl) badgeEl.textContent = word.badge;
+      if (parseEl) parseEl.textContent = word.parse;
+      if (noteEl) noteEl.textContent = word.note;
+    }
+
+    function setGrammarReading(mode) {
+      const btnTemp = document.getElementById('gram-btn-temporal');
+      const btnAbs = document.getElementById('gram-btn-absolute');
+      const quoteEl = document.getElementById('gram-quote');
+      const analysisEl = document.getElementById('gram-analysis');
+
+      const labelEl = document.getElementById('gram-label');
+      if (labelEl) labelEl.textContent = mode === 'temporal' ? 'Alternate Literal Rendering' : 'KJV';
+      if (btnTemp) btnTemp.setAttribute('aria-pressed', mode === 'temporal' ? 'true' : 'false');
+      if (btnAbs) btnAbs.setAttribute('aria-pressed', mode === 'absolute' ? 'true' : 'false');
+
+      if (!quoteEl || !analysisEl) return;
+
+      if (mode === 'temporal') {
+        quoteEl.textContent = `“When God began to create the heavens and the earth—”`;
+        analysisEl.innerHTML = `Temporal reading: treats the opening as dependent on what follows. Read Genesis 1:1–3 together to see how the description of the earth and God’s first command complete the scene. No public-domain translation opens “When God began” — this rendering is my own, in my own words.`;
+      } else {
+        quoteEl.textContent = `“In the beginning God created the heaven and the earth.”`;
+        analysisEl.innerHTML = `Treats <em>bereshit</em> as an independent temporal marker denoting an absolute start. This reading became dominant in later Jewish and Christian interpretation, and the doctrine of <em>creatio ex nihilo</em> is usually built on it.`;
+      }
+    }
+
+    function toggleQuestionNote(btnId, noteId) {
+      const btn = document.getElementById(btnId);
+      const note = document.getElementById(noteId);
+      if (!btn || !note) return;
+
+      const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', isExpanded ? 'false' : 'true');
+      btn.textContent = isExpanded ? 'View textual context' : 'Hide textual context';
+      note.hidden = isExpanded;
+    }
+
+
+    // Subtle scroll reveal for sections
+    (function initScrollReveal() {
+      const sections = document.querySelectorAll('.reveal-section');
+      if (!sections.length) return;
+
+      if (!('IntersectionObserver' in window)) {
+        sections.forEach(function (sec) { sec.classList.add('is-visible'); });
+        return;
+      }
+
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      sections.forEach(function (sec) { observer.observe(sec); });
+    })();
+  </script>
+</body>
+</html>

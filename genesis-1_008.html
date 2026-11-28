@@ -1,0 +1,1843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>The Ancient Texts — Genesis · Entry 1_008: The Creation of Humanity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Lato:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Hebrew:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces: Nocturne archival charcoal */
+      --background: #171717;
+      --surface-container-low: #1e1d1b;
+      --surface-container: #292725;
+      --surface-container-high: #34312e;
+
+      /* Text: Warm ivory and parchment */
+      --on-surface: #F4F0E8;
+      --on-surface-variant: #D8CCB6;
+      --on-surface-muted: #A99E8B;
+
+      /* Borders */
+      --outline: #6E6252;
+      --outline-variant: #3D3730;
+
+      /* Accents: Antique gold & secondary coordinate sky */
+      --primary: #B08A50;
+      --primary-bright: #CCA568;
+      --on-primary: #171717;
+      --primary-container: #2B2419;
+      --on-primary-container: #F4E4C8;
+
+      --secondary: #8A7D6B;
+      --tertiary: #7CC4E8;
+      --positive: #68B88E;
+      --warning: #D9A44E;
+      --error: #F27474;
+      --focus: #CCA568;
+
+      /* Schematic series */
+      --data-1: #CCA568;
+      --data-2: #7CC4E8;
+      --data-3: #68B88E;
+      --data-4: #D98A6C;
+      --data-context: #6E6252;
+
+      /* Typography */
+      --font-headline: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+      --font-hebrew: 'Noto Serif Hebrew', 'Times New Roman', serif;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.5rem, 1.5rem + 3.6vw, 4.25rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.45rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing Scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Radii & Effects */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --hairline-gold: 1px solid color-mix(in srgb, var(--primary) 45%, transparent);
+      --panel-highlight: inset 0 1px 0 color-mix(in srgb, var(--on-surface) 6%, transparent);
+      --brass-glow: radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--primary) 11%, transparent), transparent 62%);
+      --gold-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.08em;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    /* Focus & Skip Link */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .skip-link {
+      position: absolute;
+      left: var(--space-md);
+      top: calc(-1 * var(--space-3xl));
+      z-index: 100;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-decoration: none;
+      transition: top var(--dur-micro) var(--ease-out);
+    }
+    .skip-link:focus {
+      top: var(--space-md);
+    }
+
+    /* Layout Container */
+    .archive-shell {
+      max-width: 58rem;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+    }
+    .archive-shell * { min-width: 0; }
+
+    /* Locked Header — Verbatim Structure */
+    .archive-masthead {
+      text-align: center;
+      padding: var(--space-2xl) var(--space-md) var(--space-xl);
+      margin-bottom: var(--space-xl);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline-gold);
+    }
+    .series-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary-bright);
+      margin: 0 0 var(--space-xs);
+    }
+    .path-line {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-muted);
+      margin: 0 0 var(--space-lg);
+    }
+    .lesson-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0 auto var(--space-md);
+      max-width: 18ch;
+    }
+    .lesson-lede {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      max-width: 54ch;
+      margin: 0 auto;
+    }
+
+    /* Contents ("In This Entry") */
+    .entry-toc {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-2xl);
+    }
+    .entry-toc-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+    .entry-toc-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .toc-toggle-btn {
+      display: none;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: transparent;
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .toc-toggle-btn:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .entry-toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .entry-toc-link {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-md);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .entry-toc-link:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .entry-toc-link.is-active {
+      background: var(--gold-tint);
+      color: var(--on-surface);
+      box-shadow: inset 2px 0 0 var(--primary-bright);
+    }
+    .toc-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary-bright);
+      flex-shrink: 0;
+    }
+    .toc-label {
+      font-size: var(--body-size);
+    }
+
+    /* Section Architecture */
+    .entry-section {
+      padding-top: var(--space-xl);
+      margin-bottom: var(--space-2xl);
+      border-top: var(--hairline);
+    }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .section-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      color: var(--primary-bright);
+      flex-shrink: 0;
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-prose {
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-lg);
+    }
+    .section-prose p {
+      margin: 0 0 var(--space-md);
+    }
+    .section-prose p:last-child {
+      margin-bottom: 0;
+    }
+    .section-prose strong {
+      color: var(--on-surface);
+      font-weight: 700;
+    }
+
+    /* Panels & Recessed Wells */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary-bright);
+      margin: 0 0 var(--space-sm);
+    }
+    .coord-label--sky {
+      color: var(--tertiary);
+    }
+
+    /* Section 01: Reading, Hebrew, Translations & Inspector */
+    .reading-passage-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .hebrew-block {
+      direction: rtl;
+      text-align: right;
+      font-family: var(--font-hebrew);
+      font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.75rem);
+      line-height: 2.05;
+      color: var(--on-surface);
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-md);
+    }
+    .hebrew-verse {
+      display: block;
+      margin-bottom: var(--space-sm);
+    }
+    .hebrew-verse:last-child {
+      margin-bottom: 0;
+    }
+    .verse-tag {
+      display: inline-block;
+      direction: ltr;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary-bright);
+      margin-left: var(--space-sm);
+      vertical-align: middle;
+    }
+    .translit-block {
+      font-style: italic;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-md);
+      padding-left: var(--space-md);
+      border-left: 2px solid var(--outline-variant);
+      font-size: 0.98rem;
+    }
+    .literal-line {
+      background: var(--primary-container);
+      border: var(--hairline-gold);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .literal-line p {
+      margin: 0;
+      color: var(--on-primary-container);
+    }
+    .translations-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+    .translation-col {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+    .translation-col p {
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface-variant);
+    }
+    .translation-col p:last-child {
+      margin-bottom: 0;
+    }
+    .verse-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary-bright);
+      margin-right: var(--space-xs);
+    }
+
+    /* Interactive Hebrew Word Inspector */
+    .inspector-box {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .token-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .token-btn {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .token-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .token-btn[aria-pressed="true"] {
+      background: var(--primary-container);
+      box-shadow: 0 0 0 1px var(--primary-bright);
+      color: var(--on-primary-container);
+    }
+    .token-heb {
+      font-family: var(--font-hebrew);
+      font-size: 1.25rem;
+      line-height: 1.3;
+    }
+    .token-tr {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-muted);
+    }
+    .token-btn[aria-pressed="true"] .token-tr {
+      color: var(--primary-bright);
+    }
+    .inspector-readout {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+    .inspector-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+    .inspector-word-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .inspector-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      background: var(--sky-tint);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .inspector-parse {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary-bright);
+      margin: 0 0 var(--space-sm);
+    }
+    .inspector-desc {
+      margin: 0;
+      color: var(--on-surface-variant);
+    }
+
+    /* Syntax & Grammatical Reading Toggle */
+    .syntax-box {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .mode-switch-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .mode-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .mode-btn:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .mode-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 500;
+    }
+    .syntax-readout h3 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+    .syntax-quote {
+      font-style: italic;
+      color: var(--primary-bright);
+      margin: 0 0 var(--space-sm);
+    }
+    .syntax-note {
+      margin: 0;
+      color: var(--on-surface-variant);
+    }
+
+    /* Section 02: Origins at a Glance Grid */
+    .origins-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .origin-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .origin-key {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary-bright);
+      margin: 0 0 var(--space-xs);
+    }
+    .origin-val {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.98rem;
+    }
+
+    /* Section 03: Royal Image & Heavenly Council Explorer */
+    .explorer-shell {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .explorer-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .explorer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .schematic-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .schematic-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .zone-hotspot {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+    .zone-hotspot:hover .zone-frame,
+    .zone-hotspot:focus-visible .zone-frame {
+      stroke: var(--tertiary);
+    }
+    .zone-hotspot[aria-pressed="true"] .zone-frame {
+      stroke: var(--primary-bright);
+      stroke-width: 2;
+    }
+    .zone-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-md);
+    }
+    .zone-pill {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+    }
+    .zone-pill[aria-pressed="true"] {
+      background: var(--gold-tint);
+      border-color: var(--primary-bright);
+      color: var(--on-surface);
+    }
+    .explorer-detail {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+    .explorer-detail h3 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+    .explorer-detail p {
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface-variant);
+    }
+    .explorer-detail p:last-child {
+      margin-bottom: 0;
+    }
+    .contrast-callout {
+      background: var(--background);
+      border-left: 2px solid var(--primary);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-size: 0.95rem;
+    }
+
+    /* Section 04: Historical Record Split */
+    .evidence-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .evidence-col {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .evidence-col h3 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      margin: 0 0 var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+    .evidence-col--est h3 {
+      color: var(--positive);
+    }
+    .evidence-col--lim h3 {
+      color: var(--primary-bright);
+    }
+    .evidence-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      color: var(--on-surface-variant);
+    }
+    .evidence-list li {
+      margin-bottom: var(--space-sm);
+    }
+    .evidence-list li:last-child {
+      margin-bottom: 0;
+    }
+    .records-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .record-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .record-card h4 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+    .record-card p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.96rem;
+    }
+
+    /* Section 05: Language Under the Lens */
+    .lexical-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .lexical-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .lexical-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+    .lexical-heb {
+      font-family: var(--font-hebrew);
+      font-size: 1.65rem;
+      color: var(--on-surface);
+    }
+    .lexical-strong {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+    .lexical-tr {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary-bright);
+      margin: 0 0 var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+    .lexical-card p {
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.97rem;
+    }
+    .lexical-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Section 06: Read Between the Lines */
+    .tension-stack {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .tension-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .tension-card h3 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+    .tension-card p {
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+    .primary-quote {
+      margin: var(--space-md) 0;
+      padding: var(--space-md) var(--space-lg);
+      background: var(--background);
+      border-left: 2px solid var(--primary);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+    }
+    .primary-quote p {
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+      font-style: italic;
+    }
+    .primary-quote cite {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-style: normal;
+      color: var(--primary-bright);
+    }
+
+    /* Section 07: Ancient Tea */
+    .tea-panel {
+      background: var(--primary-container);
+      border: var(--hairline-gold);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+    }
+    .tea-disclaimer {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary-bright);
+      padding-bottom: var(--space-md);
+      margin: 0 0 var(--space-md);
+      border-bottom: var(--hairline-gold);
+    }
+    .tea-body {
+      margin: 0;
+      max-width: 65ch;
+      color: var(--on-surface);
+      font-size: 1.05rem;
+      line-height: 1.72;
+    }
+
+    /* Personal wonderings box — optional, added only when the author asks.
+       Deliberately distinct from the Ancient Tea panel: dashed border, no fill. */
+    .wonder-box {
+      margin-top: var(--space-xl);
+      border: 1px dashed var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+    }
+    .wonder-title {
+      margin: 0 0 var(--space-sm);
+      font-family: var(--font-headline);
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--primary-bright);
+    }
+    .wonder-label {
+      margin: 0 0 var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-muted);
+    }
+    .wonder-body {
+      margin: 0 0 var(--space-md);
+      max-width: 65ch;
+      color: var(--on-surface);
+      font-size: 1.05rem;
+      line-height: 1.72;
+    }
+    .wonder-body:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Section 08: Human Connection */
+    .reflection-block {
+      max-width: 60ch;
+      padding: var(--space-lg) 0 var(--space-lg) var(--space-lg);
+      border-left: 2px solid var(--primary);
+    }
+    .reflection-block p {
+      margin: 0 0 var(--space-md);
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      color: var(--on-surface);
+    }
+    .reflection-block p:last-child {
+      margin-bottom: 0;
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Section 09: Consider This */
+    .questions-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-md);
+    }
+    .question-item {
+      display: flex;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .question-marker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary-bright);
+      flex-shrink: 0;
+      padding-top: var(--space-xs);
+    }
+    .question-text {
+      margin: 0;
+      color: var(--on-surface);
+      font-size: 1.05rem;
+    }
+
+    /* Section 10: Follow the Evidence */
+    .evidence-refs {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .ref-group {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .ref-group h3 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+    }
+    .ref-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      color: var(--on-surface-variant);
+    }
+    .ref-list li {
+      margin-bottom: var(--space-sm);
+    }
+    .ref-list li:last-child {
+      margin-bottom: 0;
+    }
+    .ref-path {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+
+    /* Locked Footer — Verbatim Structure */
+    .archive-footer {
+      margin-top: var(--space-3xl);
+      padding-top: var(--space-xl);
+      border-top: var(--hairline-gold);
+    }
+    .footer-colophon {
+      text-align: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-muted);
+      margin: 0 0 var(--space-lg);
+    }
+    .footer-nav {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .footer-ctrl {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      text-decoration: none;
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .footer-ctrl:hover {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+    .footer-ctrl--muted {
+      opacity: 0.72;
+    }
+    .footer-ctrl-dir {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary-bright);
+    }
+    .footer-ctrl-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 780px) {
+      .translations-grid,
+      .explorer-grid,
+      .evidence-split {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .archive-shell {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+      }
+      .archive-masthead {
+        padding: var(--space-xl) var(--space-sm) var(--space-lg);
+      }
+      .toc-toggle-btn {
+        display: inline-flex;
+      }
+      .entry-toc-list.is-collapsed {
+        display: none;
+      }
+      .footer-nav {
+        grid-template-columns: 1fr;
+      }
+      .tea-panel {
+        padding: var(--space-lg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="archive-shell">
+    <header class="archive-masthead">
+      <p class="series-kicker">The Ancient Texts</p>
+      <p class="path-line">Genesis · Entry 1_008</p>
+      <h1 class="lesson-title">The Creation of Humanity</h1>
+      <p class="lesson-lede">An exploration of Genesis 1:26–28, the heavenly court, the royal “image” (tselem), and the ancient democratization of divine status.</p>
+    </header>
+
+    <main id="main-content">
+      <nav class="entry-toc" aria-label="In This Entry">
+        <div class="entry-toc-header">
+          <h2 class="entry-toc-title">In This Entry</h2>
+          <button type="button" class="toc-toggle-btn" id="toc-toggle-btn" aria-expanded="true" aria-controls="entry-toc-list" onclick="toggleTocList()">Hide List</button>
+        </div>
+        <ol class="entry-toc-list" id="entry-toc-list">
+          <li><a class="entry-toc-link" href="#sec-01" data-sec="sec-01"><span class="toc-num">01</span><span class="toc-label">The Reading</span></a></li>
+          <li><a class="entry-toc-link" href="#sec-02" data-sec="sec-02"><span class="toc-num">02</span><span class="toc-label">Origins at a Glance</span></a></li>
+          <li><a class="entry-toc-link" href="#sec-03" data-sec="sec-03"><span class="toc-num">03</span><span class="toc-label">Set the Scene + Life in Their World</span></a></li>
+          <li><a class="entry-toc-link" href="#sec-04" data-sec="sec-04"><span class="toc-num">04</span><span class="toc-label">The Historical Record</span></a></li>
+          <li><a class="entry-toc-link" href="#sec-05" data-sec="sec-05"><span class="toc-num">05</span><span class="toc-label">Language Under the Lens</span></a></li>
+          <li><a class="entry-toc-link" href="#sec-06" data-sec="sec-06"><span class="toc-num">06</span><span class="toc-label">Read Between the Lines</span></a></li>
+          <li><a class="entry-toc-link" href="#sec-07" data-sec="sec-07"><span class="toc-num">07</span><span class="toc-label">Ancient Tea</span></a></li>
+          <li><a class="entry-toc-link" href="#sec-08" data-sec="sec-08"><span class="toc-num">08</span><span class="toc-label">The Human Connection</span></a></li>
+          <li><a class="entry-toc-link" href="#sec-09" data-sec="sec-09"><span class="toc-num">09</span><span class="toc-label">Consider This</span></a></li>
+          <li><a class="entry-toc-link" href="#sec-10" data-sec="sec-10"><span class="toc-num">10</span><span class="toc-label">Follow the Evidence</span></a></li>
+        </ol>
+      </nav>
+
+      <!-- 01 · The Reading -->
+      <section class="entry-section" id="sec-01" aria-labelledby="heading-01">
+        <div class="section-head">
+          <span class="section-num">01</span>
+          <h2 class="section-title" id="heading-01">The Reading</h2>
+        </div>
+
+        <div class="reading-passage-card">
+          <p class="coord-label">Genesis 1:26–28 · Masoretic Hebrew &amp; Transliteration</p>
+          <div class="hebrew-block" lang="he" dir="rtl">
+            <span class="hebrew-verse"><span class="verse-tag">1:26</span>וַיֹּאמֶר אֱלֹהִים נַעֲשֶׂה אָדָם בְּצַלְמֵנוּ כִּדְמוּתֵנוּ וְיִרְדּוּ בִדְגַת הַיָּם וּבְעוֹף הַשָּׁמַיִם וּבַבְּהֵמָה וּבְכָל־הָאָרֶץ וּבְכָל־הָרֶמֶשׂ הָרֹמֵשׂ עַל־הָאָרֶץ׃</span>
+            <span class="hebrew-verse"><span class="verse-tag">1:27</span>וַיִּבְרָא אֱלֹהִים אֶת־הָאָדָם בְּצַלְמוֹ בְּצֶלֶם אֱלֹהִים בָּרָא אֹתוֹ זָכָר וּנְקֵבָה בָּרָא אֹתָם׃</span>
+            <span class="hebrew-verse"><span class="verse-tag">1:28</span>וַיְבָרֶךְ אֹתָם אֱלֹהִים וַיֹּאמֶר לָהֶם אֱלֹהִים פְּרוּ וּרְבוּ וּמִלְאוּ אֶת־הָאָרֶץ וְכִבְשֻׁהָ וּרְדוּ בִּדְגַת הַיָּם וּבְעוֹף הַשָּׁמַיִם וּבְכָל־חַיָּה הָרֹמֶשֶׂת עַל־הָאָרֶץ׃</span>
+          </div>
+
+          <p class="translit-block">
+            <span class="verse-num">26</span>Vayomer elohim na‘aseh adam betsalmenu kidmutenu veyirdu vidgat hayyam uve‘of hashshamayim uvabbehemah uvechol-ha’arets uvechol-haremes haromes al-ha’arets.
+            <span class="verse-num">27</span>Vayyivra elohim et-ha’adam betsalmo betselem elohim bara oto zachar unqevah bara otam.
+            <span class="verse-num">28</span>Vayevarech otam elohim vayomer lahem elohim peru urevu umil’u et-ha’arets vechivshuha uredu bidgat hayyam uve‘of hashshamayim uvechol-chayyah haromeset al-ha’arets.
+          </p>
+
+          <div class="literal-line">
+            <p class="coord-label">Alternate Literal Rendering</p>
+            <p>When God said, “Let us make human beings in our image, according to our likeness, and let them rule over the fish of the sea, over the birds of the sky, over the livestock, over all the earth, and over every creeping thing that creeps upon the earth,” God created the human being in God’s own image—in the image of God he created him; male and female he created them. And God blessed them, and God said to them, “Be fruitful and multiply, and fill the earth and subdue it, and rule over the fish of the sea, over the birds of the sky, and over every living creature that moves upon the earth.”</p>
+          </div>
+
+          <div class="translations-grid">
+            <div class="translation-col">
+              <p class="coord-label">OEB · 2025.6</p>
+              <p><span class="verse-num">26</span>Then God said, “Let us make humans who are images of us, who are like us. Let them rule over the fish of the sea, the birds of the sky, the cattle, the whole earth, and all the reptiles that crawl upon the ground.”</p>
+              <p><span class="verse-num">27</span>So God created humans in his image, he created them in the image of God. He created them male and female.</p>
+              <p><span class="verse-num">28</span>Then God blessed them, and said to them: “Be fruitful, grow in number, fill the earth and govern it; rule over the fish of the sea, the birds of the sky, and over every living thing that crawls on the ground,”</p>
+            </div>
+            <div class="translation-col">
+              <p class="coord-label">KJV (Public Domain)</p>
+              <p><span class="verse-num">26</span>And God said, Let us make man in our image, after our likeness: and let them have dominion over the fish of the sea, and over the fowl of the air, and over the cattle, and over all the earth, and over every creeping thing that creepeth upon the earth.</p>
+              <p><span class="verse-num">27</span>So God created man in his own image, in the image of God created he him; male and female created he them.</p>
+              <p><span class="verse-num">28</span>And God blessed them, and God said unto them, Be fruitful, and multiply, and replenish the earth, and subdue it: and have dominion over the fish of the sea, and over the fowl of the air, and over every living thing that moveth upon the earth.</p>
+            </div>
+          </div>
+        </div>
+
+        
+
+        <!-- Grammatical Reading Comparison Toggle -->
+        <div class="syntax-box" aria-labelledby="syntax-heading">
+          <p class="coord-label coord-label--sky" id="syntax-heading">Syntax &amp; Grammatical Model Comparison</p>
+          <div class="mode-switch-row" role="group" aria-label="Compare grammatical readings of Genesis 1:26">
+            <button type="button" class="mode-btn" id="syn-btn-council" aria-pressed="true" onclick="setSyntaxMode('council')">Heavenly Council Address</button>
+            <button type="button" class="mode-btn" id="syn-btn-deliberation" aria-pressed="false" onclick="setSyntaxMode('deliberation')">Plural of Deliberation</button>
+            <button type="button" class="mode-btn" id="syn-btn-collective" aria-pressed="false" onclick="setSyntaxMode('collective')">Collective Singular (ha’adam)</button>
+          </div>
+          <div class="syntax-readout observation-well" aria-live="polite">
+            <h3 id="syn-title">Heavenly Council Address (Plural Deliberation with Court)</h3>
+            <p class="syntax-quote" id="syn-quote">“Let us make human beings in our image…” (v. 26) → “So God [singular] created…” (v. 27)</p>
+            <p class="syntax-note" id="syn-note">Compares na‘aseh to other Hebrew Bible throne-room scenes (such as 1 Kings 22:19–22 and Isaiah 6:8, “Whom shall I send, and who will go for us?”). God speaks to a celestial assembly, yet acts alone in executing the creation.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 · Origins at a Glance -->
+      <section class="entry-section" id="sec-02" aria-labelledby="heading-02">
+        <div class="section-head">
+          <span class="section-num">02</span>
+          <h2 class="section-title" id="heading-02">Origins at a Glance</h2>
+        </div>
+        <div class="origins-grid">
+          <div class="origin-card">
+            <p class="origin-key">Who</p>
+            <p class="origin-val">Priestly tradition (P), preserved by Israelite and Judean scribal circles.</p>
+          </div>
+          <div class="origin-card">
+            <p class="origin-key">What</p>
+            <p class="origin-val">Creation of humanity (<em>adam</em>) as male and female in the divine <em>tselem</em> and <em>demut</em>, with blessing and commission.</p>
+          </div>
+          <div class="origin-card">
+            <p class="origin-key">When</p>
+            <p class="origin-val">Composition widely dated to the 6th–5th century BCE, drawing on older royal-court imagery.</p>
+          </div>
+          <div class="origin-card">
+            <p class="origin-key">Where</p>
+            <p class="origin-val">Exilic Babylonian or early Persian-period Yehud, amid monumental imperial cultures.</p>
+          </div>
+          <div class="origin-card">
+            <p class="origin-key">How</p>
+            <p class="origin-val">Introduced by plural speech (“Let us make”) and executed by singular divine creation (<em>bara</em>), without clay molding or combat.</p>
+          </div>
+          <div class="origin-card">
+            <p class="origin-key">Why</p>
+            <p class="origin-val">To install humanity as living representatives and earthly stewards within the finished cosmic order.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 · Set the Scene + Life in Their World -->
+      <section class="entry-section" id="sec-03" aria-labelledby="heading-03">
+        <div class="section-head">
+          <span class="section-num">03</span>
+          <h2 class="section-title" id="heading-03">Set the Scene + Life in Their World</h2>
+        </div>
+        <div class="section-prose">
+          <p>In the ancient Near East, royal statues stood in temple courtyards and along imperial frontiers so a distant king’s authority remained visibly present on the ground. In those royal systems, only the monarch bore the god’s living “image,” while ordinary people existed in mythic accounts to shoulder agricultural labor so the gods could rest.</p>
+        </div>
+
+        <!-- Passage-Specific Interactive Visual: Royal Image & Heavenly Council Explorer -->
+        <div class="explorer-shell" aria-labelledby="explorer-heading">
+          <div class="explorer-top">
+            <div>
+              <p class="coord-label" id="explorer-heading">Interactive Schematic · Royal Image &amp; Heavenly Council Explorer</p>
+              <p style="margin:0; color:var(--on-surface-variant); font-size:0.95rem;">Toggle the cultural frame and select any tier to compare royal court ideology with Genesis 1:26–28.</p>
+            </div>
+            <div class="mode-switch-row" style="margin-bottom:0;" role="group" aria-label="Select cosmic-political model">
+              <button type="button" class="mode-btn" id="exp-mode-ane" aria-pressed="false" onclick="setExplorerMode('ane')">ANE Royal Model</button>
+              <button type="button" class="mode-btn" id="exp-mode-gen" aria-pressed="true" onclick="setExplorerMode('gen')">Genesis 1 Shift</button>
+            </div>
+          </div>
+
+          <div class="explorer-grid">
+            <div class="schematic-well">
+              <svg class="schematic-svg" viewBox="0 0 540 380" role="img" aria-label="Diagram of the heavenly council, divine image status, and earthly mandate across ancient Near Eastern royal ideology and Genesis 1:26–28">
+                <defs>
+                  <linearGradient id="courtWash" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="var(--primary)" stop-opacity="0.18"/>
+                    <stop offset="100%" stop-color="var(--background)" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+
+                <!-- Cosmic frame -->
+                <rect x="8" y="8" width="524" height="364" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"/>
+
+                <!-- Zone 1: Heavenly Council -->
+                <g class="zone-hotspot" id="svg-zone-council" tabindex="0" role="button" aria-pressed="true" aria-label="Inspect Heavenly Council zone" onclick="selectExplorerZone('council')" onkeydown="handleZoneKey(event, 'council')">
+                  <rect class="zone-frame" x="24" y="22" width="492" height="84" rx="4" fill="url(#courtWash)" stroke="var(--primary-bright)" stroke-width="1.5"/>
+                  <text x="40" y="46" fill="var(--primary-bright)" font-family="var(--font-label)" font-size="11" letter-spacing="1.2">01 · HEAVENLY COURT / DIVINE DELIBERATION</text>
+                  <!-- Council nodes -->
+                  <circle cx="90" cy="76" r="8" fill="none" stroke="var(--tertiary)" stroke-width="1.5"/>
+                  <circle cx="150" cy="76" r="8" fill="none" stroke="var(--tertiary)" stroke-width="1.5"/>
+                  <circle cx="270" cy="74" r="13" fill="var(--gold-tint)" stroke="var(--primary-bright)" stroke-width="2"/>
+                  <circle cx="390" cy="76" r="8" fill="none" stroke="var(--tertiary)" stroke-width="1.5"/>
+                  <circle cx="450" cy="76" r="8" fill="none" stroke="var(--tertiary)" stroke-width="1.5"/>
+                  <line x1="98" y1="76" x2="257" y2="74" stroke="var(--outline-variant)" stroke-dasharray="3 3"/>
+                  <line x1="283" y1="74" x2="442" y2="76" stroke="var(--outline-variant)" stroke-dasharray="3 3"/>
+                  <text id="svg-council-caption" x="270" y="99" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="11">“Let us make…” (speech to council) → singular execution (v. 27)</text>
+                </g>
+
+                <!-- Connector downward -->
+                <line x1="270" y1="106" x2="270" y2="128" stroke="var(--primary-bright)" stroke-width="1.5"/>
+                <polygon points="265,124 275,124 270,132" fill="var(--primary-bright)"/>
+
+                <!-- Zone 2: Who Bears the Image -->
+                <g class="zone-hotspot" id="svg-zone-image" tabindex="0" role="button" aria-pressed="false" aria-label="Inspect Image-Bearing Scope zone" onclick="selectExplorerZone('image')" onkeydown="handleZoneKey(event, 'image')">
+                  <rect class="zone-frame" x="24" y="132" width="492" height="114" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1"/>
+                  <text x="40" y="154" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11" letter-spacing="1.2">02 · DISTRIBUTION OF THE ROYAL STATUE (TSELEM / SALMU)</text>
+
+                  <!-- ANE single-king layout (toggled by JS) -->
+                  <g id="svg-group-ane" opacity="0.22">
+                    <rect x="44" y="168" width="136" height="64" rx="4" fill="var(--background)" stroke="var(--primary)" stroke-width="1.5"/>
+                    <circle cx="112" cy="188" r="9" fill="var(--primary)" opacity="0.85"/>
+                    <path d="M98 220 C98 205, 126 205, 126 220" fill="none" stroke="var(--primary)" stroke-width="2"/>
+                    <text x="112" y="213" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="9">ONE MONARCH</text>
+
+                    <rect x="196" y="168" width="300" height="64" rx="4" fill="var(--background)" stroke="var(--outline-variant)" stroke-dasharray="4 3"/>
+                    <text x="346" y="196" text-anchor="middle" fill="var(--on-surface-muted)" font-family="var(--font-body)" font-size="12">Subjects / Laborers</text>
+                    <text x="346" y="214" text-anchor="middle" fill="var(--on-surface-muted)" font-family="var(--font-label)" font-size="10">Work to relieve the gods</text>
+                  </g>
+
+                  <!-- Genesis 1 democratized layout -->
+                  <g id="svg-group-gen" opacity="1">
+                    <rect x="44" y="168" width="452" height="64" rx="4" fill="var(--primary-container)" stroke="var(--primary-bright)" stroke-width="1.5"/>
+                    <!-- Row of equal figures (male and female) -->
+                    <circle cx="96" cy="188" r="7" fill="var(--primary-bright)"/>
+                    <path d="M84 218 C84 205, 108 205, 108 218" fill="none" stroke="var(--primary-bright)" stroke-width="1.75"/>
+                    <circle cx="154" cy="188" r="7" fill="var(--tertiary)"/>
+                    <path d="M142 218 C142 205, 166 205, 166 218" fill="none" stroke="var(--tertiary)" stroke-width="1.75"/>
+                    <circle cx="212" cy="188" r="7" fill="var(--primary-bright)"/>
+                    <path d="M200 218 C200 205, 224 205, 224 218" fill="none" stroke="var(--primary-bright)" stroke-width="1.75"/>
+                    <circle cx="270" cy="188" r="7" fill="var(--tertiary)"/>
+                    <path d="M258 218 C258 205, 282 205, 282 218" fill="none" stroke="var(--tertiary)" stroke-width="1.75"/>
+                    <circle cx="328" cy="188" r="7" fill="var(--primary-bright)"/>
+                    <path d="M316 218 C316 205, 340 205, 340 218" fill="none" stroke="var(--primary-bright)" stroke-width="1.75"/>
+                    <circle cx="386" cy="188" r="7" fill="var(--tertiary)"/>
+                    <path d="M374 218 C374 205, 398 205, 398 218" fill="none" stroke="var(--tertiary)" stroke-width="1.75"/>
+                    <circle cx="444" cy="188" r="7" fill="var(--primary-bright)"/>
+                    <path d="M432 218 C432 205, 456 205, 456 218" fill="none" stroke="var(--primary-bright)" stroke-width="1.75"/>
+                    <text x="270" y="227" text-anchor="middle" fill="var(--on-primary-container)" font-family="var(--font-label)" font-size="10">ALL HUMANITY · MALE AND FEMALE · ROYAL REPRESENTATIVES</text>
+                  </g>
+                </g>
+
+                <!-- Zone 3: Mandate & Stewardship -->
+                <g class="zone-hotspot" id="svg-zone-mandate" tabindex="0" role="button" aria-pressed="false" aria-label="Inspect Earthly Mandate zone" onclick="selectExplorerZone('mandate')" onkeydown="handleZoneKey(event, 'mandate')">
+                  <rect class="zone-frame" x="24" y="260" width="492" height="96" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1"/>
+                  <text x="40" y="284" fill="var(--positive)" font-family="var(--font-label)" font-size="11" letter-spacing="1.2">03 · EARTHLY COMMISSION (BLESSING · SUBDUE · RULE)</text>
+                  <rect x="44" y="298" width="140" height="42" rx="4" fill="var(--background)" stroke="var(--outline-variant)"/>
+                  <text x="114" y="317" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="10">FISH &amp; SEA</text>
+                  <text x="114" y="331" text-anchor="middle" fill="var(--on-surface-muted)" font-family="var(--font-body)" font-size="10">Day 5 waters</text>
+
+                  <rect x="200" y="298" width="140" height="42" rx="4" fill="var(--background)" stroke="var(--outline-variant)"/>
+                  <text x="270" y="317" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="10">BIRDS &amp; SKY</text>
+                  <text x="270" y="331" text-anchor="middle" fill="var(--on-surface-muted)" font-family="var(--font-body)" font-size="10">Day 5 expanse</text>
+
+                  <rect x="356" y="298" width="140" height="42" rx="4" fill="var(--background)" stroke="var(--outline-variant)"/>
+                  <text x="426" y="317" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="10">LAND CREATURES</text>
+                  <text x="426" y="331" text-anchor="middle" fill="var(--on-surface-muted)" font-family="var(--font-body)" font-size="10">Day 6 earth</text>
+                </g>
+              </svg>
+
+              <div class="zone-controls" role="group" aria-label="Explorer zone buttons">
+                <button type="button" class="zone-pill" id="pill-council" aria-pressed="true" onclick="selectExplorerZone('council')">01 · Heavenly Court</button>
+                <button type="button" class="zone-pill" id="pill-image" aria-pressed="false" onclick="selectExplorerZone('image')">02 · Image Scope</button>
+                <button type="button" class="zone-pill" id="pill-mandate" aria-pressed="false" onclick="selectExplorerZone('mandate')">03 · Earthly Mandate</button>
+              </div>
+            </div>
+
+            <div class="explorer-detail" aria-live="polite">
+              <p class="coord-label" id="exp-detail-kicker">Zone 01 · Genesis 1 Shift</p>
+              <h3 id="exp-detail-title">The Heavenly Council Overhears Creation</h3>
+              <p id="exp-detail-body">In Mesopotamian epics, major cosmic decisions happen inside a noisy assembly of deities who debate and vote. In Genesis 1:26, God uses the plural cohortative “Let us make,” evoking a royal court setting—yet no subordinate deity assists, and v. 27 uses singular verbs to show one Creator acting alone.</p>
+              <div class="contrast-callout" id="exp-detail-callout">
+                <strong>Ancient Contrast:</strong> In <em>Enuma Elish</em> Tablet VI, Marduk has the rebel god Qingu slain, and Ea fashions humans from his blood. Genesis 1 keeps the courtly announcement while dropping both rival gods and bloodshed.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 · The Historical Record -->
+      <section class="entry-section" id="sec-04" aria-labelledby="heading-04">
+        <div class="section-head">
+          <span class="section-num">04</span>
+          <h2 class="section-title" id="heading-04">The Historical Record</h2>
+        </div>
+
+        <div class="evidence-split">
+          <div class="evidence-col evidence-col--est">
+            <h3>What Evidence Establishes</h3>
+            <ul class="evidence-list">
+              <li><strong>Royal <em>salmu</em> terminology:</strong> Neo-Assyrian and Babylonian inscriptions repeatedly title the king the “image” (<em>salmu</em>) of Marduk, Shamash, or Assur—for example, seventh-century BCE letters to Esarhaddon declaring the king “the very image of Bel.”</li>
+              <li><strong>The Tell Fekheriye Statue (9th century BCE):</strong> A bilingual Assyrian-Aramaic inscription carved onto a governor’s statue uses both Aramaic <em>slm</em> (cognate of <em>tselem</em>) and <em>dmwt</em> (cognate of <em>demut</em>) for the physical monument representing the ruler before the god Hadad.</li>
+              <li><strong>Egyptian royal titulary:</strong> New Kingdom pharaohs regularly bore throne names such as <em>Tutankhamun</em> (“living image of Amun”), linking royal image-bearing directly to divine delegation.</li>
+              <li><strong>Human purpose in Mesopotamian myth:</strong> <em>Atrahasis</em> (Tablet I) describes humanity fashioned from clay mixed with divine flesh and blood, made to take over the gods’ labor; in <em>Enuma Elish</em> (Tablet VI), Ea creates humanity from the blood of the slain rebel Qingu for the same purpose.</li>
+            </ul>
+          </div>
+          <div class="evidence-col evidence-col--lim">
+            <h3>What Evidence Cannot Establish</h3>
+            <ul class="evidence-list">
+              <li><strong>Exact date or single author:</strong> Linguistic and thematic markers place Genesis 1 in Priestly scribal tradition, commonly dated to the Exilic or early Persian period, though scholars debate whether parts preserve pre-exilic material.</li>
+              <li><strong>Authorial psychology:</strong> Comparative parallels show that Genesis 1:26–28 shares vocabulary with ancient royal ideology, but inscriptions cannot prove the author’s private motive or prove direct literary borrowing from a single tablet.</li>
+              <li><strong>Uniform ancient reception:</strong> Archaeology cannot tell us whether every early Judean listener heard “image” politically, bodily, functionally, or spiritually; later Jewish and Christian traditions read all four into the text.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="records-cards">
+          <div class="record-card">
+            <h4>Physical Statues &amp; Presence</h4>
+            <p>Archaeological evidence establishes that ancient monarchs set up carved stone <em>salmu</em> monuments in subject provinces. The statue functioned as the king’s legal stand-in—an exact backdrop for reading <em>tselem</em> as royal representation.</p>
+          </div>
+          <div class="record-card">
+            <h4>Mesopotamian Labor vs. Priestly Commission</h4>
+            <p>Textual evidence from <em>Atrahasis</em> and <em>Enuma Elish</em> places humanity at the bottom of the cosmic labor pyramid. By contrast, Genesis 1:28 opens with blessing and assigns humanity royal stewardship over the earth.</p>
+          </div>
+          <div class="record-card">
+            <h4>Shared Pair: <em>Tselem</em> &amp; <em>Demut</em></h4>
+            <p>The Tell Fekheriye inscription shows the cognates <em>slm</em> and <em>dmwt</em> paired as a representational image centuries before the Priestly text reached its final form.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 · Language Under the Lens -->
+      <section class="entry-section" id="sec-05" aria-labelledby="heading-05">
+        <div class="section-head">
+          <span class="section-num">05</span>
+          <h2 class="section-title" id="heading-05">Language Under the Lens</h2>
+        </div>
+
+        <!-- Hebrew Word Inspector -->
+        <div class="inspector-box" aria-labelledby="inspector-heading">
+          <p class="coord-label" id="inspector-heading">Interactive Hebrew Word Inspector · Select a Key Term</p>
+          <div class="token-row" role="group" aria-label="Hebrew terms from Genesis 1:26–28">
+            <button type="button" class="token-btn" data-word="naaseh" aria-pressed="true" onclick="selectHebrewWord('naaseh')">
+              <span class="token-heb" lang="he" dir="rtl">נַעֲשֶׂה</span>
+              <span class="token-tr">na‘aseh</span>
+            </button>
+            <button type="button" class="token-btn" data-word="adam" aria-pressed="false" onclick="selectHebrewWord('adam')">
+              <span class="token-heb" lang="he" dir="rtl">אָדָם</span>
+              <span class="token-tr">adam</span>
+            </button>
+            <button type="button" class="token-btn" data-word="betsalmenu" aria-pressed="false" onclick="selectHebrewWord('betsalmenu')">
+              <span class="token-heb" lang="he" dir="rtl">בְּצַלְמֵנוּ</span>
+              <span class="token-tr">betsalmenu</span>
+            </button>
+            <button type="button" class="token-btn" data-word="kidmutenu" aria-pressed="false" onclick="selectHebrewWord('kidmutenu')">
+              <span class="token-heb" lang="he" dir="rtl">כִּדְמוּתֵנוּ</span>
+              <span class="token-tr">kidmutenu</span>
+            </button>
+            <button type="button" class="token-btn" data-word="veyirdu" aria-pressed="false" onclick="selectHebrewWord('veyirdu')">
+              <span class="token-heb" lang="he" dir="rtl">וְיִרְדּוּ</span>
+              <span class="token-tr">veyirdu</span>
+            </button>
+            <button type="button" class="token-btn" data-word="zachar" aria-pressed="false" onclick="selectHebrewWord('zachar')">
+              <span class="token-heb" lang="he" dir="rtl">זָכָר וּנְקֵבָה</span>
+              <span class="token-tr">zachar unqevah</span>
+            </button>
+            <button type="button" class="token-btn" data-word="vechivshuha" aria-pressed="false" onclick="selectHebrewWord('vechivshuha')">
+              <span class="token-heb" lang="he" dir="rtl">וְכִבְשֻׁהָ</span>
+              <span class="token-tr">vechivshuha</span>
+            </button>
+          </div>
+          <div class="inspector-readout" aria-live="polite">
+            <div class="inspector-meta">
+              <h3 class="inspector-word-title" id="insp-title">נַעֲשֶׂה (na‘aseh) — “Let us make”</h3>
+              <span class="inspector-badge" id="insp-badge">Gen 1:26 · Strong’s H6213</span>
+            </div>
+            <p class="inspector-parse" id="insp-parse">Qal imperfect / cohortative, 1st person common plural from root ע־שׂ־ה (‘asah, “to make / do”)</p>
+            <p class="inspector-desc" id="insp-desc">The sudden shift from singular verbs (“God said,” vayomer) to a first-person plural (“let us make”) stands out in Hebrew grammar. In v. 27, the narrative immediately returns to the singular verb vayyivra (“so he created”).</p>
+          </div>
+        </div>
+
+        <div class="lexical-grid">
+          <article class="lexical-card">
+            <div class="lexical-head">
+              <span class="lexical-heb" lang="he" dir="rtl">צֶלֶם</span>
+              <span class="lexical-strong">Strong’s H6754</span>
+            </div>
+            <p class="lexical-tr">tselem · “statue, physical figure, image”</p>
+            <p><strong>Semantic range:</strong> In most biblical occurrences outside Genesis 1–9 (such as 2 Kings 11:18, Ezekiel 7:20, and Daniel 2–3 in Aramaic), <em>tselem</em> refers concretely to a three-dimensional statue or sculpted idol. Only occasionally (Psalm 39:6; 73:20) does it mean a fleeting shadow or phantom.</p>
+            <p><strong>Translation nuance:</strong> Because later traditions resisted attributing a physical body to Israel’s God, interpreters often read <em>tselem</em> here functionally (acting as God’s deputy) or spiritually (reason, soul, moral capacity).</p>
+          </article>
+
+          <article class="lexical-card">
+            <div class="lexical-head">
+              <span class="lexical-heb" lang="he" dir="rtl">דְּמוּת</span>
+              <span class="lexical-strong">Strong’s H1823</span>
+            </div>
+            <p class="lexical-tr">demut · “likeness, resemblance, pattern”</p>
+            <p><strong>Semantic range:</strong> Derived from the verb <em>damah</em> (“to be like, resemble”), <em>demut</em> is a more abstract term meaning “similarity” or “form” (used repeatedly in Ezekiel 1’s visions for “something like the appearance of…”).</p>
+            <p><strong>Context constraint:</strong> Notice the prepositions in v. 26: <em>b-</em> (“in/as our image”) paired with <em>k-</em> (“according to our likeness”). In Genesis 5:1–3, the two terms switch prepositions when Seth is born in Adam’s <em>demut</em> and <em>tselem</em>, showing they overlap closely rather than marking two separate faculties.</p>
+          </article>
+
+          <article class="lexical-card">
+            <div class="lexical-head">
+              <span class="lexical-heb" lang="he" dir="rtl">וְיִרְדּוּ · כָּבַשׁ</span>
+              <span class="lexical-strong">H7287 · H3533</span>
+            </div>
+            <p class="lexical-tr">radah (“rule”) · kavash (“subdue”)</p>
+            <p><strong>Semantic range:</strong> Neither verb is soft. <em>Radah</em> describes a king exercising royal authority over a realm (1 Kings 4:24; Psalm 72:8; 110:2). <em>Kavash</em> means to tread down, bring under control, or subjugate territory (Joshua 18:1; 2 Samuel 8:11).</p>
+            <p><strong>Context constraint:</strong> These royal-conquest verbs appear inside a remarkably non-violent diet: in the very next verses (Gen 1:29–30), humans and animals are both given plants—not each other—for food. The plant-based food provision in verses 29–30 offers a reason to question whether this dominion should be imagined as predatory. Reading the role as caretaking is an interpretation of the surrounding narrative, not the dictionary meaning of “subdue.”</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 06 · Read Between the Lines -->
+      <section class="entry-section" id="sec-06" aria-labelledby="heading-06">
+        <div class="section-head">
+          <span class="section-num">06</span>
+          <h2 class="section-title" id="heading-06">Read Between the Lines</h2>
+        </div>
+
+        <div class="tension-stack">
+          <article class="tension-card">
+            <h3>1. Plural Speech (“Let Us Make”) vs. Singular Creation (“He Created”)</h3>
+            <p>The text says God speaks in the first-person plural in v. 26 (<em>na‘aseh</em>, “let us make,” <em>betsalmenu</em>, “in our image”), yet switches immediately to singular grammar in v. 27 (<em>vayyivra</em>, “he created,” <em>betsalmo</em>, “in his image”). Ancient Jewish commentators noticed the grammar right away and worried it could sound polytheistic.</p>
+            <p>Rashi on Genesis 1:26 reads the verse as a lesson in humility: because humanity is made in the likeness of the angels, and the angels might envy him, God consulted with them first (drawing on Babylonian Talmud, Sanhedrin 38b).</p>
+            <p>Rashi notes that the singular verb <em>vayyivra</em> in v. 27 proves the angels did not actually participate in making humanity—they were consulted, not co-creators. Saadiah Gaon explained “Let us make” as royal-style plural speech. Ibn Ezra reports that explanation but disputes its supporting examples, then interprets God as addressing angels. Early Christian writers like Justin Martyr and Irenaeus read the plural as an inner Trinitarian dialogue. The text itself states neither explanation explicitly.</p>
+          </article>
+
+          <article class="tension-card">
+            <h3>2. Collective Singular Meets “Male and Female”</h3>
+            <p>Verse 27 moves inside a three-line poetic rhythm that shifts pronoun number in mid-breath: “in the image of God he created <strong>him</strong> [<em>oto</em>]; male and female he created <strong>them</strong> [<em>otam</em>].” The Hebrew noun <em>ha’adam</em> is a collective noun (“humankind”), not a personal proper name here. By placing “male and female” directly in parallel with “image of God,” the passage anchors image-bearing in humanity as a whole—a notable contrast with Genesis 2, where a single earth-creature is formed first and the woman is built afterward. The Hebrew changes from singular <em>oto</em> (“him”) to plural <em>otam</em> (“them”) inside this same verse — a shift in grammatical number, not a proposed correction to the text. Translations that use “them” throughout are making a meaning-based choice, not correcting the Hebrew.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 07 · Ancient Tea -->
+      <section class="entry-section" id="sec-07" aria-labelledby="heading-07">
+        <div class="section-head">
+          <span class="section-num">07</span>
+          <h2 class="section-title" id="heading-07">Ancient Tea</h2>
+        </div>
+
+        <div class="tea-panel">
+          <p class="tea-disclaimer">Speculative reading — a provocative take. What the text says, what scholars argue, and what I'm speculating are marked as we go.</p>
+          <p class="tea-body">The text says in Genesis 1:26 that God speaks in the plural—“Let us make” (<em>na‘aseh</em>) humanity “in our image” (<em>betsalmenu</em>)—before switching to singular verbs in verse 27. Traditional interpreters often read this as a royal “we,” self-deliberation, or an early Trinitarian hint. Ancient royal ideology prominently associated kings with the divine image, and some scholars, like J. Richard Middleton, argue Genesis 1 extends that royal status to all people, male and female — although broader human image-language also appears in Egyptian literature, in the Instruction for Merikare, where humans are called the god’s images. I'm speculating that for Judean exiles surrounded by imperial monuments, this verse may read as quiet defiance — crowning every displaced person a royal statue. Egyptian texts applying divine-image language more broadly complicate a simple “kings alone versus everyone” contrast. Could Genesis still be making a distinctive claim about humanity’s shared role?</p>
+        </div>
+      </section>
+
+      <!-- 08 · The Human Connection -->
+      <section class="entry-section" id="sec-08" aria-labelledby="heading-08">
+        <div class="section-head">
+          <span class="section-num">08</span>
+          <h2 class="section-title" id="heading-08">The Human Connection</h2>
+        </div>
+        <div class="reflection-block">
+          <p>Most ancient societies organized dignity like a pyramid: sacred presence sat at the top with a king or priest, while everyone else carried the weight beneath it. Genesis 1:26–28 quietly flattens that pyramid.</p>
+          <p>Calling every human being—without rank, gender exclusion, or royal bloodline—a living representative of the divine carries a double edge. It elevates ordinary human worth, yet it also hands ordinary people the responsibility of stewardship: how a community treats the vulnerable and manages the land reflects the character of what it claims to represent.</p>
+        </div>
+      </section>
+
+      <!-- 09 · Consider This -->
+      <section class="entry-section" id="sec-09" aria-labelledby="heading-09">
+        <div class="section-head">
+          <span class="section-num">09</span>
+          <h2 class="section-title" id="heading-09">Consider This</h2>
+        </div>
+        <ol class="questions-list">
+          <li class="question-item">
+            <span class="question-marker">Q1</span>
+            <p class="question-text">If ancient readers heard <em>tselem</em> (“image”) as a royal statue placed to represent an absent ruler, how does that shift the way you read both “male and female he created them” and the command to “rule”?</p>
+          </li>
+          <li class="question-item">
+            <span class="question-marker">Q2</span>
+            <p class="question-text">How do you weigh the grammatical tension between plural “Let us make” (v. 26) and singular “he created” (v. 27)—as remnants of a heavenly court scene, royal self-address, or later theological reflection?</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- 10 · Follow the Evidence -->
+      <section class="entry-section" id="sec-10" aria-labelledby="heading-10">
+        <div class="section-head">
+          <span class="section-num">10</span>
+          <h2 class="section-title" id="heading-10">Follow the Evidence</h2>
+        </div>
+
+        <div class="evidence-refs">
+          <div class="ref-group">
+            <h3>Primary Sources &amp; Ancient Parallels</h3>
+            <ul class="ref-list">
+              <li><strong>Genesis 5:1–3 &amp; Genesis 9:6:</strong> Later Priestly echoes of <em>tselem</em> and <em>demut</em>—first passed from Adam to Seth, then used to ground the prohibition on bloodshed.</li>
+              <li><strong>Psalm 8:4–8:</strong> Poetic reflection crowning humanity “a little lower than <em>elohim</em>” (divine beings/God) and setting all creatures under their feet.</li>
+              <li><strong><em>Enuma Elish</em>, Tablet VI, lines 1–38 &amp; <em>Atrahasis</em>, Tablet I:</strong> Editions: Stephanie Dalley, <em>Myths from Mesopotamia</em> (Oxford University Press, rev. ed. 2000); W. G. Lambert and A. R. Millard, <em>Atra-hasis: The Babylonian Story of the Flood</em> (Eisenbrauns, 1999).</li>
+              <li><strong>Tell Fekheriye Bilingual Inscription (9th century BCE):</strong> Earliest surviving Aramaic-Akkadian royal statue text pairing <em>slm</em> and <em>dmwt</em> (Ali Abou-Assaf, Pierre Bordreuil, and Alan R. Millard, 1982).</li>
+              <li><strong>Rashi on Genesis 1:26 &amp; Babylonian Talmud, <em>Sanhedrin</em> 38b; <em>Genesis Rabbah</em> 8:3–8:</strong> Classical rabbinic debates over the plural verb <em>na‘aseh</em> and consultation with the ministering angels.</li>
+            </ul>
+          </div>
+
+          <div class="ref-group">
+            <h3>Modern Scholarship</h3>
+            <ul class="ref-list">
+              <li>J. Richard Middleton, <em>The Liberating Image: The Imago Dei in Genesis 1</em> (Brazos Press, 2005) — foundational study on the democratization of Mesopotamian and Egyptian royal ideology.</li>
+              <li>Nahum M. Sarna, <em>The JPS Torah Commentary: Genesis</em> (Jewish Publication Society, 1989) — commentary on the grammar of <em>na‘aseh</em> and royal-representative readings of <em>tselem</em>.</li>
+              <li>Claus Westermann, <em>Genesis 1–11: A Continental Commentary</em> (Fortress Press, 1994) — comprehensive survey of interpretive traditions on the <em>imago Dei</em>.</li>
+            </ul>
+          </div>
+
+          <div class="ref-group">
+            <h3>Verify the Texts &amp; Translation Notes</h3>
+            <ul class="ref-list">
+              <li><strong><a href="https://www.sefaria.org/Genesis.1.26" target="_blank" rel="noopener">Sefaria — Genesis 1:26</a> &amp; <a href="https://www.sefaria.org/Rashi_on_Genesis.1.26.1?lang=bi" target="_blank" rel="noopener">Rashi on Genesis 1:26</a>:</strong> Hebrew, English, and classical rabbinic commentaries including Rashi and Ibn Ezra.</li>
+              <li><strong><a href="https://netbible.org/bible/Genesis+1" target="_blank" rel="noopener">NET Bible — Genesis 1</a> Translator Notes:</strong> Detailed philological notes on <em>na‘aseh</em>, <em>tselem</em>, <em>demut</em>, and <em>radah</em>.</li>
+              <li><strong><a href="https://www.bibleodyssey.org/articles/created-in-the-image-of-god/" target="_blank" rel="noopener">Bible Odyssey — Created in the Image of God</a>:</strong> Society of Biblical Literature essay on ancient Near Eastern royal image parallels.</li>
+          <li><strong><a href="https://www.bibleodyssey.org/articles/the-first-creation/" target="_blank" rel="noopener">Bible Odyssey — The First Creation</a>:</strong> Overview of the Genesis 1 creation account, including the image of God and humanity’s role.</li>
+          <li><strong><a href="https://journal.kci.go.kr/ksots/archive/articleView?artiId=ART003168039" target="_blank" rel="noopener">Humans Created in the “Image of God” in Genesis 1 and the Instructions for Merikare in Ancient Egypt</a>:</strong> A scholarly comparison of the two texts, showing that Egyptian wisdom literature also applies divine-image language to people more broadly (Korean Journal of Old Testament Studies, 2024).</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Personal wondering — optional, added only when the author asks -->
+      <aside class="wonder-box" aria-labelledby="wonder-heading">
+        <h2 class="wonder-title" id="wonder-heading">This made me wonder…</h2>
+        <p class="wonder-label">A personal wondering — separate from the entry above. This is my own question, not a translation and not a scholarly claim.</p>
+        <p class="wonder-body">I caught myself wanting “subdue” to mean “cultivate.” It feels different — and much closer to how I think about parenting: helping a life develop rather than making it submit. But the Hebrew does not let me quietly swap those words. <em>Kavash</em> means to bring under control, and my further reading confirmed “subdue” is the right translation here.</p>
+        <p class="wonder-body">The wondering still has somewhere real to stand. Genesis 2:15 gives us explicit garden language — <em>‘avad</em>, to work and serve and till, and <em>shamar</em>, to keep and guard — and Genesis 1 frames the command inside a blessing and a plant-based diet. None of that changes what <em>kavash</em> says. But it leaves me with a question rather than a corrected translation: what would authority look like if its purpose were cultivation? And am I discovering that possibility in the text, bringing it from my own life, or doing a little of both?</p>
+      </aside>
+    </main>
+
+    <footer class="archive-footer">
+      <p class="footer-colophon">The Ancient Texts · Genesis · Entry 1_008</p>
+      <nav class="footer-nav" aria-label="Entry Navigation">
+        <a class="footer-ctrl" href="genesis-1_007.html">
+          <span class="footer-ctrl-dir">Previous</span>
+          <span class="footer-ctrl-title">Living Creatures of the Earth</span>
+        </a>
+        <a class="footer-ctrl" href="library.html">
+          <span class="footer-ctrl-dir">Back to Library</span>
+          <span class="footer-ctrl-title">Genesis</span>
+        </a>
+        <a class="footer-ctrl" href="genesis-1_009.html">
+          <span class="footer-ctrl-dir">Next</span>
+          <span class="footer-ctrl-title">Food for Humans and Beasts</span>
+        </a>
+      </nav>
+    </footer>
+  </div>
+
+  <script>
+    const HEBREW_DATA = {
+      naaseh: {
+        title: `נַעֲשֶׂה (na‘aseh) — “Let us make”`,
+        badge: `Gen 1:26 · Strong’s H6213`,
+        parse: `Qal imperfect / cohortative, 1st person common plural from root ע־שׂ־ה (‘asah, “to make / do”)`,
+        desc: `The sudden shift from singular verbs (“God said,” vayomer) to a first-person plural (“let us make”) stands out in Hebrew grammar. In v. 27, the narrative immediately returns to the singular verb vayyivra (“so he created”).`
+      },
+      adam: {
+        title: `אָדָם (adam) — “humanity / human being”`,
+        badge: `Gen 1:26–27 · Strong’s H120`,
+        parse: `Masculine collective noun; with definite article ha’adam in v. 27 (“the human”)`,
+        desc: `In Genesis 1, adam is not a personal name (“Adam”) but a collective term for humankind, explicitly encompassing “male and female” (zachar unqevah) in v. 27.`
+      },
+      betsalmenu: {
+        title: `בְּצַלְמֵנוּ (betsalmenu) — “in our image”`,
+        badge: `Gen 1:26 · Strong’s H6754`,
+        parse: `Preposition בְּ (be-, “in/as”) + noun צֶלֶם (tselem) + 1st person plural suffix (“our”)`,
+        desc: `Outside Genesis 1–9, tselem usually denotes a sculpted physical statue or royal monument. Here it defines humanity’s visible representative status on earth.`
+      },
+      kidmutenu: {
+        title: `כִּדְמוּתֵנוּ (kidmutenu) — “according to our likeness”`,
+        badge: `Gen 1:26 · Strong’s H1823`,
+        parse: `Preposition כְּ (ke-, “like/according to”) + noun דְּמוּת (demut) + 1st person plural suffix (“our”)`,
+        desc: `From the root d-m-h (“to resemble”). Paired with tselem, it adds a note of similarity and approximation, balancing the concrete monument imagery of tselem.`
+      },
+      veyirdu: {
+        title: `וְיִרְדּוּ (veyirdu) — “and let them rule”`,
+        badge: `Gen 1:26 · Strong’s H7287`,
+        parse: `Waw-conjunctive + Qal jussive, 3rd person masculine plural from root ר־ד־ה (radah, “to rule / hold sway”)`,
+        desc: `A standard royal verb for a monarch’s governance over subjects or territories. In Genesis 1, every human being shares this delegated royal commission over animal realms.`
+      },
+      zachar: {
+        title: `זָכָר וּנְקֵבָה (zachar unqevah) — “male and female”`,
+        badge: `Gen 1:27 · Strong’s H2145 / H5347`,
+        parse: `Paired nouns naming biological sex categories`,
+        desc: `Placed directly in poetic parallel with “in the image of God,” establishing that royal image-bearing belongs equally to both sexes from the start.`
+      },
+      vechivshuha: {
+        title: `וְכִבְשֻׁהָ (vechivshuha) — “and subdue it”`,
+        badge: `Gen 1:28 · Strong’s H3533`,
+        parse: `Qal imperative, masculine plural + 3rd person feminine singular suffix referring to ha’arets (“the earth”)`,
+        desc: `From kavash (“to bring under control, cultivate, or subjugate”). Read alongside v. 29’s plant-based diet, this governance does not yet include predation or meat-eating.`
+      }
+    };
+
+    const SYNTAX_DATA = {
+      council: {
+        title: `Heavenly Council Address (Plural Deliberation with Court)`,
+        quote: `“Let us make human beings in our image…” (v. 26) → “So God [singular] created…” (v. 27)`,
+        note: `Compares na‘aseh to other Hebrew Bible throne-room scenes (such as 1 Kings 22:19–22 and Isaiah 6:8, “Whom shall I send, and who will go for us?”). God speaks to a celestial assembly, yet acts alone in executing the creation.`
+      },
+      deliberation: {
+        title: `Plural of Deliberation or Royal Majesty`,
+        quote: `“Come, let us…” (self-address or sovereign royal decree)`,
+        note: `Many medieval and modern grammarians compare na‘aseh to internal self-deliberation or a sovereign “royal we” (similar to Persian-era royal edicts in Ezra 4:18), explaining why the plural never reappears in the narrative verbs of v. 27.`
+      },
+      collective: {
+        title: `Collective Singular to Plural Parallelism (ha’adam)`,
+        quote: `“…created him [oto]; male and female he created them [otam].” (v. 27)`,
+        note: `Hebrew shifts fluidly from collective singular ha’adam (“humankind” / “him”) to plural pronoun otam (“them”). English translations that render adam as “man” risk hiding the collective, two-sex scope explicit in the third clause.`
+      }
+    };
+
+    const EXPLORER_ZONES = {
+      ane: {
+        council: {
+          kicker: `Zone 01 · ANE Royal Model`,
+          title: `Competing Assembly of Gods`,
+          body: `In Mesopotamian epics such as Enuma Elish and Atrahasis, the creation of humanity is proposed inside a restless divine assembly to solve a labor crisis among lower-ranking deities.`,
+          callout: `<strong>Primary Parallel:</strong> In <em>Atrahasis</em> Tablet I, the minor gods rebel against digging canals, so the high gods slay one god and mix his flesh with clay to create human replacement workers.`
+        },
+        image: {
+          kicker: `Zone 02 · ANE Royal Model`,
+          title: `The King as the God’s Image`,
+          body: `Across Neo-Assyrian and Egyptian royal inscriptions, the title “image of the god” (Akkadian <em>salmu</em>) is prominently associated with the reigning monarch — although Egyptian wisdom literature also applies divine-image language to people more broadly.`,
+          callout: `<strong>Primary Parallel:</strong> A 7th-century BCE Assyrian court letter to King Esarhaddon proclaims: “The father of the king, my lord, was the very image of Bel, and the king, my lord, is likewise the very image of Bel.”`
+        },
+        mandate: {
+          kicker: `Zone 03 · ANE Royal Model`,
+          title: `Humanity as Cosmic Labor Force`,
+          body: `Outside the royal palace, ordinary people are portrayed as servants created to keep temples supplied with bread, beer, and irrigation—freeing the gods from manual toil.`,
+          callout: `<strong>Primary Parallel:</strong> In <em>Enuma Elish</em> Tablet VI, Ea forms humankind from Qingu’s blood at Marduk’s direction, so that “the service of the gods may be established and they may be at rest.”`
+        }
+      },
+      gen: {
+        council: {
+          kicker: `Zone 01 · Genesis 1 Shift`,
+          title: `The Heavenly Council Overhears Creation`,
+          body: `In Genesis 1:26, God uses the plural cohortative “Let us make,” evoking a royal court setting—yet no subordinate deity assists, and v. 27 uses singular verbs to show one Creator acting alone.`,
+          callout: `<strong>Ancient Contrast:</strong> Unlike <em>Enuma Elish</em> Tablet VI, Genesis 1 retains the courtly announcement while dropping both rival gods and bloodshed.`
+        },
+        image: {
+          kicker: `Zone 02 · Genesis 1 Shift`,
+          title: `Democratization of Royal Image-Bearing`,
+          body: `Where ancient royal ideology prominently associated kings with the divine image, Genesis 1:27 applies that language to <em>ha’adam</em> as a whole—explicitly naming both male and female. Some scholars read this as an extension of royal status and responsibility.`,
+          callout: `<strong>Structural Shift:</strong> Every human being functions as a living monument representing divine governance on earth, rather than serving as a slave to divine labor.`
+        },
+        mandate: {
+          kicker: `Zone 03 · Genesis 1 Shift`,
+          title: `Delegated Stewardship Without Predation`,
+          body: `Humanity receives a royal blessing (“be fruitful and multiply”) and authority over sea, sky, and land creatures—yet v. 29 restricts all diets to seed-bearing plants and fruit.`,
+          callout: `<strong>Structural Shift:</strong> Royal verbs (<em>radah</em>, “rule”; <em>kavash</em>, “subdue”) sit inside a non-violent cosmic order — reading the role as caretaking is an interpretation of the surrounding narrative, not the dictionary meaning of “subdue.”`
+        }
+      }
+    };
+
+    var currentExplorerMode = 'gen';
+    var currentExplorerZone = 'council';
+
+    function toggleTocList() {
+      var list = document.getElementById('entry-toc-list');
+      var btn = document.getElementById('toc-toggle-btn');
+      if (!list || !btn) return;
+      var collapsed = list.classList.toggle('is-collapsed');
+      btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      btn.textContent = collapsed ? 'Show List' : 'Hide List';
+    }
+
+    function selectHebrewWord(key) {
+      var data = HEBREW_DATA[key];
+      if (!data) return;
+
+      var buttons = document.querySelectorAll('.token-btn');
+      for (var i = 0; i < buttons.length; i++) {
+        var btn = buttons[i];
+        var isMatch = btn.getAttribute('data-word') === key;
+        btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+      }
+
+      var titleEl = document.getElementById('insp-title');
+      var badgeEl = document.getElementById('insp-badge');
+      var parseEl = document.getElementById('insp-parse');
+      var descEl = document.getElementById('insp-desc');
+
+      if (titleEl) titleEl.textContent = data.title;
+      if (badgeEl) badgeEl.textContent = data.badge;
+      if (parseEl) parseEl.textContent = data.parse;
+      if (descEl) descEl.textContent = data.desc;
+    }
+
+    function setSyntaxMode(mode) {
+      var data = SYNTAX_DATA[mode];
+      if (!data) return;
+
+      var modes = ['council', 'deliberation', 'collective'];
+      for (var i = 0; i < modes.length; i++) {
+        var b = document.getElementById('syn-btn-' + modes[i]);
+        if (b) b.setAttribute('aria-pressed', modes[i] === mode ? 'true' : 'false');
+      }
+
+      var titleEl = document.getElementById('syn-title');
+      var quoteEl = document.getElementById('syn-quote');
+      var noteEl = document.getElementById('syn-note');
+
+      if (titleEl) titleEl.textContent = data.title;
+      if (quoteEl) quoteEl.textContent = data.quote;
+      if (noteEl) noteEl.textContent = data.note;
+    }
+
+    function setExplorerMode(mode) {
+      if (!EXPLORER_ZONES[mode]) return;
+      currentExplorerMode = mode;
+
+      var aneBtn = document.getElementById('exp-mode-ane');
+      var genBtn = document.getElementById('exp-mode-gen');
+      if (aneBtn) aneBtn.setAttribute('aria-pressed', mode === 'ane' ? 'true' : 'false');
+      if (genBtn) genBtn.setAttribute('aria-pressed', mode === 'gen' ? 'true' : 'false');
+
+      var aneGroup = document.getElementById('svg-group-ane');
+      var genGroup = document.getElementById('svg-group-gen');
+      var caption = document.getElementById('svg-council-caption');
+
+      if (aneGroup) aneGroup.setAttribute('opacity', mode === 'ane' ? '1' : '0.22');
+      if (genGroup) genGroup.setAttribute('opacity', mode === 'gen' ? '1' : '0.22');
+      if (caption) {
+        caption.textContent = mode === 'ane'
+          ? `Rival assembly debates human labor (Enuma Elish / Atrahasis)`
+          : `“Let us make…” (speech to council) → singular execution (v. 27)`;
+      }
+
+      renderExplorerDetail();
+    }
+
+    function selectExplorerZone(zone) {
+      if (!EXPLORER_ZONES[currentExplorerMode][zone]) return;
+      currentExplorerZone = zone;
+
+      var zones = ['council', 'image', 'mandate'];
+      for (var i = 0; i < zones.length; i++) {
+        var z = zones[i];
+        var svgEl = document.getElementById('svg-zone-' + z);
+        var pillEl = document.getElementById('pill-' + z);
+        var active = z === zone ? 'true' : 'false';
+        if (svgEl) svgEl.setAttribute('aria-pressed', active);
+        if (pillEl) pillEl.setAttribute('aria-pressed', active);
+      }
+
+      renderExplorerDetail();
+    }
+
+    function handleZoneKey(event, zone) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        selectExplorerZone(zone);
+      }
+    }
+
+    function renderExplorerDetail() {
+      var info = EXPLORER_ZONES[currentExplorerMode][currentExplorerZone];
+      if (!info) return;
+
+      var kickerEl = document.getElementById('exp-detail-kicker');
+      var titleEl = document.getElementById('exp-detail-title');
+      var bodyEl = document.getElementById('exp-detail-body');
+      var calloutEl = document.getElementById('exp-detail-callout');
+
+      if (kickerEl) kickerEl.textContent = info.kicker;
+      if (titleEl) titleEl.textContent = info.title;
+      if (bodyEl) bodyEl.innerHTML = info.body;
+      if (calloutEl) calloutEl.innerHTML = info.callout;
+    }
+
+    (function initScrollSpy() {
+      var sections = document.querySelectorAll('.entry-section');
+      var links = document.querySelectorAll('.entry-toc-link');
+      if (!sections.length || !links.length || typeof IntersectionObserver === 'undefined') return;
+
+      var observer = new IntersectionObserver(function(entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            var activeId = entries[i].target.getAttribute('id');
+            for (var j = 0; j < links.length; j++) {
+              var link = links[j];
+              if (link.getAttribute('data-sec') === activeId) {
+                link.classList.add('is-active');
+              } else {
+                link.classList.remove('is-active');
+              }
+            }
+          }
+        }
+      }, { rootMargin: '-20% 0px -65% 0px', threshold: 0 });
+
+      for (var k = 0; k < sections.length; k++) {
+        observer.observe(sections[k]);
+      }
+    })();
+  </script>
+</body>
+</html>

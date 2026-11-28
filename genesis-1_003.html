@@ -1,0 +1,2008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="maison">
+  <title>Entry 1_003 · The Expanse Between the Waters — The Ancient Texts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400&family=Noto+Serif+Hebrew:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Archive Palette — Deep Charcoal, Antique Gold, Warm Parchment */
+      --background: #171717;
+      --surface-container-low: #1e1d1b;
+      --surface-container: #292725;
+      --surface-container-high: #34312e;
+
+      /* Text */
+      --on-surface: #F4F0E8;
+      --on-surface-variant: #D8CCB6;
+      --muted-stone: #A59A87;
+
+      /* Rules & Borders */
+      --outline: #6E5835;
+      --outline-variant: #3D3832;
+
+      /* Accents — Antique Gold & Muted Bronze / Water Slate */
+      --primary: #B08A50;
+      --on-primary: #171717;
+      --primary-container: #2F281D;
+      --on-primary-container: #F4F0E8;
+      --secondary: #9A8A77;
+      --tertiary: #B08A50;
+      --water-slate: #7B95A3;
+      --water-tint: rgba(123, 149, 163, 0.16);
+      --gold-tint: rgba(176, 138, 80, 0.16);
+      --gold-tint-strong: rgba(176, 138, 80, 0.26);
+
+      /* Semantic */
+      --positive: #8FA882;
+      --warning: #B08A50;
+      --error: #D4847A;
+      --on-error: #171717;
+      --focus: #B08A50;
+
+      /* Fonts */
+      --font-headline: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-hebrew: 'Noto Serif Hebrew', 'Times New Roman', serif;
+
+      /* Type Scale (Narrative) */
+      --display-size: clamp(2.35rem, 1.4rem + 3.6vw, 3.85rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: 0.75rem;
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Shape & Effects */
+      --rounded: 2px;
+      --rounded-lg: 3px;
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-gold: 1px solid var(--outline);
+      --tracking-label: 0.22em;
+      --tracking-kicker: 0.28em;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 140ms;
+      --dur-short: 240ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      font-weight: 400;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* Subtle Archival Frame */
+    .archive-shell {
+      max-width: 52rem;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+    }
+
+    /* =====================================================================
+       HEADER
+       ===================================================================== */
+    .masthead {
+      text-align: center;
+      padding: var(--space-xl) 0 var(--space-2xl);
+      border-bottom: var(--hairline-gold);
+    }
+
+    .masthead-kicker {
+      margin: 0 0 var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-kicker);
+      color: var(--primary);
+    }
+
+    .masthead-path {
+      margin: 0 0 var(--space-lg);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-label);
+      color: var(--muted-stone);
+    }
+
+    .masthead-title {
+      margin: 0 auto var(--space-md);
+      max-width: 18ch;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: 0.01em;
+      color: var(--on-surface);
+    }
+
+    .masthead-lede {
+      margin: 0 auto;
+      max-width: 48ch;
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      font-weight: 300;
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+    }
+
+    /* =====================================================================
+       IN THIS ENTRY (VERTICAL LIST)
+       ===================================================================== */
+    .contents-nav {
+      padding: var(--space-xl) 0;
+      border-bottom: var(--hairline);
+    }
+
+    .contents-label {
+      margin: 0 0 var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-label);
+      color: var(--primary);
+    }
+
+    .contents-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .contents-item {
+      border-top: var(--hairline);
+    }
+
+    .contents-item:last-child {
+      border-bottom: var(--hairline);
+    }
+
+    .contents-link {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-md);
+      min-height: 44px;
+      padding: 0.7rem var(--space-xs);
+      text-decoration: none;
+      color: var(--on-surface-variant);
+      transition: color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    .contents-link:hover {
+      color: var(--on-surface);
+      background-color: var(--surface-container-low);
+    }
+
+    .contents-num {
+      flex: 0 0 2.2rem;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--primary);
+    }
+
+    .contents-title {
+      font-family: var(--font-body);
+      font-size: 0.96875rem;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+    }
+
+    /* =====================================================================
+       CONTENT SECTIONS (01 - 10)
+       ===================================================================== */
+    .lesson-main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding-top: var(--space-2xl);
+    }
+
+    .lesson-section {
+      padding-bottom: var(--space-2xl);
+      border-bottom: var(--hairline);
+      scroll-margin-top: var(--space-lg);
+    }
+
+    .lesson-section:last-of-type {
+      border-bottom: none;
+      padding-bottom: var(--space-lg);
+    }
+
+    .section-heading {
+      margin: 0 0 var(--space-lg);
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 500;
+      line-height: 1.18;
+      color: var(--on-surface);
+    }
+
+    .section-heading .sec-num {
+      color: var(--primary);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .prose {
+      max-width: 65ch;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+    }
+
+    .prose:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose-muted {
+      color: var(--on-surface-variant);
+    }
+
+    /* =====================================================================
+       SECTION 01 · THE READING
+       ===================================================================== */
+    .reading-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-width: 0;
+    }
+
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-label);
+      color: var(--primary);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .archival-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: transparent;
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      letter-spacing: 0.04em;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .archival-btn:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+
+    .archival-btn[aria-pressed="true"] {
+      background-color: var(--primary-container);
+      color: var(--on-surface);
+      border-color: var(--primary);
+    }
+
+    .reading-stack {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+
+    .reading-panel {
+      background-color: var(--surface-container);
+      border: var(--hairline);
+      padding: var(--space-lg);
+      border-radius: var(--rounded-lg);
+    }
+
+    .reading-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+
+    .reading-lang {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-label);
+      color: var(--primary);
+    }
+
+    .reading-ref {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--muted-stone);
+      letter-spacing: 0.08em;
+    }
+
+    .hebrew-block {
+      font-family: var(--font-hebrew);
+      font-size: clamp(1.45rem, 1.2rem + 0.8vw, 1.85rem);
+      line-height: 2.05;
+      color: var(--on-surface);
+      text-align: right;
+      direction: rtl;
+    }
+
+    .verse-line {
+      margin: 0 0 var(--space-sm);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      transition: opacity var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+
+    .verse-line:last-child {
+      margin-bottom: 0;
+    }
+
+    .verse-line.is-dimmed {
+      opacity: 0.32;
+    }
+
+    .verse-line.is-focused {
+      background-color: var(--surface-container-low);
+    }
+
+    .verse-tag {
+      display: inline-block;
+      margin-right: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.06em;
+    }
+
+    .hebrew-block .verse-tag {
+      margin-right: 0;
+      margin-left: var(--space-sm);
+      font-family: var(--font-label);
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .translit-text {
+      font-style: italic;
+      color: var(--on-surface-variant);
+      line-height: 1.75;
+    }
+
+    .translation-text {
+      color: var(--on-surface);
+      line-height: 1.7;
+    }
+
+    .term-span {
+      padding: 0.05em 0.2em;
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .term-span.is-highlighted {
+      background-color: var(--gold-tint-strong);
+      color: var(--on-surface);
+      box-shadow: inset 0 -1.5px 0 var(--primary);
+    }
+
+    .term-note {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border-left: 2px solid var(--primary);
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+    }
+    .literal-line {
+      margin-top: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .literal-line-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .literal-line p {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: 1.18rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+    }
+
+    .term-note strong {
+      color: var(--on-surface);
+    }
+
+    /* =====================================================================
+       SECTION 02 · ORIGINS AT A GLANCE
+       ===================================================================== */
+    .origins-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 var(--space-xl);
+      border-top: var(--hairline-gold);
+    }
+
+    .origin-entry {
+      padding: var(--space-md) 0;
+      border-bottom: var(--hairline);
+    }
+
+    .origin-term {
+      margin: 0 0 var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-label);
+      color: var(--primary);
+    }
+
+    .origin-detail {
+      margin: 0;
+      color: var(--on-surface);
+      font-size: 1rem;
+      line-height: 1.55;
+    }
+
+    /* =====================================================================
+       SECTION 03 · COSMOS SCHEMATIC + LIFE IN THEIR WORLD
+       ===================================================================== */
+    .cosmos-module {
+      margin-top: var(--space-xl);
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      padding: var(--space-lg);
+      border-radius: var(--rounded-lg);
+    }
+
+    .cosmos-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+
+    .cosmos-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .cosmos-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .cosmos-svg-wrap {
+      background-color: var(--background);
+      border: var(--hairline);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+
+    .cosmos-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .cosmos-layer-group {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+
+    .cosmos-layer-group:hover {
+      opacity: 0.92;
+    }
+
+    .cosmos-inspector {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .cosmos-selector {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+
+    .cosmos-layer-btn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container);
+      border: var(--hairline);
+      color: var(--on-surface-variant);
+      text-align: left;
+      font-size: 0.9375rem;
+      border-radius: var(--rounded);
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+
+    .cosmos-layer-btn:hover {
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+
+    .cosmos-layer-btn[aria-pressed="true"] {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-surface);
+    }
+
+    .cosmos-layer-code {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--primary);
+    }
+
+    .cosmos-readout {
+      padding: var(--space-md);
+      background-color: var(--surface-container);
+      border-left: 2px solid var(--primary);
+    }
+
+    .cosmos-readout-kicker {
+      margin: 0 0 var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-label);
+      color: var(--primary);
+    }
+
+    .cosmos-readout-title {
+      margin: 0 0 var(--space-xs);
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .cosmos-readout-body {
+      margin: 0;
+      font-size: 0.96875rem;
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+    }
+
+    /* =====================================================================
+       SECTION 04 · THE HISTORICAL RECORD (COMPARATIVE MATRIX)
+       ===================================================================== */
+    .comparison-table-wrap {
+      margin-top: var(--space-lg);
+      overflow-x: auto;
+      border-top: var(--hairline-gold);
+    }
+
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .comparison-table th {
+      padding: var(--space-md) var(--space-md) var(--space-sm) 0;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-label);
+      color: var(--primary);
+      border-bottom: var(--hairline-gold);
+    }
+
+    .comparison-table td {
+      padding: var(--space-md) var(--space-md) var(--space-md) 0;
+      vertical-align: top;
+      border-bottom: var(--hairline);
+      font-size: 0.96875rem;
+      line-height: 1.55;
+      color: var(--on-surface-variant);
+    }
+
+    .comparison-table td:first-child {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--on-surface);
+      width: 24%;
+    }
+
+    /* =====================================================================
+       SECTION 05 · LANGUAGE UNDER THE LENS
+       ===================================================================== */
+    .hebrew-inspector {
+      margin-bottom: var(--space-lg);
+    }
+    .inspector-kicker {
+      margin: 0 0 var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-label);
+      color: var(--primary);
+    }
+    .inspector-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .hebrew-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: transparent;
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .hebrew-chip:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+    .hebrew-chip[aria-pressed="true"] {
+      background-color: var(--surface-container);
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+    }
+    .chip-hebrew {
+      font-family: var(--font-hebrew);
+      font-size: 1.15rem;
+      line-height: 1.3;
+      direction: rtl;
+      unicode-bidi: isolate;
+    }
+    .chip-translit {
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      font-style: italic;
+    }
+    .inspector-readout {
+      background-color: var(--surface-container);
+      border-left: 2px solid var(--tertiary);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: var(--space-sm) var(--space-lg);
+      align-items: baseline;
+    }
+    .inspector-hebrew {
+      font-family: var(--font-hebrew);
+      font-size: 1.85rem;
+      line-height: 1.3;
+      color: var(--on-surface);
+      direction: rtl;
+      unicode-bidi: isolate;
+    }
+    .inspector-meta {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .inspector-translit {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-style: italic;
+      color: var(--tertiary);
+    }
+    .inspector-gloss {
+      font-size: 0.96rem;
+      color: var(--on-surface);
+    }
+    .inspector-badge {
+      display: block;
+      margin-top: 0.35rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      color: #B08A50;
+    }
+    .inspector-parse {
+      display: block;
+      margin-top: 0.35rem;
+      font-size: 0.95rem;
+    }
+    .inspector-note {
+      font-size: 0.9rem;
+      color: var(--secondary);
+    }
+    .word-banner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-lg);
+      background-color: var(--surface-container);
+      border: var(--hairline);
+      border-top: 2px solid var(--primary);
+    }
+
+    .word-kicker {
+      margin: 0 0 var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-label);
+      color: var(--primary);
+    }
+
+    .word-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-md);
+    }
+
+    .word-hebrew {
+      font-family: var(--font-hebrew);
+      font-size: 2.25rem;
+      line-height: 1.2;
+      color: var(--on-surface);
+    }
+
+    .word-translit {
+      font-family: var(--font-headline);
+      font-size: 1.75rem;
+      font-style: italic;
+      color: var(--on-surface-variant);
+    }
+
+    .word-root {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted-stone);
+    }
+
+    .lens-panel {
+      margin-top: var(--space-lg);
+      padding: var(--space-lg);
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+    }
+
+    .lens-header {
+      margin: 0 0 var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-label);
+      color: var(--primary);
+    }
+
+    .lens-detail-box {
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+
+    .lens-term-heading {
+      margin: 0 0 var(--space-xs);
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .lens-meta {
+      margin: 0 0 var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--primary);
+    }
+
+    /* =====================================================================
+       SECTION 06 · READ BETWEEN THE LINES (6-DAY EVALUATION LEDGER)
+       ===================================================================== */
+    .days-ledger {
+      margin-top: var(--space-lg);
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .day-cell {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-start;
+      min-height: 92px;
+      padding: var(--space-md) var(--space-sm);
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      text-align: left;
+      color: var(--on-surface-variant);
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .day-cell:hover {
+      border-color: var(--outline);
+      background-color: var(--surface-container);
+    }
+
+    .day-cell[aria-pressed="true"] {
+      border-color: var(--primary);
+      background-color: var(--primary-container);
+    }
+
+    .day-cell.is-silent {
+      border-style: dashed;
+      border-color: var(--primary);
+    }
+
+    .day-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--primary);
+    }
+
+    .day-act {
+      font-size: 0.875rem;
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+
+    .day-verdict {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      color: var(--positive);
+    }
+
+    .day-cell.is-silent .day-verdict {
+      color: var(--primary);
+      font-style: italic;
+    }
+
+    .day-detail-panel {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background-color: var(--surface-container);
+      border-left: 2px solid var(--primary);
+    }
+
+    .day-detail-title {
+      margin: 0 0 var(--space-xs);
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+    }
+
+    .day-detail-text {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.96875rem;
+    }
+
+    /* =====================================================================
+       SECTION 07 · ANCIENT TEA (FOLIO CALLOUT)
+       ===================================================================== */
+    .ancient-tea-folio {
+      padding: var(--space-lg);
+      background-color: var(--surface-container);
+      border: var(--hairline);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--rounded);
+    }
+
+    .folio-caption {
+      margin: 0 0 var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-label);
+      color: var(--primary);
+    }
+
+    /* =====================================================================
+       SECTION 09 · CONSIDER THIS & SECTION 10 · FOLLOW THE EVIDENCE
+       ===================================================================== */
+    .prompt-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+
+    .prompt-item {
+      padding: var(--space-md) var(--space-lg);
+      background-color: var(--surface-container-low);
+      border-left: 2px solid var(--primary);
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--on-surface);
+    }
+
+    .evidence-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: var(--hairline);
+    }
+
+    .evidence-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm) var(--space-md);
+      padding: var(--space-md) 0;
+      border-bottom: var(--hairline);
+    }
+
+    .evidence-ref {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .evidence-note {
+      font-size: 0.96875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* =====================================================================
+       LOCKED FOOTER
+       ===================================================================== */
+    .archive-footer {
+      margin-top: var(--space-xl);
+      padding: var(--space-xl) 0 var(--space-lg);
+      border-top: var(--hairline-gold);
+      text-align: center;
+    }
+
+    .footer-colophon {
+      margin: 0 0 var(--space-lg);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-label);
+      color: var(--muted-stone);
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-md) 0;
+      border-top: var(--hairline);
+      border-bottom: var(--hairline);
+    }
+
+    .footer-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: color var(--dur-short) var(--ease-out);
+    }
+
+    .footer-link:hover {
+      color: var(--primary);
+    }
+
+    .footer-link-center {
+      color: var(--primary);
+    }
+
+
+    /* =====================================================================
+       RESPONSIVE BREAKPOINTS
+       ===================================================================== */
+    @media (max-width: 640px) {
+      .archive-shell {
+        padding: var(--space-lg) var(--space-md) var(--space-xl);
+      }
+
+      .masthead {
+        padding: var(--space-lg) 0 var(--space-xl);
+      }
+
+      .origins-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .cosmos-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .days-ledger {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .reading-controls {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .footer-nav {
+        flex-direction: column;
+        gap: var(--space-xs);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="archive-shell">
+    <!-- =================================================================
+         HEADER
+         ================================================================= -->
+    <header id="masthead" class="masthead">
+      <p class="masthead-kicker">The Ancient Texts</p>
+      <p class="masthead-path">Genesis &middot; Entry 1_003</p>
+      <h1 class="masthead-title">The Expanse Between the Waters</h1>
+      <p class="masthead-lede">An exploration of Genesis 1:6&ndash;8, its historical world, and the language that shapes it.</p>
+    </header>
+
+    <!-- =================================================================
+         IN THIS ENTRY (VERTICAL LIST)
+         ================================================================= -->
+    <nav class="contents-nav" aria-label="In This Entry">
+      <p class="contents-label">In This Entry</p>
+      <ol class="contents-list">
+        <li class="contents-item">
+          <a class="contents-link" href="#section-01">
+            <span class="contents-num">01</span>
+            <span class="contents-title">The Reading</span>
+          </a>
+        </li>
+        <li class="contents-item">
+          <a class="contents-link" href="#section-02">
+            <span class="contents-num">02</span>
+            <span class="contents-title">Origins at a Glance</span>
+          </a>
+        </li>
+        <li class="contents-item">
+          <a class="contents-link" href="#section-03">
+            <span class="contents-num">03</span>
+            <span class="contents-title">Set the Scene + Life in Their World</span>
+          </a>
+        </li>
+        <li class="contents-item">
+          <a class="contents-link" href="#section-04">
+            <span class="contents-num">04</span>
+            <span class="contents-title">The Historical Record</span>
+          </a>
+        </li>
+        <li class="contents-item">
+          <a class="contents-link" href="#section-05">
+            <span class="contents-num">05</span>
+            <span class="contents-title">Language Under the Lens</span>
+          </a>
+        </li>
+        <li class="contents-item">
+          <a class="contents-link" href="#section-06">
+            <span class="contents-num">06</span>
+            <span class="contents-title">Read Between the Lines</span>
+          </a>
+        </li>
+        <li class="contents-item">
+          <a class="contents-link" href="#section-07">
+            <span class="contents-num">07</span>
+            <span class="contents-title">Ancient Tea</span>
+          </a>
+        </li>
+        <li class="contents-item">
+          <a class="contents-link" href="#section-08">
+            <span class="contents-num">08</span>
+            <span class="contents-title">The Human Connection</span>
+          </a>
+        </li>
+        <li class="contents-item">
+          <a class="contents-link" href="#section-09">
+            <span class="contents-num">09</span>
+            <span class="contents-title">Consider This</span>
+          </a>
+        </li>
+        <li class="contents-item">
+          <a class="contents-link" href="#section-10">
+            <span class="contents-num">10</span>
+            <span class="contents-title">Follow the Evidence</span>
+          </a>
+        </li>
+      </ol>
+    </nav>
+
+    <main class="lesson-main">
+      <!-- ===============================================================
+           01 · THE READING
+           =============================================================== -->
+      <section id="section-01" class="lesson-section" aria-labelledby="heading-01">
+        <h2 id="heading-01" class="section-heading"><span class="sec-num">01 &middot;</span> The Reading</h2>
+
+        <div class="reading-controls" role="region" aria-label="Reading text controls">
+          <div class="control-group">
+            <span class="control-label">Verse Focus</span>
+            <div class="pill-row">
+              <button type="button" class="archival-btn" data-verse-btn="all" aria-pressed="true" onclick="setVerseFocus('all')">All (1:6&ndash;8)</button>
+              <button type="button" class="archival-btn" data-verse-btn="6" aria-pressed="false" onclick="setVerseFocus('6')">v. 6</button>
+              <button type="button" class="archival-btn" data-verse-btn="7" aria-pressed="false" onclick="setVerseFocus('7')">v. 7</button>
+              <button type="button" class="archival-btn" data-verse-btn="8" aria-pressed="false" onclick="setVerseFocus('8')">v. 8</button>
+            </div>
+          </div>
+          <div class="control-group">
+            <span class="control-label">Trace Key Term</span>
+            <div class="pill-row">
+              <button type="button" class="archival-btn" data-term-btn="none" aria-pressed="true" onclick="setTermHighlight('none')">Clear</button>
+              <button type="button" class="archival-btn" data-term-btn="raqia" aria-pressed="false" onclick="setTermHighlight('raqia')">Raqia / Dome / Firmament</button>
+              <button type="button" class="archival-btn" data-term-btn="mayim" aria-pressed="false" onclick="setTermHighlight('mayim')">Waters</button>
+              <button type="button" class="archival-btn" data-term-btn="shamayim" aria-pressed="false" onclick="setTermHighlight('shamayim')">Sky / Heaven</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="reading-stack">
+          <!-- Hebrew -->
+          <article class="reading-panel" aria-label="Hebrew text of Genesis 1:6 to 8">
+            <div class="reading-panel-head">
+              <span class="reading-lang">Hebrew</span>
+              <span class="reading-ref">Genesis 1:6&ndash;8</span>
+            </div>
+            <div class="hebrew-block" lang="he" dir="rtl">
+              <p class="verse-line" data-verse="6"><span class="verse-tag">6</span>וַיֹּאמֶר אֱלֹהִים יְהִי <span class="term-span" data-term="raqia">רָקִיעַ</span> בְּתוֹךְ <span class="term-span" data-term="mayim">הַמָּיִם</span> וִיהִי מַבְדִּיל בֵּין <span class="term-span" data-term="mayim">מַיִם</span> <span class="term-span" data-term="mayim">לָמָיִם</span>׃</p>
+              <p class="verse-line" data-verse="7"><span class="verse-tag">7</span>וַיַּעַשׂ אֱלֹהִים אֶת־<span class="term-span" data-term="raqia">הָרָקִיעַ</span> וַיַּבְדֵּל בֵּין <span class="term-span" data-term="mayim">הַמַּיִם</span> אֲשֶׁר מִתַּחַת <span class="term-span" data-term="raqia">לָרָקִיעַ</span> וּבֵין <span class="term-span" data-term="mayim">הַמַּיִם</span> אֲשֶׁר מֵעַל <span class="term-span" data-term="raqia">לָרָקִיעַ</span> וַיְהִי־כֵן׃</p>
+              <p class="verse-line" data-verse="8"><span class="verse-tag">8</span>וַיִּקְרָא אֱלֹהִים <span class="term-span" data-term="raqia">לָרָקִיעַ</span> <span class="term-span" data-term="shamayim">שָׁמָיִם</span> וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם שֵׁנִי׃</p>
+            </div>
+          </article>
+
+          <!-- Transliteration -->
+          <article class="reading-panel" aria-label="Transliteration of Genesis 1:6 to 8">
+            <div class="reading-panel-head">
+              <span class="reading-lang">Transliteration</span>
+              <span class="reading-ref">Romanized Reading</span>
+            </div>
+            <div class="translit-text">
+              <p class="verse-line" data-verse="6"><span class="verse-tag">6</span>Vayomer elohim yehi <span class="term-span" data-term="raqia">raqia</span> betokh <span class="term-span" data-term="mayim">hammayim</span> vihi mavdil bein <span class="term-span" data-term="mayim">mayim</span> <span class="term-span" data-term="mayim">lamayim</span>.</p>
+              <p class="verse-line" data-verse="7"><span class="verse-tag">7</span>Vaya&#8217;as elohim et-<span class="term-span" data-term="raqia">haraqia</span> vayavdel bein <span class="term-span" data-term="mayim">hammayim</span> asher mitachat <span class="term-span" data-term="raqia">laraqia</span> uvein <span class="term-span" data-term="mayim">hammayim</span> asher me&#8217;al <span class="term-span" data-term="raqia">laraqia</span> vayehi-khen.</p>
+              <p class="verse-line" data-verse="8"><span class="verse-tag">8</span>Vayiqra elohim <span class="term-span" data-term="raqia">laraqia</span> <span class="term-span" data-term="shamayim">shamayim</span> vayehi-erev vayehi-voqer yom sheni.</p>
+            </div>
+          </article>
+
+          <!-- OEB -->
+          <article class="reading-panel" aria-label="Open English Bible translation of Genesis 1:6 to 8">
+            <div class="reading-panel-head">
+              <span class="reading-lang">OEB</span>
+              <span class="reading-ref">Open English Bible</span>
+            </div>
+            <div class="translation-text">
+              <p class="verse-line" data-verse="6"><span class="verse-tag">6</span>Then God said, &ldquo;Let there be a <span class="term-span" data-term="raqia">dome</span> between the <span class="term-span" data-term="mayim">waters</span>, and let it separate the <span class="term-span" data-term="mayim">waters</span> from the <span class="term-span" data-term="mayim">waters</span>.&rdquo;</p>
+              <p class="verse-line" data-verse="7"><span class="verse-tag">7</span>So God made the <span class="term-span" data-term="raqia">dome</span> to separate the <span class="term-span" data-term="mayim">waters</span> below from the <span class="term-span" data-term="mayim">waters</span> which were above it. It was so.</p>
+              <p class="verse-line" data-verse="8"><span class="verse-tag">8</span>God called the <span class="term-span" data-term="raqia">dome</span> the <span class="term-span" data-term="shamayim">&lsquo;sky&rsquo;</span>. There was an evening and a morning, making the second day.</p>
+            </div>
+          </article>
+
+          <!-- KJV -->
+          <article class="reading-panel" aria-label="King James Version translation of Genesis 1:6 to 8">
+            <div class="reading-panel-head">
+              <span class="reading-lang">KJV</span>
+              <span class="reading-ref">King James Version</span>
+            </div>
+            <div class="translation-text">
+              <p class="verse-line" data-verse="6"><span class="verse-tag">6</span>And God said, Let there be a <span class="term-span" data-term="raqia">firmament</span> in the midst of the <span class="term-span" data-term="mayim">waters</span>, and let it divide the <span class="term-span" data-term="mayim">waters</span> from the <span class="term-span" data-term="mayim">waters</span>.</p>
+              <p class="verse-line" data-verse="7"><span class="verse-tag">7</span>And God made the <span class="term-span" data-term="raqia">firmament</span>, and divided the <span class="term-span" data-term="mayim">waters</span> which were under the <span class="term-span" data-term="raqia">firmament</span> from the <span class="term-span" data-term="mayim">waters</span> which were above the <span class="term-span" data-term="raqia">firmament</span>: and it was so.</p>
+              <p class="verse-line" data-verse="8"><span class="verse-tag">8</span>And God called the <span class="term-span" data-term="raqia">firmament</span> <span class="term-span" data-term="shamayim">Heaven</span>. And the evening and the morning were the second day.</p>
+            </div>
+          </article>
+        </div>
+
+        <div id="term-readout" class="term-note" hidden></div>
+
+        <div class="literal-line" id="literal-line">
+          <span class="literal-line-label">Alternate Literal Rendering (v. 6)</span>
+          <p>&ldquo;Let there be a <em>hammered-out expanse</em> in the midst of the waters, and let it keep dividing water from water.&rdquo;</p>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           02 · ORIGINS AT A GLANCE
+           =============================================================== -->
+      <section id="section-02" class="lesson-section" aria-labelledby="heading-02">
+        <h2 id="heading-02" class="section-heading"><span class="sec-num">02 &middot;</span> Origins at a Glance</h2>
+
+        <div class="origins-grid">
+          <div class="origin-entry">
+            <h3 class="origin-term">Who</h3>
+            <p class="origin-detail">Priestly tradition (the P source; see e.g. Speiser, <em>Genesis</em>, Anchor Bible, and Westermann, <em>Genesis 1–11</em>)</p>
+          </div>
+          <div class="origin-entry">
+            <h3 class="origin-term">What</h3>
+            <p class="origin-detail">The creation of the <em>raqia</em> (expanse / firmament / dome) that separates the upper and lower waters</p>
+          </div>
+          <div class="origin-entry">
+            <h3 class="origin-term">When</h3>
+            <p class="origin-detail">Composition: roughly 6th&ndash;5th century BCE, as scholars infer (exilic or early post-exilic)</p>
+          </div>
+          <div class="origin-entry">
+            <h3 class="origin-term">Where</h3>
+            <p class="origin-detail">Exilic / early post-exilic Judean context — the final shaping, as scholars most often place it (see Westermann, <em>Genesis 1–11</em>; Sarna, <em>JPS Torah Commentary: Genesis</em>)</p>
+          </div>
+          <div class="origin-entry">
+            <h3 class="origin-term">How</h3>
+            <p class="origin-detail">Continues the pattern of separation begun on Day 1</p>
+          </div>
+          <div class="origin-entry">
+            <h3 class="origin-term">Why</h3>
+            <p class="origin-detail">To establish the structured space in which the rest of the ordered world will appear</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           03 · SET THE SCENE + LIFE IN THEIR WORLD
+           =============================================================== -->
+      <section id="section-03" class="lesson-section" aria-labelledby="heading-03">
+        <h2 id="heading-03" class="section-heading"><span class="sec-num">03 &middot;</span> Set the Scene + Life in Their World</h2>
+
+        <p class="prose">Ancient people looked up and saw a solid-looking sky. Rain, in that picture, was held in a reservoir above that barrier and released through openings. The text reflects this common ancient Near Eastern picture of the cosmos: waters above, a solid expanse, and waters below.</p>
+        <p class="prose">The Hebrew word <em>raqia</em> comes from a root that means &ldquo;to beat out&rdquo; or &ldquo;stamp&rdquo; (as one beats metal into a thin sheet). It suggests something firm and hammered out, not empty space.</p>
+
+        <div class="cosmos-module" role="region" aria-label="Interactive ancient cosmic architecture schematic">
+          <div class="cosmos-head">
+            <h3 class="cosmos-title">Cosmic Architecture of Genesis 1:6&ndash;8</h3>
+            <div class="pill-row">
+              <button type="button" class="archival-btn" data-flow-btn="regulated" aria-pressed="true" onclick="setCosmosFlow('regulated')">Order: Barrier Closed</button>
+              <button type="button" class="archival-btn" data-flow-btn="openings" aria-pressed="false" onclick="setCosmosFlow('openings')">Openings Active (Rain / Gen 7:11)</button>
+            </div>
+          </div>
+
+          <div class="cosmos-layout">
+            <div class="cosmos-svg-wrap">
+              <svg class="cosmos-svg" viewBox="0 0 460 340" role="img" aria-label="Cross-section of ancient Near Eastern cosmos showing upper waters, solid hammered dome, controlled openings, and lower waters">
+                <!-- Background -->
+                <rect x="0" y="0" width="460" height="340" fill="var(--background)" />
+
+                <!-- Layer 1: Upper Cosmic Waters -->
+                <g class="cosmos-layer-group" onclick="selectCosmosLayer('upper')">
+                  <path id="svg-upper-waters" d="M 20 20 L 440 20 L 440 165 A 210 130 0 0 0 20 165 Z" fill="var(--water-tint)" stroke="var(--water-slate)" stroke-width="1" />
+                  <path d="M 45 48 Q 115 38 185 48 T 325 48 T 415 48" fill="none" stroke="var(--water-slate)" stroke-width="1" opacity="0.65" />
+                  <path d="M 75 72 Q 145 62 215 72 T 355 72" fill="none" stroke="var(--water-slate)" stroke-width="1" opacity="0.45" />
+                  <text x="230" y="38" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11" letter-spacing="2">WATERS ABOVE THE RAQIA</text>
+                </g>
+
+                <!-- Openings / Windows Rain Channels (toggled) -->
+                <g id="svg-openings-flow" opacity="0.22" class="cosmos-layer-group" onclick="selectCosmosLayer('windows')">
+                  <!-- Left Aperture -->
+                  <rect x="132" y="106" width="16" height="14" fill="var(--background)" stroke="var(--primary)" stroke-width="1.2" />
+                  <line id="rain-stream-1" x1="140" y1="122" x2="140" y2="258" stroke="var(--water-slate)" stroke-width="1.5" stroke-dasharray="4 4" />
+                  <!-- Right Aperture -->
+                  <rect x="312" y="106" width="16" height="14" fill="var(--background)" stroke="var(--primary)" stroke-width="1.2" />
+                  <line id="rain-stream-2" x1="320" y1="122" x2="320" y2="258" stroke="var(--water-slate)" stroke-width="1.5" stroke-dasharray="4 4" />
+                </g>
+
+                <!-- Layer 2: Hammered Raqia Dome -->
+                <g class="cosmos-layer-group" onclick="selectCosmosLayer('raqia')">
+                  <path id="svg-raqia-arch" d="M 20 185 A 210 130 0 0 1 440 185" fill="none" stroke="var(--primary)" stroke-width="7" />
+                  <path d="M 20 185 A 210 130 0 0 1 440 185" fill="none" stroke="var(--on-surface)" stroke-width="1" stroke-dasharray="2 8" opacity="0.45" />
+                  <text x="230" y="104" text-anchor="middle" fill="var(--primary)" font-family="var(--font-headline)" font-size="15" font-style="italic">Raqia &middot; Hammered Dome (Shamayim)</text>
+                </g>
+
+                <!-- Inhabited Space Between -->
+                <text x="230" y="196" text-anchor="middle" fill="var(--muted-stone)" font-family="var(--font-label)" font-size="10" letter-spacing="2">STRUCTURED SPACE ESTABLISHED ON DAY 2</text>
+
+                <!-- Layer 3: Lower Waters -->
+                <g class="cosmos-layer-group" onclick="selectCosmosLayer('lower')">
+                  <rect id="svg-lower-waters" x="20" y="256" width="420" height="64" fill="var(--water-tint)" stroke="var(--water-slate)" stroke-width="1" />
+                  <path d="M 35 276 Q 105 268 175 276 T 315 276 T 425 276" fill="none" stroke="var(--water-slate)" stroke-width="1" opacity="0.6" />
+                  <path d="M 55 298 Q 125 290 195 298 T 335 298 T 410 298" fill="none" stroke="var(--water-slate)" stroke-width="1" opacity="0.4" />
+                  <text x="230" y="290" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11" letter-spacing="2">WATERS UNDER THE RAQIA</text>
+                </g>
+
+                <!-- Horizon Base Rule -->
+                <line x1="20" y1="256" x2="440" y2="256" stroke="var(--outline)" stroke-width="1.5" />
+              </svg>
+            </div>
+
+            <div class="cosmos-inspector">
+              <div class="cosmos-selector" role="group" aria-label="Select cosmic layer">
+                <button type="button" class="cosmos-layer-btn" data-layer-btn="raqia" aria-pressed="true" onclick="selectCosmosLayer('raqia')">
+                  <span>The Hammered <em>Raqia</em></span>
+                  <span class="cosmos-layer-code">Barrier</span>
+                </button>
+                <button type="button" class="cosmos-layer-btn" data-layer-btn="upper" aria-pressed="false" onclick="selectCosmosLayer('upper')">
+                  <span>Waters Above</span>
+                  <span class="cosmos-layer-code">Reservoir</span>
+                </button>
+                <button type="button" class="cosmos-layer-btn" data-layer-btn="windows" aria-pressed="false" onclick="selectCosmosLayer('windows')">
+                  <span>Controlled Openings</span>
+                  <span class="cosmos-layer-code">Gen 7:11</span>
+                </button>
+                <button type="button" class="cosmos-layer-btn" data-layer-btn="lower" aria-pressed="false" onclick="selectCosmosLayer('lower')">
+                  <span>Waters Below</span>
+                  <span class="cosmos-layer-code">Day 3 Next</span>
+                </button>
+              </div>
+
+              <div id="cosmos-readout" class="cosmos-readout" aria-live="polite">
+                <p class="cosmos-readout-kicker">Solid Expanse</p>
+                <h4 class="cosmos-readout-title">The Hammered <em>Raqia</em></h4>
+                <p class="cosmos-readout-body">Derived from the root <em>rq&#703;</em> (&ldquo;to beat out&rdquo; or &ldquo;stamp&rdquo; metal into a thin sheet), the <em>raqia</em> is a firm barrier placed in the midst of the waters and named <em>shamayim</em> (Sky / Heaven).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           04 · THE HISTORICAL RECORD
+           =============================================================== -->
+      <section id="section-04" class="lesson-section" aria-labelledby="heading-04">
+        <h2 id="heading-04" class="section-heading"><span class="sec-num">04 &middot;</span> The Historical Record</h2>
+
+        <p class="prose">Similar cosmic architecture appears in other ancient texts. In Mesopotamian accounts, the sky is described as a solid structure holding back upper waters. Genesis 1 uses related imagery, but no divine combat appears.</p>
+        <p class="prose">There is no battle with a sea monster or sky god. The expanse is simply spoken into place and named. The text participates in the shared ancient cosmology, but the polytheistic drama is absent — no competing deities appear.</p>
+
+        <div class="comparison-table-wrap">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th scope="col">Feature</th>
+                <th scope="col">Mesopotamian Accounts</th>
+                <th scope="col">Genesis 1:6&ndash;8</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Sky Structure</td>
+                <td>Solid structure holding back upper waters</td>
+                <td>Solid hammered-out barrier (<em>raqia</em>) separating upper and lower waters</td>
+              </tr>
+              <tr>
+                <td>Means of Creation</td>
+                <td>Divine combat with a sea monster or sky god</td>
+                <td>Spoken into place, made, and named without battle</td>
+              </tr>
+              <tr>
+                <td>Cosmic Framing</td>
+                <td>Polytheistic drama among competing deities</td>
+                <td>Shared ancient cosmology; no polytheistic conflict appears</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           05 · LANGUAGE UNDER THE LENS
+           =============================================================== -->
+      <section id="section-05" class="lesson-section" aria-labelledby="heading-05">
+        <h2 id="heading-05" class="section-heading"><span class="sec-num">05 &middot;</span> Language Under the Lens</h2>
+
+        <div class="hebrew-inspector" role="region" aria-label="Hebrew Word Inspector">
+          <p class="inspector-kicker">Hebrew Word Inspector</p>
+          <div class="inspector-chips" role="group" aria-label="Select a Hebrew word to inspect">
+            <button type="button" class="hebrew-chip" data-insp="raqia" aria-pressed="true" onclick="selectInspectorTerm('raqia')"><span class="chip-hebrew" lang="he" dir="rtl">רָקִיעַ</span><span class="chip-translit">raqia</span></button>
+            <button type="button" class="hebrew-chip" data-insp="mayim" aria-pressed="false" onclick="selectInspectorTerm('mayim')"><span class="chip-hebrew" lang="he" dir="rtl">מַיִם</span><span class="chip-translit">mayim</span></button>
+            <button type="button" class="hebrew-chip" data-insp="betokh" aria-pressed="false" onclick="selectInspectorTerm('betokh')"><span class="chip-hebrew" lang="he" dir="rtl">בְּתוֹךְ</span><span class="chip-translit">betokh</span></button>
+            <button type="button" class="hebrew-chip" data-insp="vayavdel" aria-pressed="false" onclick="selectInspectorTerm('vayavdel')"><span class="chip-hebrew" lang="he" dir="rtl">וַיַּבְדֵּל</span><span class="chip-translit">vayavdel</span></button>
+            <button type="button" class="hebrew-chip" data-insp="shamayim" aria-pressed="false" onclick="selectInspectorTerm('shamayim')"><span class="chip-hebrew" lang="he" dir="rtl">שָׁמָיִם</span><span class="chip-translit">shamayim</span></button>
+            <button type="button" class="hebrew-chip" data-insp="vayiqra" aria-pressed="false" onclick="selectInspectorTerm('vayiqra')"><span class="chip-hebrew" lang="he" dir="rtl">וַיִּקְרָא</span><span class="chip-translit">vayiqra</span></button>
+          </div>
+          <div class="inspector-readout" id="inspector-readout" aria-live="polite">
+            <span class="inspector-hebrew" id="insp-hebrew">רָקִיעַ</span>
+            <div class="inspector-meta">
+              <span class="inspector-translit" id="insp-translit">raqia</span>
+              <span class="inspector-gloss" id="insp-gloss">&ldquo;expanse&rdquo; / &ldquo;firmament&rdquo; / &ldquo;dome&rdquo;</span>
+              <span class="inspector-badge" id="insp-badge">Gen 1:6 &middot; Strong&rsquo;s H7549</span>
+              <span class="inspector-parse" id="insp-parse">Noun, masculine singular — &ldquo;expanse&rdquo; or &ldquo;firmament.&rdquo;</span>
+              <span class="inspector-note" id="insp-note">Root <em>rq&#703;</em>, &ldquo;to beat or stamp out,&rdquo; as metal into a thin sheet. The barrier&rsquo;s name tells the reader what it is made of, not just what it does.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="word-banner">
+          <div>
+            <p class="word-kicker">Word of the Week</p>
+            <div class="word-title-row">
+              <span class="word-hebrew" lang="he" dir="rtl">רָקִיעַ</span>
+              <span class="word-translit">raqia</span>
+            </div>
+          </div>
+          <span class="word-root">Root: rq&#703; &middot; &ldquo;to beat or stamp out&rdquo;</span>
+        </div>
+
+        <p class="prose">Often translated &ldquo;firmament,&rdquo; &ldquo;expanse,&rdquo; &ldquo;dome,&rdquo; or &ldquo;vault.&rdquo; Ancient readers likely pictured a solid, hammered-out barrier. Modern translations struggle because the word does not match contemporary scientific ideas of atmosphere or space.</p>
+        <p class="prose">&ldquo;Expanse&rdquo; softens the solidity; &ldquo;firmament&rdquo; (from the Latin <em>firmamentum</em>) preserves more of the ancient sense of something firm. The text itself does not explain the physics &mdash; it simply states that God made it and it separated the waters.</p>
+
+        <div class="lens-panel" role="region" aria-label="Translation lens inspector for raqia">
+          <p class="lens-header">Compare English Renderings</p>
+          <div class="pill-row">
+            <button type="button" class="archival-btn" data-lens-btn="firmament" aria-pressed="true" onclick="selectTranslationLens('firmament')">Firmament (KJV)</button>
+            <button type="button" class="archival-btn" data-lens-btn="dome" aria-pressed="false" onclick="selectTranslationLens('dome')">Dome (OEB)</button>
+            <button type="button" class="archival-btn" data-lens-btn="vault" aria-pressed="false" onclick="selectTranslationLens('vault')">Vault</button>
+            <button type="button" class="archival-btn" data-lens-btn="expanse" aria-pressed="false" onclick="selectTranslationLens('expanse')">Expanse</button>
+          </div>
+          <div id="lens-detail" class="lens-detail-box" aria-live="polite">
+            <h3 class="lens-term-heading">&ldquo;Firmament&rdquo;</h3>
+            <p class="lens-meta">Latin: firmamentum &middot; Preserves Solidity</p>
+            <p class="prose prose-muted">From the Latin <em>firmamentum</em>, &ldquo;firmament&rdquo; preserves more of the ancient sense of something firm and beaten out, closer to the hammered-metal imagery of the Hebrew root <em>rq&#703;</em>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           06 · READ BETWEEN THE LINES
+           =============================================================== -->
+      <section id="section-06" class="lesson-section" aria-labelledby="heading-06">
+        <h2 id="heading-06" class="section-heading"><span class="sec-num">06 &middot;</span> Read Between the Lines</h2>
+
+        <p class="prose">Notice that on Day 2 God does not call the work &ldquo;good.&rdquo; Days 1, 3, 4, 5, and 6 all receive the evaluation &ldquo;God saw that it was good.&rdquo; Day 2 does not. Rashi noticed this silence and offered an explanation: the work involving water was not finished until the third day, when the waters were gathered — so &ldquo;good&rdquo; is spoken twice on Day 3, once for the water&rsquo;s completion and once for the day&rsquo;s own work (Rashi on Genesis 1:7). The text itself simply moves on.</p>
+
+        <div class="days-ledger" role="group" aria-label="Creation week evaluation ledger Days 1 to 6">
+          <button type="button" class="day-cell" data-day-btn="1" aria-pressed="false" onclick="selectDay('1')">
+            <span class="day-num">Day 1</span>
+            <span class="day-act">Light &amp; darkness separated</span>
+            <span class="day-verdict">&ldquo;Good&rdquo; spoken</span>
+          </button>
+          <button type="button" class="day-cell is-silent" data-day-btn="2" aria-pressed="true" onclick="selectDay('2')">
+            <span class="day-num">Day 2</span>
+            <span class="day-act">Waters above &amp; below divided</span>
+            <span class="day-verdict">No &ldquo;good&rdquo; spoken</span>
+          </button>
+          <button type="button" class="day-cell" data-day-btn="3" aria-pressed="false" onclick="selectDay('3')">
+            <span class="day-num">Day 3</span>
+            <span class="day-act">Dry land, seas &amp; vegetation</span>
+            <span class="day-verdict">&ldquo;Good&rdquo; spoken</span>
+          </button>
+          <button type="button" class="day-cell" data-day-btn="4" aria-pressed="false" onclick="selectDay('4')">
+            <span class="day-num">Day 4</span>
+            <span class="day-act">Sun, moon &amp; stars set in dome</span>
+            <span class="day-verdict">&ldquo;Good&rdquo; spoken</span>
+          </button>
+          <button type="button" class="day-cell" data-day-btn="5" aria-pressed="false" onclick="selectDay('5')">
+            <span class="day-num">Day 5</span>
+            <span class="day-act">Sea &amp; sky creatures</span>
+            <span class="day-verdict">&ldquo;Good&rdquo; spoken</span>
+          </button>
+          <button type="button" class="day-cell" data-day-btn="6" aria-pressed="false" onclick="selectDay('6')">
+            <span class="day-num">Day 6</span>
+            <span class="day-act">Land animals &amp; humanity</span>
+            <span class="day-verdict">&ldquo;Good&rdquo; spoken</span>
+          </button>
+        </div>
+
+        <div id="day-detail-panel" class="day-detail-panel" aria-live="polite">
+          <h3 class="day-detail-title">Day 2 &middot; A Conspicuous Silence</h3>
+          <p class="day-detail-text">Unlike Days 1, 3, 4, 5, and 6, Day 2 omits the refrain &ldquo;God saw that it was good.&rdquo; Rashi noted the gap and proposed that the water&rsquo;s work was unfinished until Day 3, while the narrative itself records the evening and morning and moves directly to Day 3.</p>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           07 · ANCIENT TEA
+           =============================================================== -->
+      <section id="section-07" class="lesson-section" aria-labelledby="heading-07">
+        <h2 id="heading-07" class="section-heading"><span class="sec-num">07 &middot;</span> Ancient Tea</h2>
+
+        <div class="ancient-tea-folio">
+          <p class="folio-caption">Archival Note &middot; Cosmic Architecture</p>
+          <p class="tea-label">Speculative reading — a provocative take. What the text says, what scholars argue, and what I'm speculating are marked as we go.</p>
+          <p class="prose">The &ldquo;waters above the firmament&rdquo; (Gen 1:7) were not a poetic flourish to ancient readers. They were a real part of how the world was understood — a cosmic ocean held overhead by a solid sky.
+          </p>
+          <p class="prose">The traditional reading treats the phrase as ancient cosmology that modern readers can set aside; the flood story, though, still runs on it. When Genesis says the &ldquo;windows of heaven&rdquo; were opened (Gen 7:11), that language only makes sense if a solid barrier with controlled openings is holding back real water above. My provocative take? The sky was not empty air — it was architecture, and the flood is the architecture failing.
+          </p>
+          <p class="prose">What would change the reading is a passage where the &ldquo;waters above&rdquo; are clearly figurative. Until then, test it yourself: read Genesis 1:6–8 and 7:11 together — does the flood still work if the sky is just sky?</p>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           08 · THE HUMAN CONNECTION
+           =============================================================== -->
+      <section id="section-08" class="lesson-section" aria-labelledby="heading-08">
+        <h2 id="heading-08" class="section-heading"><span class="sec-num">08 &middot;</span> The Human Connection</h2>
+
+        <p class="prose">Every culture draws a map of the universe that makes its daily experience intelligible. Rain falls, the sky looks solid, the horizon seems to meet the earth. Genesis 1 takes those observations and organizes them into a sequence of separations. The world becomes livable not by the elimination of water, but by putting water in its proper places.</p>
+      </section>
+
+      <!-- ===============================================================
+           09 · CONSIDER THIS
+           =============================================================== -->
+      <section id="section-09" class="lesson-section" aria-labelledby="heading-09">
+        <h2 id="heading-09" class="section-heading"><span class="sec-num">09 &middot;</span> Consider This</h2>
+
+        <ul class="prompt-list">
+          <li class="prompt-item">Why might the word &ldquo;good&rdquo; be missing from the second day?</li>
+          <li class="prompt-item">How does translating <em>raqia</em> as &ldquo;expanse&rdquo; versus &ldquo;firmament&rdquo; or &ldquo;dome&rdquo; change the picture in your mind?</li>
+        </ul>
+      </section>
+
+      <!-- ===============================================================
+           10 · FOLLOW THE EVIDENCE
+           =============================================================== -->
+      <section id="section-10" class="lesson-section" aria-labelledby="heading-10">
+        <h2 id="heading-10" class="section-heading"><span class="sec-num">10 &middot;</span> Follow the Evidence</h2>
+
+        <ul class="evidence-list">
+          <li class="evidence-item">
+            <span class="evidence-ref"><a href="https://netbible.org/bible/Genesis+1" target="_blank" rel="noopener">Genesis 1:9&ndash;13</a></span>
+            <span class="evidence-note">The next separation: dry land and seas</span>
+          </li>
+          <li class="evidence-item">
+            <span class="evidence-ref"><a href="https://www.sefaria.org/Genesis.7.11" target="_blank" rel="noopener">Genesis 7:11</a></span>
+            <span class="evidence-note">The &ldquo;windows of heaven&rdquo; opened during the flood; closed again in 8:2.</span>
+          </li>
+          <li class="evidence-item">
+            <span class="evidence-ref"><a href="https://www.bibleodyssey.org/articles/the-first-creation/" target="_blank" rel="noopener">Bible Odyssey — The First Creation</a></span>
+            <span class="evidence-note">Genesis 1:1–2:3 as the ordering of a chaotic cosmos — including the Day 2 dome between the upper and lower primal oceans.</span>
+          </li>
+                  <li class="evidence-item">
+            <span class="evidence-ref"><a href="https://www.sefaria.org/Genesis.1.6" target="_blank" rel="noopener">Sefaria — Genesis 1:6</a></span>
+            <span class="evidence-note">Hebrew text with translations, side by side.</span>
+          </li>
+          <li class="evidence-item">
+            <span class="evidence-ref"><a href="https://netbible.org/bible/Genesis+1" target="_blank" rel="noopener">NET Bible — Genesis 1</a></span>
+            <span class="evidence-note">Translator notes on raqia — dome, firmament, or expanse.</span>
+          </li>
+          <li class="evidence-item">
+            <span class="evidence-ref"><a href="https://www.bibleodyssey.org/articles/the-enuma-elish-and-the-bible/" target="_blank" rel="noopener">Bible Odyssey — The Enuma Elish and the Bible</a></span>
+            <span class="evidence-note">The Babylonian parallel: a barrier set between upper and lower waters.</span>
+          </li>
+          <li class="evidence-item">
+            <span class="evidence-ref"><a href="https://www.sefaria.org/Rashi_on_Genesis.1.7.2?lang=bi" target="_blank" rel="noopener">Sefaria — Rashi on Genesis 1:7</a></span>
+            <span class="evidence-note">Why &ldquo;good&rdquo; is not said on the second day — the water&rsquo;s work was unfinished until Day 3.</span>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- =================================================================
+         FOOTER
+         ================================================================= -->
+    <footer class="archive-footer">
+      <p class="footer-colophon">The Ancient Texts &middot; Genesis &middot; Entry 1_003</p>
+      <nav class="footer-nav" aria-label="Archive navigation">
+        <a class="footer-link" href="genesis-1_002.html">&larr; Previous &middot; Darkness, the Deep, and the First Light</a>
+        <a class="footer-link footer-link-center" href="library.html">Back to Library</a>
+        <a class="footer-link" href="genesis-1_004.html">Next &middot; Dry Land and Seas &rarr;</a>
+      </nav>
+    </footer>
+  </div>
+
+  <script>
+    const INSPECTOR_WORDS = {
+      raqia: {
+        hebrew: `רָקִיעַ`,
+        translit: `raqia`,
+        gloss: `“expanse” / “firmament” / “dome”`,
+        badge: `Gen 1:6 · Strong’s H7549`,
+        parse: `Noun, masculine singular — “expanse” or “firmament.”`,
+        note: `Root rqʿ, “to beat or stamp out,” as metal into a thin sheet. The barrier’s name tells the reader what it is made of, not just what it does.`
+      },
+      mayim: {
+        hebrew: `מַיִם`,
+        translit: `mayim`,
+        gloss: `“waters”`,
+        badge: `Gen 1:6 · Strong’s H4325`,
+        parse: `Noun, masculine plural — “waters.”`,
+        note: `The same waters as Genesis 1:2 — still present after Day 2, now divided into an upper reservoir and lower waters rather than removed.`
+      },
+      betokh: {
+        hebrew: `בְּתוֹךְ`,
+        translit: `betokh`,
+        gloss: `“in the midst of”`,
+        badge: `Gen 1:6 · Strong’s H8432`,
+        parse: `Preposition be- (“in”) + noun tokh (“midst”), in construct form.`,
+        note: `From tavek, “midst, middle, among.” The raqia is placed in the middle of the waters — the barrier sits inside the water, not above it.`
+      },
+      vayavdel: {
+        hebrew: `וַיַּבְדֵּל`,
+        translit: `vayavdel`,
+        gloss: `“and he divided” / “and he separated”`,
+        badge: `Gen 1:7 · Strong’s H914`,
+        parse: `Hifil imperfect, third person masculine singular, with waw consecutive — “and he divided.”`,
+        note: `Root b-d-l, “to separate” or “divide.” The same verb of separation as Day 1 (Gen 1:4); here it divides water from water rather than light from darkness.`
+      },
+      shamayim: {
+        hebrew: `שָׁמָיִם`,
+        translit: `shamayim`,
+        gloss: `“heavens” / “sky”`,
+        badge: `Gen 1:8 · Strong’s H8064`,
+        parse: `Noun, masculine plural — “heavens” or “sky.”`,
+        note: `The same word named the heavens in Genesis 1:1 — here it becomes the name of the barrier itself.`
+      },
+      vayiqra: {
+        hebrew: `וַיִּקְרָא`,
+        translit: `vayiqra`,
+        gloss: `“and he called” / “and he named”`,
+        badge: `Gen 1:8 · Strong’s H7121`,
+        parse: `Qal imperfect, third person masculine singular, with waw consecutive — “and he called.”`,
+        note: `Root q-r-ʾ, “to call” or “name.” Naming fixes the raqia’s identity as shamayim — as with Day and Night on Day 1.`
+      }
+    };
+
+    function selectInspectorTerm(termKey) {
+      const word = INSPECTOR_WORDS[termKey];
+      if (!word) return;
+
+      const chips = document.querySelectorAll('.hebrew-chip');
+      chips.forEach(function (btn) {
+        btn.setAttribute('aria-pressed', btn.dataset.insp === termKey ? 'true' : 'false');
+      });
+
+      const hebrewEl = document.getElementById('insp-hebrew');
+      const translitEl = document.getElementById('insp-translit');
+      const glossEl = document.getElementById('insp-gloss');
+      const badgeEl = document.getElementById('insp-badge');
+      const parseEl = document.getElementById('insp-parse');
+      const noteEl = document.getElementById('insp-note');
+
+      if (hebrewEl) hebrewEl.textContent = word.hebrew;
+      if (translitEl) translitEl.textContent = word.translit;
+      if (glossEl) glossEl.textContent = word.gloss;
+      if (badgeEl) badgeEl.textContent = word.badge;
+      if (parseEl) parseEl.textContent = word.parse;
+      if (noteEl) noteEl.textContent = word.note;
+    }
+
+    const TERM_NOTES = {
+      raqia: `<strong>רָקִיעַ (raqia):</strong> Appears five times across Genesis 1:6&ndash;8. Rendered <em>dome</em> in OEB and <em>firmament</em> in KJV, it names the solid hammered barrier dividing the waters.`,
+      mayim: `<strong>מַיִם (mayim):</strong> Appears five times in verses 6&ndash;7. Day 2 does not remove water; it partitions the primordial waters into an upper cosmic reservoir and lower waters.`,
+      shamayim: `<strong>שָׁמָיִם (shamayim):</strong> In verse 8, God names the <em>raqia</em> &ldquo;sky&rdquo; (OEB) or &ldquo;Heaven&rdquo; (KJV), establishing the vertical architecture of the cosmos.`
+    };
+
+    const COSMOS_LAYERS = {
+      raqia: {
+        kicker: `Solid Expanse`,
+        title: `The Hammered Raqia`,
+        body: `Derived from the root rq\u02bf (\u201cto beat out\u201d or \u201cstamp\u201d metal into a thin sheet), the raqia is a firm barrier placed in the midst of the waters and named shamayim (Sky / Heaven).`
+      },
+      upper: {
+        kicker: `Cosmic Reservoir`,
+        title: `Waters Above the Raqia`,
+        body: `To ancient observers, rain fell from above because a real ocean was held overhead behind a solid sky barrier rather than floating in empty space.`
+      },
+      windows: {
+        kicker: `Controlled Apertures`,
+        title: `Windows of Heaven (Genesis 7:11)`,
+        body: `Later in Genesis, the flood begins when the \u201cwindows of heaven\u201d are opened \u2014 imagery that assumes controlled openings built into a solid barrier.`
+      },
+      lower: {
+        kicker: `Partitioned Waters`,
+        title: `Waters Under the Raqia`,
+        body: `Separated from the upper reservoir on Day 2, these lower waters still cover the surface until Day 3 (Genesis 1:9\u201313) gathers them into seas so dry land can appear.`
+      }
+    };
+
+    const TRANSLATION_LENSES = {
+      firmament: {
+        heading: `\u201cFirmament\u201d`,
+        meta: `Latin: firmamentum \u00b7 Preserves Solidity`,
+        body: `From the Latin firmamentum, \u201cfirmament\u201d preserves more of the ancient sense of something firm and beaten out, closer to the hammered-metal imagery of the Hebrew root rq\u02bf.`
+      },
+      dome: {
+        heading: `\u201cDome\u201d`,
+        meta: `OEB \u00b7 Architectural Vault`,
+        body: `\u201cDome\u201d captures the physical, architectural shape ancient readers pictured arching over the earth to hold back the waters above.`
+      },
+      vault: {
+        heading: `\u201cVault\u201d`,
+        meta: `Structural Arch \u00b7 Overhead Enclosure`,
+        body: `Like \u201cdome,\u201d \u201cvault\u201d emphasizes a solid, weight-bearing ceiling separating the upper cosmic reservoir from the space below.`
+      },
+      expanse: {
+        heading: `\u201cExpanse\u201d`,
+        meta: `Modern Rendering \u00b7 Softens Solidity`,
+        body: `\u201cExpanse\u201d softens the solidity of the Hebrew root rq\u02bf, reflecting the difficulty modern translators face when ancient cosmic architecture meets contemporary ideas of atmosphere or space.`
+      }
+    };
+
+    const DAY_DETAILS = {
+      '1': {
+        title: `Day 1 \u00b7 Separation of Light and Darkness`,
+        text: `Begins the sequence of separations and closes with the evaluation \u201cGod saw that it was good.\u201d`
+      },
+      '2': {
+        title: `Day 2 \u00b7 A Conspicuous Silence`,
+        text: `Unlike Days 1, 3, 4, 5, and 6, Day 2 omits the refrain \u201cGod saw that it was good.\u201d Rashi noted the gap and proposed that the water’s work was unfinished until Day 3, while the narrative itself records the evening and morning and moves directly to Day 3.`
+      },
+      '3': {
+        title: `Day 3 \u00b7 Dry Land, Seas, and Vegetation`,
+        text: `Continues the spatial separation (Genesis 1:9\u201313) by gathering the lower waters so dry land appears, and receives the evaluation \u201cgood.\u201d`
+      },
+      '4': {
+        title: `Day 4 \u00b7 Celestial Lights`,
+        text: `Populates the sky structure created on Day 2 and receives the evaluation \u201cGod saw that it was good.\u201d`
+      },
+      '5': {
+        title: `Day 5 \u00b7 Creatures of Sea and Sky`,
+        text: `Fills the lower waters and sky space established on Days 2 and 3, and receives the evaluation \u201cgood.\u201d`
+      },
+      '6': {
+        title: `Day 6 \u00b7 Land Animals and Humanity`,
+        text: `Completes the inhabited order and receives the evaluation \u201cGod saw that it was good.\u201d`
+      }
+    };
+
+
+    function setVerseFocus(verse) {
+      const buttons = document.querySelectorAll('[data-verse-btn]');
+      buttons.forEach(function (btn) {
+        const active = btn.getAttribute('data-verse-btn') === verse;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+
+      const lines = document.querySelectorAll('.verse-line');
+      lines.forEach(function (line) {
+        const lineVerse = line.getAttribute('data-verse');
+        if (verse === 'all') {
+          line.classList.remove('is-dimmed');
+          line.classList.remove('is-focused');
+        } else if (lineVerse === verse) {
+          line.classList.remove('is-dimmed');
+          line.classList.add('is-focused');
+        } else {
+          line.classList.add('is-dimmed');
+          line.classList.remove('is-focused');
+        }
+      });
+    }
+
+    function setTermHighlight(term) {
+      const buttons = document.querySelectorAll('[data-term-btn]');
+      buttons.forEach(function (btn) {
+        const active = btn.getAttribute('data-term-btn') === term;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+
+      const spans = document.querySelectorAll('.term-span');
+      spans.forEach(function (span) {
+        if (term !== 'none' && span.getAttribute('data-term') === term) {
+          span.classList.add('is-highlighted');
+        } else {
+          span.classList.remove('is-highlighted');
+        }
+      });
+
+      const readout = document.getElementById('term-readout');
+      if (!readout) return;
+      if (term === 'none' || !TERM_NOTES[term]) {
+        readout.hidden = true;
+        readout.innerHTML = ``;
+      } else {
+        readout.hidden = false;
+        readout.innerHTML = TERM_NOTES[term];
+      }
+    }
+
+    function selectCosmosLayer(layerKey) {
+      const data = COSMOS_LAYERS[layerKey];
+      if (!data) return;
+
+      const buttons = document.querySelectorAll('[data-layer-btn]');
+      buttons.forEach(function (btn) {
+        const active = btn.getAttribute('data-layer-btn') === layerKey;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+
+      const readout = document.getElementById('cosmos-readout');
+      if (!readout) return;
+      readout.innerHTML = `
+        <p class="cosmos-readout-kicker">${data.kicker}</p>
+        <h4 class="cosmos-readout-title">${data.title}</h4>
+        <p class="cosmos-readout-body">${data.body}</p>
+      `;
+
+      const upperEl = document.getElementById('svg-upper-waters');
+      const lowerEl = document.getElementById('svg-lower-waters');
+      const archEl = document.getElementById('svg-raqia-arch');
+      if (upperEl) upperEl.setAttribute('stroke-width', layerKey === 'upper' ? '2.5' : '1');
+      if (lowerEl) lowerEl.setAttribute('stroke-width', layerKey === 'lower' ? '2.5' : '1');
+      if (archEl) archEl.setAttribute('stroke-width', layerKey === 'raqia' ? '8' : '6');
+    }
+
+    function setCosmosFlow(mode) {
+      const buttons = document.querySelectorAll('[data-flow-btn]');
+      buttons.forEach(function (btn) {
+        const active = btn.getAttribute('data-flow-btn') === mode;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+
+      const openingsGroup = document.getElementById('svg-openings-flow');
+      if (openingsGroup) {
+        openingsGroup.setAttribute('opacity', mode === 'openings' ? '1' : '0.22');
+      }
+
+      if (mode === 'openings') {
+        selectCosmosLayer('windows');
+      } else {
+        selectCosmosLayer('raqia');
+      }
+    }
+
+    function selectTranslationLens(key) {
+      const item = TRANSLATION_LENSES[key];
+      if (!item) return;
+
+      const buttons = document.querySelectorAll('[data-lens-btn]');
+      buttons.forEach(function (btn) {
+        const active = btn.getAttribute('data-lens-btn') === key;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+
+      const detail = document.getElementById('lens-detail');
+      if (!detail) return;
+      detail.innerHTML = `
+        <h3 class="lens-term-heading">${item.heading}</h3>
+        <p class="lens-meta">${item.meta}</p>
+        <p class="prose prose-muted">${item.body}</p>
+      `;
+    }
+
+    function selectDay(dayNum) {
+      const info = DAY_DETAILS[dayNum];
+      if (!info) return;
+
+      const buttons = document.querySelectorAll('[data-day-btn]');
+      buttons.forEach(function (btn) {
+        const active = btn.getAttribute('data-day-btn') === dayNum;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+
+      const panel = document.getElementById('day-detail-panel');
+      if (!panel) return;
+      panel.innerHTML = `
+        <h3 class="day-detail-title">${info.title}</h3>
+        <p class="day-detail-text">${info.text}</p>
+      `;
+    }
+
+  </script>
+</body>
+</html>

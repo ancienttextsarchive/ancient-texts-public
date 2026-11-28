@@ -1,0 +1,2079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>Genesis · Entry 1_004 — Dry Land, Seas, and the First Green | The Ancient Texts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Lato:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+Hebrew:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Nocturne Archive Palette */
+      --background: #171717;
+      --surface-container-low: #1e1d1b;
+      --surface-container: #292725;
+      --surface-container-high: #34312e;
+
+      /* Text */
+      --on-surface: #f4f0e8;
+      --on-surface-variant: #d8ccb6;
+      --on-surface-muted: #a69c8a;
+
+      /* Borders & Structural Rules */
+      --outline: #61594e;
+      --outline-variant: #3b3732;
+
+      /* Accents: Antique Gold & Horizon Sky */
+      --primary: #b08a50;
+      --primary-bright: #cfa86a;
+      --on-primary: #171717;
+      --primary-container: #2c251b;
+      --on-primary-container: #f4f0e8;
+      --secondary: #8c8273;
+      --tertiary: #87b8c9;
+      --error: #e06c65;
+      --on-error: #1a0606;
+
+      /* Botanical & Earth Series Tokens */
+      --data-1: #b08a50;
+      --data-2: #87b8c9;
+      --data-3: #6ea87d;
+      --data-4: #c9866b;
+      --data-context: #59534b;
+
+      /* Semantic */
+      --positive: #6ea87d;
+      --warning: #d49a4c;
+      --focus: #cfa86a;
+
+      /* Fonts */
+      --font-headline: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+      --font-hebrew: 'Noto Serif Hebrew', 'SBL Hebrew', serif;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.35rem, 1.5rem + 3.2vw, 3.75rem);
+      --headline-size: clamp(1.65rem, 1.25rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Radii & Effects */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --hairline-gold: 1px solid color-mix(in srgb, var(--primary) 42%, transparent);
+      --panel-highlight: inset 0 1px 0 rgba(244, 240, 232, 0.05);
+      --brass-glow: radial-gradient(circle at 50% 0%, rgba(176, 138, 80, 0.09), transparent 62%);
+      --gold-tint: color-mix(in srgb, var(--primary) 13%, transparent);
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --sage-tint: color-mix(in srgb, var(--data-3) 14%, transparent);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.08em;
+
+      /* Spacing Scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Border Thicknesses */
+      --border-thick: 3px;
+      --border-medium: 2px;
+      --border-thin: 1px;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      background-repeat: no-repeat;
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    /* Skip Link */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: var(--space-sm);
+      z-index: 100;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      left: var(--space-md);
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Focus Rings */
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Page Shell */
+    .archive-shell {
+      max-width: 58rem;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+    }
+
+    .archive-shell * {
+      min-width: 0;
+    }
+
+    /* Locked Header Masthead */
+    .archive-masthead {
+      text-align: center;
+      padding: var(--space-xl) 0 var(--space-xl);
+      border-bottom: var(--hairline-gold);
+      margin-bottom: var(--space-xl);
+    }
+
+    .series-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--primary-bright);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .path-line {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-muted);
+      margin: 0 0 var(--space-md);
+    }
+
+    .lesson-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0 auto var(--space-md);
+      max-width: 18ch;
+    }
+
+    .lesson-lede {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      max-width: 54ch;
+      margin: 0 auto;
+      line-height: 1.55;
+    }
+
+    /* Contents List ("In This Entry") */
+    .entry-contents {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-2xl);
+    }
+
+    .contents-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+      margin-bottom: var(--space-md);
+    }
+
+    .contents-heading {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--primary-bright);
+      margin: 0;
+    }
+
+    .contents-toggle {
+      display: none;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: transparent;
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .contents-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .contents-list.is-collapsed {
+      display: none;
+    }
+
+    .contents-link {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-md);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      font-size: 0.96875rem;
+      line-height: 1.45;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .contents-link:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .contents-link.is-active {
+      background: var(--gold-tint);
+      color: var(--on-surface);
+    }
+
+    .contents-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary-bright);
+      flex-shrink: 0;
+      min-width: 1.75rem;
+    }
+
+    /* Section Architecture */
+    .entry-section {
+      padding: var(--space-xl) 0;
+      border-top: var(--hairline);
+    }
+
+    .entry-section:first-of-type {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+    }
+
+    .section-heading-num {
+      color: var(--primary-bright);
+      font-weight: 500;
+    }
+
+    .section-intro {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0 0 var(--space-lg);
+    }
+
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 65ch;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    .archive-panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+
+    .mono-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary-bright);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .sky-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .verse-badge {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary-bright);
+      background: var(--gold-tint);
+      border: var(--hairline-gold);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    /* Section 01: Reading Stack */
+    .reading-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .hebrew-block {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .hebrew-verses {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      direction: rtl;
+      text-align: right;
+    }
+
+    .hebrew-verse {
+      font-family: var(--font-hebrew);
+      font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.55rem);
+      line-height: 1.9;
+      color: var(--on-surface);
+      margin: 0;
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+
+    .hebrew-verse:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .verse-num-rtl {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary-bright);
+      margin-left: var(--space-sm);
+      unicode-bidi: isolate;
+    }
+
+    .translit-block {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .translit-text {
+      font-style: italic;
+      color: var(--on-surface-variant);
+      line-height: 1.75;
+      max-width: none;
+    }
+
+    .translations-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .translation-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .translation-card p {
+      font-size: 0.98rem;
+      line-height: 1.7;
+      color: var(--on-surface);
+      max-width: none;
+    }
+
+    .literal-callout {
+      border-left: var(--border-thick) solid var(--primary);
+      background: var(--primary-container);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+    }
+
+    .literal-callout p {
+      max-width: none;
+      color: var(--on-primary-container);
+    }
+
+    /* Interactive 1: Hebrew Word Inspector */
+    .inspector-box {
+      margin-top: var(--space-md);
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .inspector-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .word-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      direction: rtl;
+    }
+
+    .word-chip {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+      text-align: center;
+    }
+
+    .word-chip:hover {
+      background: var(--surface-container-high);
+    }
+
+    .word-chip.is-selected {
+      background: var(--primary-container);
+      border-color: var(--primary-bright);
+      box-shadow: 0 0 0 1px var(--primary-bright);
+    }
+
+    .chip-heb {
+      font-family: var(--font-hebrew);
+      font-size: 1.15rem;
+      line-height: 1.3;
+    }
+
+    .chip-translit {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-muted);
+      direction: ltr;
+      margin-top: 2px;
+    }
+
+    .word-chip.is-selected .chip-translit {
+      color: var(--primary-bright);
+    }
+
+    .inspector-readout {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+
+    .readout-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .readout-heb {
+      font-family: var(--font-hebrew);
+      font-size: 1.75rem;
+      color: var(--primary-bright);
+      direction: rtl;
+    }
+
+    .inspector-translit {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-style: italic;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .inspector-parse {
+      font-size: 0.95rem;
+      margin: 0 0 var(--space-sm);
+    }
+
+    .inspector-note {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .readout-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .meta-cell-label {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-muted);
+      margin-bottom: var(--space-xs);
+    }
+
+    .meta-cell-val {
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+
+    /* Interactive 2: Syntax Comparison Toggle */
+    .syntax-toggle-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .mode-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .mode-btn:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    .mode-btn.is-active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+      font-weight: 500;
+    }
+
+    .syntax-panel {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+
+    .syntax-rows {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .syntax-clause {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    /* Section 02: Origins 6-Field Fact Grid */
+    .origins-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .origin-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .origin-term {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary-bright);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .origin-desc {
+      font-size: 0.96875rem;
+      color: var(--on-surface);
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    /* Section 03: Cosmology Schematic */
+    .cosmology-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+      margin-top: var(--space-lg);
+    }
+
+    .cosmology-svg-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .cosmos-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .zone-trigger {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+
+    .zone-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .zone-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+
+    .zone-btn.is-active {
+      background: var(--sky-tint);
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+    }
+
+    .cosmology-detail {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* Section 04: Historical Record Split */
+    .evidence-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+
+    .evidence-col {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .evidence-col--establishes {
+      border-top: var(--border-medium) solid var(--positive);
+    }
+
+    .evidence-col--limits {
+      border-top: var(--border-medium) solid var(--warning);
+    }
+
+    .evidence-list {
+      margin: var(--space-md) 0 0;
+      padding-left: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+    }
+
+    .evidence-list li strong {
+      color: var(--on-surface);
+    }
+
+    /* Section 05: Language Cards + Passage-Specific Interactive */
+    .lexical-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-xl);
+    }
+
+    .lexical-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .lexical-heb {
+      font-family: var(--font-hebrew);
+      font-size: 1.5rem;
+      color: var(--primary-bright);
+      direction: rtl;
+      text-align: right;
+    }
+
+    .lexical-translit {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+
+    .lexical-gloss {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+
+    .lexical-note {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+    }
+
+    /* Signature Interactive: Day 3 Progression & Plant Classes */
+    .botany-lab {
+      background: var(--surface-container);
+      border: var(--hairline-gold);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .botany-subgrid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      margin-top: var(--space-md);
+      align-items: start;
+    }
+
+    .stage-controls {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+
+    .stage-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .stage-btn.is-active {
+      background: var(--sage-tint);
+      border-color: var(--data-3);
+      color: var(--on-surface);
+    }
+
+    .taxon-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin: var(--space-lg) 0 var(--space-md);
+      padding-top: var(--space-lg);
+      border-top: var(--hairline);
+    }
+
+    .taxon-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+    }
+
+    .taxon-btn.is-active {
+      background: var(--gold-tint);
+      border-color: var(--primary-bright);
+      color: var(--primary-bright);
+    }
+
+    .taxon-detail-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    /* Section 06: Read Between the Lines */
+    .tension-cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .rashi-quote {
+      margin-top: var(--space-lg);
+      background: var(--surface-container-low);
+      border-left: var(--border-thick) solid var(--tertiary);
+      padding: var(--space-lg);
+      border-radius: 0 var(--rounded-lg) var(--rounded-lg) 0;
+    }
+
+    .rashi-quote blockquote {
+      margin: 0 0 var(--space-sm);
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-style: italic;
+      line-height: 1.5;
+      color: var(--on-surface);
+    }
+
+    /* Section 07: Ancient Tea & Symmetry Table */
+    .tea-card {
+      background: var(--surface-container);
+      border: var(--hairline-gold);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      margin-bottom: var(--space-lg);
+    }
+
+    .tea-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--primary-bright);
+      margin: 0 0 var(--space-md);
+    }
+
+    .symmetry-table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+
+    table.symmetry-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+
+    table.symmetry-table th {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary-bright);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline-strong);
+    }
+
+    table.symmetry-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      color: var(--on-surface-variant);
+      vertical-align: top;
+    }
+
+    table.symmetry-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.symmetry-table tr.is-highlighted td {
+      background: var(--gold-tint);
+      color: var(--on-surface);
+    }
+
+    /* Section 08: Human Connection */
+    .reflection-block {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      font-family: var(--font-headline);
+      font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      line-height: 1.55;
+      color: var(--on-surface);
+    }
+
+    /* Section 09: Consider This */
+    .questions-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .question-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .question-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary-bright);
+      display: block;
+      margin-bottom: var(--space-sm);
+    }
+
+    .question-text {
+      font-family: var(--font-headline);
+      font-size: 1.3rem;
+      line-height: 1.4;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Section 10: Follow the Evidence */
+    .evidence-refs {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .evidence-ref-item {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      color: var(--on-surface-variant);
+    }
+
+    .evidence-ref-item strong {
+      color: var(--on-surface);
+      font-weight: 700;
+    }
+
+    /* Locked Footer */
+    .archive-footer {
+      margin-top: var(--space-2xl);
+      padding-top: var(--space-xl);
+      border-top: var(--hairline-gold);
+    }
+
+    .footer-colophon {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-muted);
+      text-align: center;
+      margin: 0 auto var(--space-lg);
+    }
+
+    .footer-nav {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .footer-ctrl {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 64px;
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .footer-ctrl:hover {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+
+    .footer-ctrl--muted {
+      opacity: 0.72;
+    }
+
+    .footer-ctrl-dir {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary-bright);
+    }
+
+    .footer-ctrl-title {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      color: var(--on-surface);
+      line-height: 1.25;
+    }
+
+    /* Responsive Mobile Rules */
+    @media (max-width: 780px) {
+      .translations-grid,
+      .inspector-layout,
+      .origins-grid,
+      .cosmology-wrap,
+      .evidence-split,
+      .lexical-grid,
+      .botany-subgrid,
+      .taxon-detail-grid,
+      .tension-cards,
+      .questions-list,
+      .footer-nav {
+        grid-template-columns: 1fr;
+      }
+
+      .stage-controls {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .archive-shell {
+        padding: var(--space-lg) var(--space-md) var(--space-xl);
+      }
+
+      .contents-toggle {
+        display: inline-flex;
+      }
+
+      .archive-masthead {
+        padding: var(--space-lg) 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to entry content</a>
+
+  <div class="archive-shell">
+    <header class="archive-masthead">
+      <p class="series-kicker">The Ancient Texts</p>
+      <p class="path-line">Genesis · Entry 1_004</p>
+      <h1 class="lesson-title">Dry Land, Seas, and the First Green</h1>
+      <p class="lesson-lede">An exploration of Genesis 1:9–13, its historical world, and the language that shapes it.</p>
+    </header>
+
+    <nav class="entry-contents" aria-label="In This Entry">
+      <div class="contents-header">
+        <h2 class="contents-heading">In This Entry</h2>
+        <button type="button" class="contents-toggle" id="contents-toggle" aria-expanded="true" aria-controls="contents-list">Hide List</button>
+      </div>
+      <ol class="contents-list" id="contents-list">
+        <li><a class="contents-link" href="#sec-01"><span class="contents-num">01</span><span>The Reading</span></a></li>
+        <li><a class="contents-link" href="#sec-02"><span class="contents-num">02</span><span>Origins at a Glance</span></a></li>
+        <li><a class="contents-link" href="#sec-03"><span class="contents-num">03</span><span>Set the Scene + Life in Their World</span></a></li>
+        <li><a class="contents-link" href="#sec-04"><span class="contents-num">04</span><span>The Historical Record</span></a></li>
+        <li><a class="contents-link" href="#sec-05"><span class="contents-num">05</span><span>Language Under the Lens</span></a></li>
+        <li><a class="contents-link" href="#sec-06"><span class="contents-num">06</span><span>Read Between the Lines</span></a></li>
+        <li><a class="contents-link" href="#sec-07"><span class="contents-num">07</span><span>Ancient Tea</span></a></li>
+        <li><a class="contents-link" href="#sec-08"><span class="contents-num">08</span><span>The Human Connection</span></a></li>
+        <li><a class="contents-link" href="#sec-09"><span class="contents-num">09</span><span>Consider This</span></a></li>
+        <li><a class="contents-link" href="#sec-10"><span class="contents-num">10</span><span>Follow the Evidence</span></a></li>
+      </ol>
+    </nav>
+
+    <main id="main-content">
+      <!-- SECTION 01: THE READING -->
+      <section class="entry-section" id="sec-01" aria-labelledby="heading-01">
+        <h2 class="section-heading" id="heading-01"><span class="section-heading-num">01 ·</span> The Reading</h2>
+        <span class="verse-badge">Genesis 1:9–13 · Day Three · Priestly Tradition</span>
+
+        <div class="reading-stack">
+          <div class="hebrew-block">
+            <p class="mono-label">Masoretic Hebrew</p>
+            <div class="hebrew-verses" lang="he" dir="rtl">
+              <p class="hebrew-verse"><span class="verse-num-rtl">9</span>וַיֹּאמֶר אֱלֹהִים יִקָּווּ הַמַּיִם מִתַּחַת הַשָּׁמַיִם אֶל־מָקוֹם אֶחָד וְתֵרָאֶה הַיַּבָּשָׁה וַיְהִי־כֵן׃</p>
+              <p class="hebrew-verse"><span class="verse-num-rtl">10</span>וַיִּקְרָא אֱלֹהִים לַיַּבָּשָׁה אֶרֶץ וּלְמִקְוֵה הַמַּיִם קָרָא יַמִּים וַיַּרְא אֱלֹהִים כִּי־טוֹב׃</p>
+              <p class="hebrew-verse"><span class="verse-num-rtl">11</span>וַיֹּאמֶר אֱלֹהִים תַּדְשֵׁא הָאָרֶץ דֶּשֶׁא עֵשֶׂב מַזְרִיעַ זֶרַע עֵץ פְּרִי עֹשֶׂה פְּרִי לְמִינוֹ אֲשֶׁר זַרְעוֹ־בוֹ עַל־הָאָרֶץ וַיְהִי־כֵן׃</p>
+              <p class="hebrew-verse"><span class="verse-num-rtl">12</span>וַתּוֹצֵא הָאָרֶץ דֶּשֶׁא עֵשֶׂב מַזְרִיעַ זֶרַע לְמִינֵהוּ וְעֵץ עֹשֶׂה־פְּרִי אֲשֶׁר זַרְעוֹ־בוֹ לְמִינֵהוּ וַיַּרְא אֱלֹהִים כִּי־טוֹב׃</p>
+              <p class="hebrew-verse"><span class="verse-num-rtl">13</span>וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם שְׁלִישִׁי׃</p>
+            </div>
+          </div>
+
+          <div class="translit-block">
+            <p class="mono-label">Transliteration</p>
+            <p class="translit-text">
+              <strong>9</strong> Vayomer elohim yiqqavu hammayim mitachat hashamayim el-maqom echad vetera’eh hayabashah vayehi-ken.
+              <strong>10</strong> Vayiqra elohim layabashah eretz ulemiqveh hammayim qara yammim vayar elohim ki-tov.
+              <strong>11</strong> Vayomer elohim tadshe’ ha’aretz deshe esev mazria zera etz pri oseh pri lemino asher zar’o-vo al-ha’aretz vayehi-ken.
+              <strong>12</strong> Vatotze ha’aretz deshe esev mazria zera leminehu ve’etz oseh-pri asher zar’o-vo leminehu vayar elohim ki-tov.
+              <strong>13</strong> Vayehi-erev vayehi-voqer yom shelishi.
+            </p>
+          </div>
+
+          <div class="translations-grid">
+            <article class="translation-card">
+              <p class="mono-label">KJV (Public Domain)</p>
+              <p><strong>9</strong> And God said, Let the waters under the heaven be gathered together unto one place, and let the dry land appear: and it was so. <strong>10</strong> And God called the dry land Earth; and the gathering together of the waters called he Seas: and God saw that it was good. <strong>11</strong> And God said, Let the earth bring forth grass, the herb yielding seed, and the fruit tree yielding fruit after his kind, whose seed is in itself, upon the earth: and it was so. <strong>12</strong> And the earth brought forth grass, and herb yielding seed after his kind, and the tree yielding fruit, whose seed was in itself, after his kind: and God saw that it was good. <strong>13</strong> And the evening and the morning were the third day.</p>
+            </article>
+
+            <article class="translation-card">
+              <p class="mono-label">OEB (Public Domain)</p>
+              <p><strong>9</strong> Then God said, “Let the waters under the sky be gathered together, and let the dry ground appear.” It was so. <strong>10</strong> God called the dry ground ‘land’ and he called the gathered waters ‘seas’. God saw that it was good. <strong>11</strong> God said, “Let the earth put forth vegetation: Plants on the earth which yield their own kind of seed, and trees that bear fruits in which are their own seed.” It was so. <strong>12</strong> The earth sprouted vegetation: seed-bearing plants, and trees with seed-bearing fruit. God saw that it was good. <strong>13</strong> There was an evening and a morning, making the third day.</p>
+            </article>
+          </div>
+
+          <div class="literal-callout">
+            <p class="mono-label">Alternate Literal Rendering (v. 11)</p>
+            <p>“Let the earth green-forth greenery (<em>tadshe’ ha’aretz deshe</em>), herbage seeding seed, fruit-tree making fruit according to its kind, whose seed is in it upon the earth.” English translations separate the verb and noun (“bring forth grass” in KJV, “put forth vegetation” in OEB), masking the Hebrew cognate wordplay that bonds the earth directly to its green covering.</p>
+          </div>
+
+          <!-- Interactive 2: Syntax & Agency Toggle -->
+          <div class="inspector-box" aria-labelledby="syntax-title">
+            <p class="mono-label" id="syntax-title">Syntax &amp; Agency Comparison</p>
+            <div class="syntax-toggle-bar" role="group" aria-label="Select grammatical reading model">
+              <button type="button" class="mode-btn is-active" data-syntax="english" aria-pressed="true">English Clause Flow (KJV / OEB)</button>
+              <button type="button" class="mode-btn" data-syntax="hebrew" aria-pressed="false">Hebrew Verb Agency Model</button>
+            </div>
+            <div class="syntax-panel" id="syntax-panel" aria-live="polite">
+              <p id="syntax-summary">English translations smooth the Day 3 verbs into familiar commands (“let the earth bring forth”), making verses 9 and 11 sound nearly identical to earlier days.</p>
+              <div class="syntax-rows" id="syntax-rows">
+                <div class="syntax-clause">
+                  <div class="meta-cell-label">v. 9 · Waters</div>
+                  <div class="meta-cell-val">KJV “Let the waters under the heaven be gathered together unto one place” / OEB “Let the waters under the sky be gathered together” — reads like another impersonal cosmic fiat.</div>
+                </div>
+                <div class="syntax-clause">
+                  <div class="meta-cell-label">v. 11 · Command to Earth</div>
+                  <div class="meta-cell-val">KJV “Let the earth bring forth grass” / OEB “Let the earth put forth vegetation” — appears, on one reading, as a poetic way of saying God creates plants.</div>
+                </div>
+                <div class="syntax-clause">
+                  <div class="meta-cell-label">v. 12 · Execution</div>
+                  <div class="meta-cell-val">KJV “And the earth brought forth grass” / OEB “The earth sprouted vegetation” — parallels “and it was so” from earlier days.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 02: ORIGINS AT A GLANCE -->
+      <section class="entry-section" id="sec-02" aria-labelledby="heading-02">
+        <h2 class="section-heading" id="heading-02"><span class="section-heading-num">02 ·</span> Origins at a Glance</h2>
+        <div class="origins-grid">
+          <div class="origin-card">
+            <p class="origin-term">Who</p>
+            <p class="origin-desc">Priestly scribal tradition — ritual taxonomy, clear boundaries, ordered time.</p>
+          </div>
+          <div class="origin-card">
+            <p class="origin-term">What</p>
+            <p class="origin-desc">Lower waters gathered into seas; dry land appears; the earth brings forth seed-bearing plants.</p>
+          </div>
+          <div class="origin-card">
+            <p class="origin-term">When</p>
+            <p class="origin-desc">6th–5th century BCE, as scholars infer (exilic or early post-exilic).</p>
+          </div>
+          <div class="origin-card">
+            <p class="origin-term">Where</p>
+            <p class="origin-desc">Babylon and early post-exilic Yehud — the exile, then the return.</p>
+          </div>
+          <div class="origin-card">
+            <p class="origin-term">How</p>
+            <p class="origin-desc">Separations continue — and for the first time, a created thing (the earth) is commanded to produce.</p>
+          </div>
+          <div class="origin-card">
+            <p class="origin-term">Why</p>
+            <p class="origin-desc">On this reading: dry ground as the stage for animal and human life; ordered continuity — “according to its kind.”</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 03: SET THE SCENE + LIFE IN THEIR WORLD -->
+      <section class="entry-section" id="sec-03" aria-labelledby="heading-03">
+        <h2 class="section-heading" id="heading-03"><span class="section-heading-num">03 ·</span> Set the Scene + Life in Their World</h2>
+        <p class="section-intro">In a world where seasonal floods and sudden wadi torrents were real threats (I’m speculating — the passage never mentions floods), dry land was never a minor detail — it had to be called out from the waters and held inside named boundaries.</p>
+
+        <!-- Interactive 3: Ancient Near Eastern Cosmology Schematic (Day 3 View) -->
+        <div class="cosmology-wrap">
+          <div class="cosmology-svg-well">
+            <p class="mono-label">Day 3 Cosmology Schematic · Select a Zone</p>
+            <svg class="cosmos-svg" viewBox="0 0 460 310" role="img" aria-label="Interactive schematic of the ancient Near Eastern three-tier cosmos on Day 3">
+              <!-- Upper Waters -->
+              <g class="zone-trigger" data-zone="upper-waters" tabindex="0" role="button" aria-label="Upper Waters above the expanse">
+                <path d="M 30 70 Q 230 12 430 70 L 430 22 L 30 22 Z" fill="var(--sky-tint)" stroke="var(--tertiary)" stroke-width="1" opacity="0.65" />
+                <text x="230" y="38" text-anchor="middle" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="10">UPPER WATERS (DAY 2)</text>
+              </g>
+              <!-- Raqia Dome -->
+              <g class="zone-trigger" data-zone="raqia" tabindex="0" role="button" aria-label="Solid Sky Expanse (Raqia)">
+                <path d="M 30 140 Q 230 26 430 140" fill="none" stroke="var(--primary)" stroke-width="4" />
+                <text x="230" y="76" text-anchor="middle" fill="var(--primary-bright)" font-family="JetBrains Mono, monospace" font-size="10">RAQIA' (SKY / EXPANSE)</text>
+              </g>
+              <!-- Day 1 Light Band -->
+              <rect x="75" y="96" width="310" height="24" rx="4" fill="var(--gold-tint)" stroke="var(--outline-variant)" stroke-dasharray="3 3" />
+              <text x="230" y="112" text-anchor="middle" fill="var(--on-surface-variant)" font-family="JetBrains Mono, monospace" font-size="9">DAY 1 LIGHT · NO SUN YET</text>
+              <!-- Vegetation Layer (Day 3b) -->
+              <g class="zone-trigger" data-zone="flora" tabindex="0" role="button" aria-label="First Botanical Cover on Dry Land">
+                <path d="M 148 188 L 154 166 L 160 188 M 170 188 L 170 156 M 162 164 Q 170 150 178 164 M 290 188 L 290 152 M 280 158 Q 290 142 300 158 M 205 188 Q 210 176 215 188 M 235 188 Q 242 174 248 188" fill="none" stroke="var(--data-3)" stroke-width="2" stroke-linecap="round" />
+                <rect x="135" y="148" width="190" height="42" fill="var(--sage-tint)" stroke="var(--data-3)" stroke-width="1" stroke-dasharray="2 2" opacity="0.7" />
+                <text x="230" y="142" text-anchor="middle" fill="var(--data-3)" font-family="JetBrains Mono, monospace" font-size="10">BOTANICAL LAYER (DAY 3B)</text>
+              </g>
+              <!-- Dry Land Mound (Day 3a) -->
+              <g class="zone-trigger" data-zone="land" tabindex="0" role="button" aria-label="Dry Land named Earth">
+                <path d="M 120 220 Q 150 186 230 186 Q 310 186 340 220 L 340 265 L 120 265 Z" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5" />
+                <text x="230" y="216" text-anchor="middle" fill="var(--on-surface)" font-family="JetBrains Mono, monospace" font-size="11">HAYABASHAH → ERETZ (EARTH)</text>
+              </g>
+              <!-- Gathered Seas (Day 3a) -->
+              <g class="zone-trigger" data-zone="seas" tabindex="0" role="button" aria-label="Gathered Seas and Subterranean Deep">
+                <path d="M 24 218 L 122 218 L 122 265 L 24 265 Z M 338 218 L 436 218 L 436 265 L 338 265 Z" fill="var(--sky-tint)" stroke="var(--tertiary)" stroke-width="1.5" />
+                <path d="M 24 265 L 436 265 L 436 296 L 24 296 Z" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1" />
+                <text x="73" y="245" text-anchor="middle" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="10">YAMMIM</text>
+                <text x="387" y="245" text-anchor="middle" fill="var(--tertiary)" font-family="JetBrains Mono, monospace" font-size="10">YAMMIM</text>
+                <text x="230" y="284" text-anchor="middle" fill="var(--on-surface-muted)" font-family="JetBrains Mono, monospace" font-size="9">LOWER WATERS</text>
+              </g>
+            </svg>
+            <div class="zone-buttons" role="group" aria-label="Select cosmology zone">
+              <button type="button" class="zone-btn is-active" data-zone="land">Dry Land (Eretz)</button>
+              <button type="button" class="zone-btn" data-zone="seas">Gathered Seas (Yammim)</button>
+              <button type="button" class="zone-btn" data-zone="flora">Vegetation (Deshe)</button>
+              <button type="button" class="zone-btn" data-zone="raqia">Expanse (Raqia')</button>
+            </div>
+          </div>
+
+          <div class="cosmology-detail" id="cosmology-detail" aria-live="polite">
+            <p class="sky-label" id="cosmo-tag">Day 3 · Emergent Stage</p>
+            <h3 class="section-heading" id="cosmo-title" style="font-size: var(--subhead-size); margin-top: var(--space-xs);">Dry Land (<em>Hayabashah → Eretz</em>)</h3>
+            <p id="cosmo-text">The passage implies the lower waters covered everything until Day 3: when the waters pull back to “one place,” dry surface appears for the first time—and receives the name <em>Eretz</em> (“Earth”).</p>
+            <p id="cosmo-sub" style="color: var(--on-surface-muted); font-size: 0.94rem;">Where winter rains could turn a dry wadi into a sudden torrent, naming dry land may signal security and divine boundary-keeping.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 04: THE HISTORICAL RECORD -->
+      <section class="entry-section" id="sec-04" aria-labelledby="heading-04">
+        <h2 class="section-heading" id="heading-04"><span class="section-heading-num">04 ·</span> The Historical Record</h2>
+        <div class="evidence-split">
+          <div class="evidence-col evidence-col--establishes">
+            <p class="mono-label">What Evidence Establishes</p>
+            <ul class="evidence-list">
+              <li><strong>Shared Ancient Near Eastern Motif — a comparison, not a proof:</strong> Egyptian creation accounts depict habitable land emerging as primeval waters recede — the primeval mound (benben) rising from Nun is the classic case. The Babylonian epic works differently: Marduk forms sky and earth from Tiamat’s body after combat (Enuma Elish, Tablets IV–V, Dalley edition).</li>
+              <li><strong>Absence of Combat:</strong> Unlike Babylonian <em>Enuma Elish</em> or Ugaritic storm-god myths, where sea-chaos (Tiamat or Yamm) must be slain, Genesis 1:9–10 shows no combat scene: the waters gather on command. (Ps 104:7 pictures the same waters fleeing at a rebuke.)</li>
+              <li><strong>Scribal Taxonomic Lists:</strong> Inventories of plants, trees, and creatures (<em>onomastica</em>) were a standard scribal genre across Egypt and Mesopotamia well before the 6th–5th century BCE — the Egyptian Onomasticon of Amenope and the Mesopotamian lexical lists are the classic examples. Whether the Genesis 1 author drew on them is a hypothesis: Siegfried Herrmann argued the creation account reflects a contemporary “natural science” (<em>Theologische Literaturzeitung</em> 86, 1961), and Wolfram von Soden developed the list idea as <em>Listenwissenschaft</em>, a “science of lists.”</li>
+            </ul>
+          </div>
+
+          <div class="evidence-col evidence-col--limits">
+            <p class="mono-label">What Evidence Cannot Establish</p>
+            <ul class="evidence-list">
+              <li><strong>Exact Date of Composition:</strong> The date of the Priestly material rests on literary and linguistic argument, not on archaeological strata — and scholars disagree. Milgrom and Hurvitz argue for a pre-exilic P; Otto (1999) and Grünwaldt (1999) place P in the post-exilic period. Otto has since argued for a middle position, dating the Priestly scriptures to the first half of the 6th century — the exile itself (HeBAI 15, 2026). The 6th–5th century BCE dating used in this entry is the common scholarly inference, not a settled fact.</li>
+              <li><strong>Physical Prototype of the Lists:</strong> Texts cannot tell us whether the triad of grasses, seed-herbs, and fruit trees reflects a specific Judean orchard or purely literary compression.</li>
+              <li><strong>Single Geographic Referent:</strong> Evidence does not clarify whether <em>yammim</em> (“Seas”) echoes the Mediterranean and Red Sea known to Judeans or serves as a grammatical plural for cosmic totality.</li>
+            </ul>
+          </div>
+        </div>
+        <p>The contrast with the Babylonian epic invites the reading: where Marduk splits the carcass of Tiamat to form the world (Enuma Elish, Tablets IV–V), the waters here are simply material that gathers into an appointed basin on command. By introducing the recurring refrain “according to its kind,” the passage folds nature into the same precise sense of boundary and classification that characterizes Priestly law. Mary Douglas reads the same boundary logic in Leviticus 11, where “clean” means proper to its class (<em>Purity and Danger</em>, 1966) — the kinds of Genesis 1 and the kinds of Leviticus 11 belong to one system of classification.</p>
+      </section>
+
+      <!-- SECTION 05: LANGUAGE UNDER THE LENS -->
+      <section class="entry-section" id="sec-05" aria-labelledby="heading-05">
+        <h2 class="section-heading" id="heading-05"><span class="section-heading-num">05 ·</span> Language Under the Lens — Word of the Week</h2>
+
+        <!-- Interactive Hebrew Word Inspector -->
+        <div class="inspector-box" aria-labelledby="inspector-title">
+          <p class="mono-label" id="inspector-title">Interactive Hebrew Word Inspector · Select a Term</p>
+          <div class="inspector-layout">
+            <div class="word-chips" role="group" aria-label="Hebrew terms from Genesis 1:9–13">
+              <button type="button" class="word-chip is-selected" data-word="yiqqavu" aria-pressed="true">
+                <span class="chip-heb" lang="he">יִקָּווּ</span>
+                <span class="chip-translit">yiqqavu</span>
+              </button>
+              <button type="button" class="word-chip" data-word="hayabashah" aria-pressed="false">
+                <span class="chip-heb" lang="he">הַיַּבָּשָׁה</span>
+                <span class="chip-translit">hayabashah</span>
+              </button>
+              <button type="button" class="word-chip" data-word="yammim" aria-pressed="false">
+                <span class="chip-heb" lang="he">יַמִּים</span>
+                <span class="chip-translit">yammim</span>
+              </button>
+              <button type="button" class="word-chip" data-word="tadshe" aria-pressed="false">
+                <span class="chip-heb" lang="he">תַּדְשֵׁא</span>
+                <span class="chip-translit">tadshe’</span>
+              </button>
+              <button type="button" class="word-chip" data-word="deshe" aria-pressed="false">
+                <span class="chip-heb" lang="he">דֶּשֶׁא</span>
+                <span class="chip-translit">deshe</span>
+              </button>
+              <button type="button" class="word-chip" data-word="esev" aria-pressed="false">
+                <span class="chip-heb" lang="he">עֵשֶׂב</span>
+                <span class="chip-translit">esev</span>
+              </button>
+              <button type="button" class="word-chip" data-word="etzpri" aria-pressed="false">
+                <span class="chip-heb" lang="he">עֵץ פְּרִי</span>
+                <span class="chip-translit">etz pri</span>
+              </button>
+              <button type="button" class="word-chip" data-word="lemino" aria-pressed="false">
+                <span class="chip-heb" lang="he">לְמִינוֹ</span>
+                <span class="chip-translit">lemino</span>
+              </button>
+            </div>
+            <div class="inspector-readout" id="word-readout" aria-live="polite">
+              <div class="readout-header">
+                <span class="readout-heb" id="wi-hebrew" lang="he">יִקָּווּ</span>
+                <span class="sky-label" id="wi-badge">Gen 1:9 · Strong’s H6960</span>
+              </div>
+              <p class="inspector-translit"><span id="wi-translit">yiqqavu</span> — <span id="wi-gloss">“let them be gathered”</span></p>
+              <p class="inspector-parse" id="wi-parse">Niphal imperfect (jussive force), 3rd person masculine plural; root qavah II, “to collect, bind together” (distinct from qavah I, “to wait, hope”).</p>
+              <p class="inspector-note" id="wi-note">In the Niphal, “be gathered” — the waters collect at a word. The verse stages no combat here; the “no struggle” is my reading — Ps 104:7 pictures the same waters fleeing at a rebuke. The same root gives qav (“measuring cord”) and miqveh (“gathering,” v. 10). KJV and OEB both render it “be gathered together.”</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lexical-grid">
+          <article class="lexical-card">
+            <span class="lexical-heb" lang="he">תַּדְשֵׁא הָאָרֶץ</span>
+            <span class="lexical-translit">tadshe’ ha’aretz</span>
+            <h3 class="lexical-gloss">“Let the earth green-forth greenery”</h3>
+            <p class="lexical-note">Hiphil jussive from <em>d-sh-’</em>, paired with its cognate noun <em>deshe</em> — the earth itself is commanded to generate.</p>
+          </article>
+
+          <article class="lexical-card">
+            <span class="lexical-heb" lang="he">לְמִינוֹ</span>
+            <span class="lexical-translit">lemino</span>
+            <h3 class="lexical-gloss">“According to its kind” (my gloss)</h3>
+            <p class="lexical-note">First appearance in Genesis; becomes the structural signature of Days 5–6 — enduring categories, boundary integrity.</p>
+          </article>
+        </div>
+
+        <!-- Passage-Specific Visual/Interactive: Day 3 Progression & Plant Classes -->
+        <div class="botany-lab" aria-labelledby="botany-lab-title">
+          <p class="mono-label" id="botany-lab-title">Day 3 Progression &amp; Plant Classes (“According to Its Kind” — my gloss)</p>
+          <p class="section-intro" style="margin-bottom: var(--space-md);">Step through the four movements of Genesis 1:9–13, then inspect the plant life as three classes — one reading of the list; the Deshe card gives the two-part alternative.</p>
+
+          <div class="stage-controls" role="group" aria-label="Day 3 progression stages">
+            <button type="button" class="stage-btn is-active" data-stage="1" aria-pressed="true">01 · Gather Waters</button>
+            <button type="button" class="stage-btn" data-stage="2" aria-pressed="false">02 · Name Ground</button>
+            <button type="button" class="stage-btn" data-stage="3" aria-pressed="false">03 · Command Earth</button>
+            <button type="button" class="stage-btn" data-stage="4" aria-pressed="false">04 · Seed Continuity</button>
+          </div>
+
+          <div class="botany-subgrid">
+            <div class="observation-well">
+              <svg id="day3-stage-svg" viewBox="0 0 380 180" style="width:100%;height:auto;display:block;" role="img" aria-label="Diagram of Day 3 hydrological separation and botanical emergence">
+                <!-- Horizon Line -->
+                <line x1="16" y1="125" x2="364" y2="125" stroke="var(--outline)" stroke-width="1" stroke-dasharray="4 4" />
+                <!-- Stage Waters -->
+                <rect id="svg-waters" x="16" y="102" width="348" height="58" rx="4" fill="var(--sky-tint)" stroke="var(--tertiary)" stroke-width="1.5" />
+                <!-- Emergent Land -->
+                <path id="svg-land" d="M 90 155 Q 190 95 290 155 Z" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5" opacity="0.25" />
+                <!-- Sprouts -->
+                <g id="svg-sprouts" opacity="0">
+                  <path d="M 145 118 L 145 96 M 139 104 Q 145 90 151 104" fill="none" stroke="var(--data-3)" stroke-width="2" stroke-linecap="round" />
+                  <path d="M 190 112 L 190 78 M 181 88 Q 190 70 199 88" fill="none" stroke="var(--data-3)" stroke-width="2.2" stroke-linecap="round" />
+                  <path d="M 236 118 L 236 86 M 227 96 Q 236 80 245 96" fill="none" stroke="var(--data-3)" stroke-width="2" stroke-linecap="round" />
+                </g>
+                <!-- Seeds / Fruit -->
+                <g id="svg-seeds" opacity="0">
+                  <circle cx="145" cy="92" r="3" fill="var(--primary-bright)" />
+                  <circle cx="190" cy="74" r="4.5" fill="var(--data-4)" stroke="var(--primary-bright)" stroke-width="1" />
+                  <circle cx="236" cy="82" r="3" fill="var(--primary-bright)" />
+                </g>
+                <text id="svg-stage-caption" x="190" y="34" text-anchor="middle" fill="var(--primary-bright)" font-family="JetBrains Mono, monospace" font-size="11">V. 9A · WATERS GATHERED TO ONE PLACE</text>
+              </svg>
+            </div>
+
+            <div class="observation-well" id="stage-readout" aria-live="polite">
+              <p class="sky-label" id="st-verse">Genesis 1:9a · Action 1</p>
+              <h3 class="lexical-gloss" id="st-heading" style="margin-top: var(--space-xs);">Gathering the Lower Waters</h3>
+              <p id="st-body">Before land can emerge, the waters beneath the expanse are drawn into “one place” (<em>el-maqom echad</em>). On this reading, creation works by subtraction and containment: room for life is made by giving water a limit.</p>
+            </div>
+          </div>
+
+          <div class="taxon-tabs" role="group" aria-label="Select Hebrew botanical category">
+            <button type="button" class="taxon-btn is-active" data-taxon="deshe" aria-pressed="true">1 · Deshe (Fresh Greenery)</button>
+            <button type="button" class="taxon-btn" data-taxon="esev" aria-pressed="false">2 · Esev (Herbage)</button>
+            <button type="button" class="taxon-btn" data-taxon="etzpri" aria-pressed="false">3 · Etz Pri (Fruit Trees)</button>
+          </div>
+
+          <div class="taxon-detail-grid" aria-live="polite">
+            <div class="observation-well" style="display:flex;justify-content:center;align-items:center;">
+              <svg id="taxon-svg" viewBox="0 0 180 150" style="width:100%;max-width:190px;height:auto;" role="img" aria-label="Botanical structure diagram">
+                <line x1="20" y1="124" x2="160" y2="124" stroke="var(--outline)" stroke-width="1.5" />
+                <g id="taxon-art">
+                  <path d="M 60 124 Q 55 96 42 84 M 75 124 Q 75 88 78 68 M 92 124 Q 96 90 105 74 M 112 124 Q 120 96 132 88" fill="none" stroke="var(--data-3)" stroke-width="2.5" stroke-linecap="round" />
+                  <path d="M 75 124 Q 72 138 66 144 M 92 124 Q 95 138 102 144" fill="none" stroke="var(--primary)" stroke-width="1.2" opacity="0.7" />
+                </g>
+              </svg>
+            </div>
+            <div class="observation-well">
+              <div class="readout-header">
+                <span class="readout-heb" id="tx-heb" lang="he">דֶּשֶׁא</span>
+                <span class="sky-label" id="tx-ref">Gen 1:11–12 · Category I</span>
+              </div>
+              <p><strong id="tx-name">Deshe — Tender Shoots / General Carpet</strong></p>
+              <p id="tx-desc">In Hebrew prose, <em>deshe</em> denotes young, tender green growth covering open ground (translated “grass” in KJV, “vegetation” in OEB). On the three-class reading, <em>deshe</em> — unlike the next two categories — does not carry the modifier “according to its kind” in verse 12: on my reading, an umbrella term for all plant life, or wild ground-cover without cultivated seed. Rashi already drew the line (Rashi on Genesis 1:11): <em>deshe</em> is the ground’s covering of mixed herbage, while each individual plant is an <em>esev</em>. But three classes is one reading, not the grammar’s verdict: the Hebrew has no “and” between <em>deshe</em> and <em>esev</em>, so it also allows an appositive — “grass, i.e., seed-yielding herb” — the two-part reading OEB follows (“vegetation: plants… and trees”).</p>
+              <p style="color: var(--on-surface-muted); font-size: 0.92rem;" id="tx-day6"><strong>Also appears in:</strong> Psalm 23:2 (“green pastures,” KJV, <em>bin’ot deshe</em>) as the emblem of fertile, watered ground.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 06: READ BETWEEN THE LINES -->
+      <section class="entry-section" id="sec-06" aria-labelledby="heading-06">
+        <h2 class="section-heading" id="heading-06"><span class="section-heading-num">06 ·</span> Read Between the Lines</h2>
+        <div class="tension-cards">
+          <article class="archive-panel">
+            <p class="mono-label">Detail 01 · Creation by Delegation</p>
+            <h3 class="lexical-gloss">The Earth Becomes an Active Agent</h3>
+            <p>On Day 1, light is spoken into existence directly. On Day 2, God constructs the expanse. On Day 3, for the first time, God speaks about a created domain in the third person — <em>“Let the earth put forth…”</em> — and in verse 12, the earth, not God, is the grammatical subject of the verb: <em>“the earth brought forth”</em> (<em>vatotze ha’aretz</em>). On one reading, this is a delegation of agency: creation begins to participate in its own unfolding — as Rashi’s reading of verse 11 suggests, the earth did not do exactly as commanded, and was cursed for it (Genesis Rabbah 5:9).</p>
+          </article>
+
+          <article class="archive-panel">
+            <p class="mono-label">Detail 02 · Double Action, Double Approval</p>
+            <h3 class="lexical-gloss">Two Commands in a Single Day</h3>
+            <p>Day 3 is the first day to hold two separate creative speeches (vv. 9 and 11) and two separate verdicts of <em>ki-tov</em> (“that it was good,” vv. 10 and 12). By contrast, Day 2 received no <em>ki-tov</em> at all — one classic explanation, already in Rashi on Genesis 1:7 (citing Genesis Rabbah 4:10), is that the separation of waters was left unfinished until dry ground cleared the lower waters on Day 3. Rashi adds the reason for the doubling: the first <em>ki-tov</em> answers the completion of Day 2's water-work, the second Day 3's own work (see <a href="genesis-1_003.html">Entry 1_003, Genesis 1:6–8</a>, on Rashi's note to Genesis 1:7).</p>
+          </article>
+        </div>
+
+        <div class="rashi-quote">
+          <p class="sky-label" style="margin-bottom: var(--space-sm);">Classical Jewish Reading · Rashi on Genesis 1:11–12</p>
+          <blockquote>“That the taste of the tree be exactly the same as that of the fruit. It did not, however, do this, but (v. 12) ‘the earth brought forth a tree yielding fruit’ and the tree itself was not a fruit…”</blockquote>
+          <p style="color: var(--on-surface-variant); font-size: 0.94rem;">Medieval commentator Rashi (1040–1105 CE) relays the observation from Genesis Rabbah 5:9: the tiny lexical shift between verse 11 (<em>etz pri</em>, “tree of fruit”) and verse 12 (<em>etz oseh pri</em>, “tree producing fruit”) — the earth did not do exactly as commanded, and was cursed for it when Adam was cursed. It is an early close-reading observation that highlights how seriously classical interpreters tracked even a single added word between command and fulfillment. (Rosenbaum &amp; Silbermann translation, 1929–34, Public Domain.)</p>
+        </div>
+      </section>
+
+      <!-- SECTION 07: ANCIENT TEA -->
+      <section class="entry-section" id="sec-07" aria-labelledby="heading-07">
+        <h2 class="section-heading" id="heading-07"><span class="section-heading-num">07 ·</span> Ancient Tea</h2>
+        <article class="tea-card">
+          <h3 class="tea-title">Plants Before the Sun</h3>
+          <p class="tea-label">Speculative reading — a provocative take. What the text says, what scholars argue, and what I'm speculating are marked as we go.</p>
+          <p>Look closely at the sequence in Gen 1:11–12: seed-bearing plants sprout on <strong>Day 3</strong> — a day <em>before</em> the ‘greater light’ and the stars arrive on <strong>Day 4</strong> (Gen 1:14–16). The traditional reading takes the order at face value: God needs no sun to make plants grow — Basil read the order this way (Hexaemeron 5). That order sparked uneasy workarounds.</p>
+          <p>The text says light was created on Day 1, shining without any sun. One scholarly reading — Meredith Kline’s framework hypothesis — sees Genesis 1 building a habitable house in symmetrical pairs: Days 1–3 carve the domains, Days 4–6 populate them. I’m speculating that vegetation dresses the earth the moment dry land appears, waiting for a sun that won’t punch in until tomorrow. What would change the reading? If plants appeared on Day 6 instead — test the pairing against every day. Does Day 3 stretch it?</p>
+        </article>
+
+        <div class="symmetry-table-wrap">
+          <p class="mono-label" style="margin-bottom: var(--space-sm);">The Priestly Symmetry: Domains (Days 1–3) &amp; Inhabitants (Days 4–6)</p>
+          <table class="symmetry-table">
+            <thead>
+              <tr>
+                <th>Domain Built</th>
+                <th>Corresponding Day</th>
+                <th>Ruler / Inhabitant Placed</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Day 1 · Light &amp; Darkness</strong> (Gen 1:3–5)</td>
+                <td>↔</td>
+                <td><strong>Day 4 · Sun, Moon &amp; Stars</strong> (Gen 1:14–19)</td>
+              </tr>
+              <tr>
+                <td><strong>Day 2 · Sky Expanse &amp; Waters</strong> (Gen 1:6–8)</td>
+                <td>↔</td>
+                <td><strong>Day 5 · Birds &amp; Sea Creatures</strong> (Gen 1:20–23)</td>
+              </tr>
+              <tr class="is-highlighted">
+                <td><strong>Day 3 · Dry Land &amp; Seed Plants</strong> (Gen 1:9–13) · <em>Double ki-tov</em></td>
+                <td>↔</td>
+                <td><strong>Day 6 · Land Animals &amp; Humanity</strong> (Gen 1:24–31) · <em>ki-tov, then “very good”</em></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 08: THE HUMAN CONNECTION -->
+      <section class="entry-section" id="sec-08" aria-labelledby="heading-08">
+        <h2 class="section-heading" id="heading-08"><span class="section-heading-num">08 ·</span> The Human Connection</h2>
+        <div class="reflection-block">
+          The movement from chaotic water to stable ground to fruitful earth mirrors a deep human longing for a world that holds, supports, and provides. The text presents that stability not as an accident of nature, but as the result of distinction and invitation (my reading) — ground firm enough to stand on, and seed resilient enough to return after every winter (my image).
+        </div>
+      </section>
+
+      <!-- SECTION 09: CONSIDER THIS -->
+      <section class="entry-section" id="sec-09" aria-labelledby="heading-09">
+        <h2 class="section-heading" id="heading-09"><span class="section-heading-num">09 ·</span> Consider This</h2>
+        <ol class="questions-list">
+          <li class="question-card">
+            <span class="question-num">Question 01</span>
+            <p class="question-text">Why does the text describe the earth itself bringing forth the plants rather than having God directly manufacture them, as with the sky expanse on Day 2?</p>
+          </li>
+          <li class="question-card">
+            <span class="question-num">Question 02</span>
+            <p class="question-text">What does the repeated emphasis on “according to its kind” (my gloss for <em>lemino</em>) suggest about how this Priestly tradition understood order—and what ambiguities might rigid categories leave behind?</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- SECTION 10: FOLLOW THE EVIDENCE -->
+      <section class="entry-section" id="sec-10" aria-labelledby="heading-10">
+        <h2 class="section-heading" id="heading-10"><span class="section-heading-num">10 ·</span> Follow the Evidence</h2>
+        <ul class="evidence-refs">
+          <li class="evidence-ref-item"><strong><a href="https://www.sefaria.org/Rashi_on_Genesis.1.11" target="_blank" rel="noopener">Sefaria — Rashi on Genesis 1:11</a></strong> — The tree meant to taste like its fruit — and the earth that did not obey, and was cursed for it (Genesis Rabbah 5:9). Rosenbaum &amp; Silbermann translation, 1929–34 (Public Domain).</li>
+          <li class="evidence-ref-item"><strong><a href="https://www.sefaria.org/Rashi_on_Genesis.1.12" target="_blank" rel="noopener">Sefaria — Rashi on Genesis 1:12</a></strong> — Why deshe carries no “according to its kind” — the herbage heard the trees’ command and applied it to itself (Chullin 60a).</li>
+          <li class="evidence-ref-item"><strong><a href="https://www.sefaria.org/Psalms.104.5" target="_blank" rel="noopener">Sefaria — Psalm 104:5–9</a></strong> — Poetic Israelite tradition depicting God setting the earth on its foundations and bounding the waters so they cannot cover the earth again.</li>
+          <li class="evidence-ref-item"><strong><a href="https://www.sefaria.org/Job.38.8" target="_blank" rel="noopener">Sefaria — Job 38:8–11</a></strong> — God’s whirlwind speech: who shut in the sea with doors and fixed its limits.</li>
+          <li class="evidence-ref-item"><strong><a href="https://www.bibleodyssey.org/articles/the-enuma-elish-and-the-bible/" target="_blank" rel="noopener">Bible Odyssey — The Enuma Elish and the Bible</a></strong> — Marduk’s defeat of Tiamat and cosmic ordering (Tablets IV–V); the motifs Genesis 1 shares with the epic — a sea tied to chaos, waters divided by a barrier — with no battle fought.</li>
+          <li class="evidence-ref-item"><strong><a href="https://www.sefaria.org/Psalms.23.2" target="_blank" rel="noopener">Sefaria — Psalm 23:2</a></strong> — deshe again — “green pastures” (KJV, bin’ot deshe), the emblem of fertile, watered ground.</li>
+          <li class="evidence-ref-item"><strong><a href="https://www.bibleodyssey.org/articles/the-first-creation/" target="_blank" rel="noopener">Bible Odyssey — The First Creation</a></strong> — A scholar-written overview of Genesis 1, including Day 3’s dry land and plants.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="archive-footer">
+      <p class="footer-colophon">The Ancient Texts · Genesis · Entry 1_004</p>
+      <nav class="footer-nav" aria-label="Entry Navigation">
+        <a class="footer-ctrl" href="genesis-1_003.html">
+          <span class="footer-ctrl-dir">Previous</span>
+          <span class="footer-ctrl-title">The Expanse Between the Waters</span>
+        </a>
+        <a class="footer-ctrl" href="library.html">
+          <span class="footer-ctrl-dir">Back to Library</span>
+          <span class="footer-ctrl-title">Genesis</span>
+        </a>
+        <a class="footer-ctrl" href="genesis-1_005.html">
+          <span class="footer-ctrl-dir">Next</span>
+          <span class="footer-ctrl-title">Lights in the Expanse</span>
+        </a>
+      </nav>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* 1. Mobile Contents Toggle */
+      const toggleBtn = document.getElementById('contents-toggle');
+      const contentsList = document.getElementById('contents-list');
+      if (toggleBtn && contentsList) {
+        toggleBtn.addEventListener('click', function () {
+          const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+          toggleBtn.setAttribute('aria-expanded', String(!isExpanded));
+          contentsList.classList.toggle('is-collapsed', isExpanded);
+          toggleBtn.textContent = isExpanded ? 'Show List' : 'Hide List';
+        });
+      }
+
+      /* 2. Scroll-Spy Highlighting for Contents Links */
+      const sectionNodes = document.querySelectorAll('.entry-section');
+      const contentsLinks = document.querySelectorAll('.contents-link');
+      if (sectionNodes.length && contentsLinks.length && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              const targetHref = `#${entry.target.id}`;
+              contentsLinks.forEach(function (link) {
+                link.classList.toggle('is-active', link.getAttribute('href') === targetHref);
+              });
+            }
+          });
+        }, { rootMargin: '-20% 0px -65% 0px', threshold: 0 });
+
+        sectionNodes.forEach(function (sec) {
+          observer.observe(sec);
+        });
+      }
+
+      /* 3. Hebrew Word Inspector */
+      const INSPECTOR_WORDS = {
+        yiqqavu: {
+          hebrew: `יִקָּווּ`,
+          translit: `yiqqavu`,
+          gloss: `“let them be gathered”`,
+          badge: `Gen 1:9 · Strong’s H6960`,
+          parse: `Niphal imperfect (jussive force), 3rd person masculine plural; root qavah II, “to collect, bind together” (distinct from qavah I, “to wait, hope”).`,
+          note: `In the Niphal, “be gathered” — the waters collect at a word. The verse stages no combat here; the “no struggle” is my reading — Ps 104:7 pictures the same waters fleeing at a rebuke. The same root gives qav (“measuring cord”) and miqveh (“gathering,” v. 10). KJV and OEB both render it “be gathered together.”`
+        },
+        hayabashah: {
+          hebrew: `הַיַּבָּשָׁה`,
+          translit: `hayabashah`,
+          gloss: `“the dry land”`,
+          badge: `Gen 1:9–10 · Strong’s H3004`,
+          parse: `Definite article + feminine noun; from the root y-b-sh, “to be dry.”`,
+          note: `“The dry thing” — ground emerging out of inundation, before it receives its formal name eretz (“earth”) in v. 10. KJV “the dry land”; OEB “the dry ground.”`
+        },
+        yammim: {
+          hebrew: `יַמִּים`,
+          translit: `yammim`,
+          gloss: `“seas”`,
+          badge: `Gen 1:10 · Strong’s H3220`,
+          parse: `Masculine plural noun; singular yam, “sea.”`,
+          note: `In Ugaritic myth, Yamm is a divine rival sea-god. Here the plural yammim most naturally means “seas”; whether it names real seas or a grammatical plural for cosmic totality is debated. Not a god, in either case.`
+        },
+        tadshe: {
+          hebrew: `תַּדְשֵׁא`,
+          translit: `tadshe’`,
+          gloss: `“let it green-forth”`,
+          badge: `Gen 1:11 · Strong’s H1876`,
+          parse: `Hiphil jussive, 3rd person feminine singular; root dasha, “to sprout, grow green.”`,
+          note: `A rare verb, found only here and in Joel 2:22. Spoken of ha’aretz (“the earth”) in the third person, it charges the land itself with generating plant life. KJV “bring forth”; OEB “put forth.”`
+        },
+        deshe: {
+          hebrew: `דֶּשֶׁא`,
+          translit: `deshe`,
+          gloss: `“fresh green growth”`,
+          badge: `Gen 1:11–12 · Strong’s H1877`,
+          parse: `Masculine collective noun; root dasha, “fresh grass, green herb.”`,
+          note: `The cognate object of tadshe’ — verb and noun share one root, which is why the entry’s Alternate Literal Rendering reads “green-forth greenery.” Rashi reads deshe as the ground’s covering of mixed herbage, distinct from any single esev. KJV “grass”; OEB “vegetation.”`
+        },
+        esev: {
+          hebrew: `עֵשֶׂב`,
+          translit: `esev`,
+          gloss: `“herbage”`,
+          badge: `Gen 1:11–12 · Strong’s H6212`,
+          parse: `Masculine noun; with the Hiphil participle mazria, “seeding seed.”`,
+          note: `Herb, plant — green growth generally; with mazria zera, “seeding seed.” Psalm 104:14 uses esev for plants grown for human labor. KJV “herb yielding seed”; OEB “seed-bearing plants” (v. 12).`
+        },
+        etzpri: {
+          hebrew: `עֵץ פְּרִי`,
+          translit: `etz pri`,
+          gloss: `“fruit tree”`,
+          badge: `Gen 1:11–12 · Strong’s H6086 + H6529`,
+          parse: `Construct phrase: etz, “tree,” + peri, “fruit.”`,
+          note: `Fruit tree — a tree whose fruit carries its seed inside. KJV “fruit tree”; OEB “trees that bear fruits.”`
+        },
+        lemino: {
+          hebrew: `לְמִינוֹ`,
+          translit: `lemino`,
+          gloss: `“according to its kind” (my gloss)`,
+          badge: `Gen 1:11–12 · Strong’s H4327`,
+          parse: `Preposition le + noun min, “kind,” + 3rd person masculine singular suffix.`,
+          note: `First appearance in Genesis; the word becomes the structural signature of Days 5–6. On my reading, Priestly taxonomy in one word: vegetation reproduces inside stable, recognizable boundaries, not as undifferentiated chaos. KJV “after his kind”; OEB renders the idea as “their own kind of seed” (v. 11).`
+        }
+      };
+
+      const wordChips = document.querySelectorAll('.word-chip');
+      const wiHeb = document.getElementById('wi-hebrew');
+      const wiBadge = document.getElementById('wi-badge');
+      const wiTranslit = document.getElementById('wi-translit');
+      const wiGloss = document.getElementById('wi-gloss');
+      const wiParse = document.getElementById('wi-parse');
+      const wiNote = document.getElementById('wi-note');
+
+      wordChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          const key = chip.getAttribute('data-word');
+          const data = INSPECTOR_WORDS[key];
+          if (!data) return;
+
+          wordChips.forEach(function (c) {
+            const active = c === chip;
+            c.classList.toggle('is-selected', active);
+            c.setAttribute('aria-pressed', String(active));
+          });
+
+          if (wiHeb) wiHeb.textContent = data.hebrew;
+          if (wiBadge) wiBadge.textContent = data.badge;
+          if (wiTranslit) wiTranslit.textContent = data.translit;
+          if (wiGloss) wiGloss.textContent = data.gloss;
+          if (wiParse) wiParse.textContent = data.parse;
+          if (wiNote) wiNote.textContent = data.note;
+        });
+      });
+
+      /* 4. Syntax & Agency Comparison Toggle */
+      const syntaxModels = {
+        english: {
+          summary: `English translations smooth the Day 3 verbs into familiar commands (“let the earth bring forth”), making verses 9 and 11 sound nearly identical to earlier days.`,
+          clauses: [
+            { label: `v. 9 · Waters`, text: `KJV “Let the waters under the heaven be gathered together unto one place” / OEB “Let the waters under the sky be gathered together” — reads like another impersonal cosmic fiat.` },
+            { label: `v. 11 · Command to Earth`, text: `KJV “Let the earth bring forth grass” / OEB “Let the earth put forth vegetation” — appears, on one reading, as a poetic way of saying God creates plants.` },
+            { label: `v. 12 · Execution`, text: `KJV “And the earth brought forth grass” / OEB “The earth sprouted vegetation” — parallels “and it was so” from earlier days.` }
+          ]
+        },
+        hebrew: {
+          summary: `In Hebrew, verse 11 marks a dramatic grammatical pivot: God stops commanding elements into existence from nothing and instead commands a created realm—the earth—to become co-productive.`,
+          clauses: [
+            { label: `v. 9 · Niphal Jussive (yiqqavu)`, text: `Reflexive-passive command to the waters: they collect into bounded lines so land already beneath can surface (vetera’eh).` },
+            { label: `v. 11 · Hiphil Jussive (tadshe’)`, text: `Grammatical subject is ha’aretz (“the earth”). Paired with its cognate noun deshe, the verb charges the soil itself with botanical agency.` },
+            { label: `v. 12 · Active Fulfillment (vatotze)`, text: `The earth actively “causes to go out” (Hiphil imperfect) the plants—making Day 3 the prototype for Day 6’s command to bring forth animals (v. 24).` }
+          ]
+        }
+      };
+
+      const modeBtns = document.querySelectorAll('.mode-btn');
+      const syntaxSummary = document.getElementById('syntax-summary');
+      const syntaxRows = document.getElementById('syntax-rows');
+
+      modeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const modeKey = btn.getAttribute('data-syntax');
+          const model = syntaxModels[modeKey];
+          if (!model || !syntaxSummary || !syntaxRows) return;
+
+          modeBtns.forEach(function (b) {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-pressed', String(active));
+          });
+
+          syntaxSummary.textContent = model.summary;
+          syntaxRows.innerHTML = '';
+          model.clauses.forEach(function (c) {
+            const div = document.createElement('div');
+            div.className = 'syntax-clause';
+            const lbl = document.createElement('div');
+            lbl.className = 'meta-cell-label';
+            lbl.textContent = c.label;
+            const val = document.createElement('div');
+            val.className = 'meta-cell-val';
+            val.textContent = c.text;
+            div.appendChild(lbl);
+            div.appendChild(val);
+            syntaxRows.appendChild(div);
+          });
+        });
+      });
+
+      /* 5. Cosmology Schematic Zone Selector */
+      const cosmoData = {
+        land: {
+          tag: `Day 3a · Emergent Stage`,
+          title: `Dry Land (Hayabashah → Eretz)`,
+          text: `The passage implies the lower waters covered everything until Day 3: when the waters pull back to “one place,” dry surface appears for the first time—and receives the name Eretz (“Earth”).`,
+          sub: `Where winter rains could turn a dry wadi into a sudden torrent, naming dry land may signal security and divine boundary-keeping.`
+        },
+        seas: {
+          tag: `Day 3a · Bounded Basin`,
+          title: `Gathered Seas (Miqveh → Yammim)`,
+          text: `The lower waters are not annihilated; they are collected into a designated reservoir and named Yammim (“Seas”). On my reading, this bounded reservoir is the tehom basin — the deep of Gen 1:2, now given a place. Even chaos waters remain part of the ordered cosmos once bounded.`,
+          sub: `Bounded water stays inside the ordered cosmos — given a place, not destroyed.`
+        },
+        flora: {
+          tag: `Day 3b · Mediated Life`,
+          title: `Botanical Cover (Deshe, Esev, Etz Pri)`,
+          text: `Once dry land is secure, it is immediately clothed with vegetation—fed by Day 1’s light (ambient light, on my reading) before the sun arrives on Day 4.`,
+          sub: `Plants are bound to soil rather than sky: in Priestly logic, dressing the land completes the third cosmic room.`
+        },
+        raqia: {
+          tag: `Day 2 · Vault Overhead`,
+          title: `Raqia’ (Sky / Expanse)`,
+          text: `The beaten-out expanse formed on Day 2 holds back the upper waters, creating the breathable air chamber above Day 3’s dry ground and seas.`,
+          sub: `The expanse holds back the upper waters, opening the air chamber above Day 3’s dry ground and seas.`
+        },
+        'upper-waters': {
+          tag: `Day 2 · Cosmic Reservoir`,
+          title: `Waters Above the Expanse`,
+          text: `Stored above the Raqia’ expanse, these upper waters remain the ancient source of rain when cosmic windows open—distinct from the lower Yammim gathered on Day 3.`,
+          sub: `Together, upper waters and lower seas frame the fragile habitable pocket of dry earth in between.`
+        }
+      };
+
+      const zoneBtns = document.querySelectorAll('.zone-btn');
+      const zoneTriggers = document.querySelectorAll('.zone-trigger');
+      const cosmoTag = document.getElementById('cosmo-tag');
+      const cosmoTitle = document.getElementById('cosmo-title');
+      const cosmoText = document.getElementById('cosmo-text');
+      const cosmoSub = document.getElementById('cosmo-sub');
+
+      function selectCosmosZone(zoneKey) {
+        const item = cosmoData[zoneKey];
+        if (!item) return;
+
+        zoneBtns.forEach(function (b) {
+          b.classList.toggle('is-active', b.getAttribute('data-zone') === zoneKey);
+        });
+
+        zoneTriggers.forEach(function (g) {
+          g.style.opacity = g.getAttribute('data-zone') === zoneKey ? '1' : '0.58';
+        });
+
+        if (cosmoTag) cosmoTag.textContent = item.tag;
+        if (cosmoTitle) cosmoTitle.textContent = item.title;
+        if (cosmoText) cosmoText.textContent = item.text;
+        if (cosmoSub) cosmoSub.textContent = item.sub;
+      }
+
+      zoneBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectCosmosZone(btn.getAttribute('data-zone'));
+        });
+      });
+
+      zoneTriggers.forEach(function (g) {
+        g.addEventListener('click', function () {
+          selectCosmosZone(g.getAttribute('data-zone'));
+        });
+        g.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter' || ev.key === ' ') {
+            ev.preventDefault();
+            selectCosmosZone(g.getAttribute('data-zone'));
+          }
+        });
+      });
+
+      /* 6. Day 3 Progression Sequencer */
+      const stageData = {
+        '1': {
+          verse: `Genesis 1:9a · Action 1`,
+          heading: `Gathering the Lower Waters`,
+          body: `Before land can emerge, the waters beneath the expanse are drawn into “one place” (el-maqom echad). On this reading, creation works by subtraction and containment: room for life is made by giving water a limit.`,
+          caption: `V. 9A · WATERS GATHERED TO ONE PLACE`,
+          landOpacity: '0.25',
+          sproutOpacity: '0',
+          seedOpacity: '0'
+        },
+        '2': {
+          verse: `Genesis 1:9b–10 · Action 2`,
+          heading: `Dry Ground Surfaces & Receives a Name`,
+          body: `As the waters gather into bounded Seas (yammim), dry land (hayabashah) appears and is named Eretz (“Earth”). God then pronounces the first verdict of Day 3: “it was good.”`,
+          caption: `V. 10 · ERETZ (EARTH) & YAMMIM (SEAS) NAMED`,
+          landOpacity: '1',
+          sproutOpacity: '0',
+          seedOpacity: '0'
+        },
+        '3': {
+          verse: `Genesis 1:11 · Action 3`,
+          heading: `The Earth Receives an Active Command`,
+          body: `For the first time, God speaks of a created element in the third person: “Let the earth put forth vegetation” (tadshe’ ha’aretz deshe).`,
+          caption: `V. 11–12A · EARTH SPROUTS VEGETATION`,
+          landOpacity: '1',
+          sproutOpacity: '1',
+          seedOpacity: '0'
+        },
+        '4': {
+          verse: `Genesis 1:11b–13 · Action 4`,
+          heading: `Seed-Bearing Kinds & Second Approval`,
+          body: `Plants carry their own reproductive blueprints—exposed seeds in herbs, encased seeds inside fruit—ordered “according to its kind” (lemino). A second “good” seals Day 3.`,
+          caption: `V. 12B–13 · SELF-SEEDING KINDS (LEMINO)`,
+          landOpacity: '1',
+          sproutOpacity: '1',
+          seedOpacity: '1'
+        }
+      };
+
+      const stageBtns = document.querySelectorAll('.stage-btn');
+      const stVerse = document.getElementById('st-verse');
+      const stHeading = document.getElementById('st-heading');
+      const stBody = document.getElementById('st-body');
+      const svgLand = document.getElementById('svg-land');
+      const svgSprouts = document.getElementById('svg-sprouts');
+      const svgSeeds = document.getElementById('svg-seeds');
+      const svgCaption = document.getElementById('svg-stage-caption');
+
+      stageBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const stKey = btn.getAttribute('data-stage');
+          const st = stageData[stKey];
+          if (!st) return;
+
+          stageBtns.forEach(function (b) {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-pressed', String(active));
+          });
+
+          if (stVerse) stVerse.textContent = st.verse;
+          if (stHeading) stHeading.textContent = st.heading;
+          if (stBody) stBody.textContent = st.body;
+          if (svgLand) svgLand.setAttribute('opacity', st.landOpacity);
+          if (svgSprouts) svgSprouts.setAttribute('opacity', st.sproutOpacity);
+          if (svgSeeds) svgSeeds.setAttribute('opacity', st.seedOpacity);
+          if (svgCaption) svgCaption.textContent = st.caption;
+        });
+      });
+
+      /* 7. Plant Classes Explorer */
+      const taxonData = {
+        deshe: {
+          heb: `דֶּשֶׁא`,
+          ref: `Gen 1:11–12 · Category I`,
+          name: `Deshe — Tender Shoots / General Carpet`,
+          desc: `Young, tender green growth covering open ground (“grass” in KJV, “vegetation” in OEB). On the three-class reading, deshe — unlike the next two categories — carries no “according to its kind” in verse 12: on my reading, an umbrella term, or wild ground-cover. Rashi already drew the line (Rashi on Genesis 1:11): deshe is the ground’s covering of mixed herbage, while each individual plant is an esev. But three classes is one reading: the Hebrew has no “and” between deshe and esev, so it also allows an appositive — “grass, i.e., seed-yielding herb” — the two-part reading OEB follows.`,
+          day6: `Also appears in: Psalm 23:2 (“green pastures,” KJV, bin’ot deshe) as the emblem of fertile, watered ground.`,
+          art: `<path d="M 60 124 Q 55 96 42 84 M 75 124 Q 75 88 78 68 M 92 124 Q 96 90 105 74 M 112 124 Q 120 96 132 88" fill="none" stroke="var(--data-3)" stroke-width="2.5" stroke-linecap="round" /><path d="M 75 124 Q 72 138 66 144 M 92 124 Q 95 138 102 144" fill="none" stroke="var(--primary)" stroke-width="1.2" opacity="0.7" />`
+        },
+        esev: {
+          heb: `עֵשֶׂב מַזְרִיעַ זֶרַע`,
+          ref: `Gen 1:11–12 · Category II`,
+          name: `Esev Mazria Zera — Seed-Bearing Herbs`,
+          desc: `Herb or plant (esev), its seed forming openly — “seeding seed” (mazria zera). Marked “according to its kind” (leminehu).`,
+          day6: `Day 6 Connection (Gen 1:29–30): Explicitly assigned as food for humanity and later paired with green herbage (yereq esev) for all land animals.`,
+          art: `<path d="M 90 124 L 90 48 M 90 96 L 68 76 M 90 84 L 112 64" fill="none" stroke="var(--data-3)" stroke-width="2.5" stroke-linecap="round" /><circle cx="90" cy="44" r="4" fill="var(--primary-bright)" /><circle cx="84" cy="54" r="3" fill="var(--primary-bright)" /><circle cx="96" cy="54" r="3" fill="var(--primary-bright)" /><circle cx="66" cy="74" r="3" fill="var(--primary-bright)" /><circle cx="114" cy="62" r="3" fill="var(--primary-bright)" />`
+        },
+        etzpri: {
+          heb: `עֵץ פְּרִי`,
+          ref: `Gen 1:11–12 · Category III`,
+          name: `Etz Pri — Fruit Trees Whose Seed Is Inside`,
+          desc: `A tree whose seed sits encased inside its fruit (“whose seed is in itself,” asher zar’o vo). On my reading, a tree that takes years of rooted cultivation is the mark of settled life on stable land.`,
+          day6: `Day 6 Connection (Gen 1:29): Together with seed-bearing plants, fruit trees form the complete human vegetarian diet envisioned at the close of creation week.`,
+          art: `<path d="M 90 124 L 90 68 M 90 84 L 68 62 M 90 78 L 114 58" fill="none" stroke="var(--primary)" stroke-width="4" stroke-linecap="round" /><circle cx="90" cy="48" r="24" fill="var(--sage-tint)" stroke="var(--data-3)" stroke-width="2" /><circle cx="76" cy="48" r="6" fill="var(--data-4)" /><circle cx="104" cy="44" r="6" fill="var(--data-4)" /><circle cx="90" cy="34" r="5" fill="var(--data-4)" /><circle cx="76" cy="48" r="1.8" fill="var(--on-surface)" /><circle cx="104" cy="44" r="1.8" fill="var(--on-surface)" />`
+        }
+      };
+
+      const taxonBtns = document.querySelectorAll('.taxon-btn');
+      const txHeb = document.getElementById('tx-heb');
+      const txRef = document.getElementById('tx-ref');
+      const txName = document.getElementById('tx-name');
+      const txDesc = document.getElementById('tx-desc');
+      const txDay6 = document.getElementById('tx-day6');
+      const taxonArt = document.getElementById('taxon-art');
+
+      taxonBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const key = btn.getAttribute('data-taxon');
+          const item = taxonData[key];
+          if (!item) return;
+
+          taxonBtns.forEach(function (b) {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-pressed', String(active));
+          });
+
+          if (txHeb) txHeb.textContent = item.heb;
+          if (txRef) txRef.textContent = item.ref;
+          if (txName) txName.textContent = item.name;
+          if (txDesc) txDesc.textContent = item.desc;
+          if (txDay6) txDay6.textContent = item.day6;
+          if (taxonArt) taxonArt.innerHTML = item.art;
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
