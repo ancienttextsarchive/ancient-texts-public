@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>Sources · Entry S_001 · The King James Version | The Ancient Texts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Frank+Ruhl+Libre:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Lato:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* 1. Nocturne adapted to The Ancient Texts palette */
+      --background: #171717;
+      --surface-container-low: #1e1d1b;
+      --surface-container: #292725;
+      --surface-container-high: #34312e;
+
+      --on-surface: #F4F0E8;
+      --on-surface-variant: #D8CCB6;
+
+      --outline: #6B583B;
+      --outline-variant: #3B3630;
+
+      --primary: #B08A50;
+      --on-primary: #171717;
+      --primary-container: #2B241A;
+      --on-primary-container: #F4F0E8;
+      --secondary: #8C7B63;
+      --tertiary: #C9A975;
+      --error: #E07A7A;
+      --on-error: #1A0A0A;
+
+      /* Data & diagram series */
+      --data-1: #B08A50;
+      --data-2: #D8CCB6;
+      --data-3: #74B48B;
+      --data-4: #C9A975;
+      --data-context: #595249;
+
+      /* Typography */
+      --font-headline: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+      --font-hebrew: 'Frank Ruhl Libre', 'SBL Hebrew', Georgia, serif;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(244, 240, 232, 0.06);
+      --brass-glow: radial-gradient(circle at 50% 0%, rgba(176, 138, 80, 0.12), transparent 62%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.08em;
+      --brass-tint: color-mix(in srgb, var(--primary) 15%, transparent);
+      --stone-tint: color-mix(in srgb, var(--on-surface-variant) 10%, transparent);
+      --mint-tint: color-mix(in srgb, var(--data-3) 14%, transparent);
+
+      /* 3. Shared design foundation tokens */
+      --positive: #74B48B;
+      --warning: #D4A15A;
+      --focus: #B08A50;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.35rem, 1.5rem + 3.2vw, 3.6rem);
+      --headline-size: clamp(1.65rem, 1.25rem + 1.4vw, 2.25rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.02rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Skip Link */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: var(--space-sm);
+      z-index: 100;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-decoration: none;
+      border-radius: var(--rounded);
+    }
+
+    .skip-link:focus {
+      left: var(--space-md);
+      outline: 2px solid var(--on-surface);
+      outline-offset: 2px;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Page Container */
+    .archive-shell {
+      max-width: 52rem;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+    }
+
+    /* Locked Centered Masthead */
+    .archive-masthead {
+      position: static !important;
+      text-align: center;
+      padding: var(--space-xl) var(--space-md) var(--space-xl);
+      border-bottom: var(--hairline-strong);
+      background-image: var(--brass-glow);
+      margin-bottom: var(--space-xl);
+    }
+
+    .series-kicker {
+      margin: 0 0 var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .path-line {
+      margin: 0 0 var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+    }
+
+    .lesson-title {
+      margin: 0 auto var(--space-md);
+      max-width: 18ch;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+    }
+
+    .lesson-lede {
+      margin: 0 auto;
+      max-width: 56ch;
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: clamp(1.18rem, 1.05rem + 0.45vw, 1.38rem);
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+    }
+
+    /* In This Entry - Vertical Contents List */
+    .contents-block {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-2xl);
+    }
+
+    .contents-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+
+    .contents-heading {
+      margin: 0;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .contents-toggle {
+      display: none;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background: transparent;
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+    }
+
+    .contents-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-xs) var(--space-lg);
+    }
+
+    .contents-link {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      font-size: 0.96rem;
+      line-height: 1.4;
+      border-left: 2px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .contents-link:hover {
+      color: var(--on-surface);
+      background: var(--surface-container);
+    }
+
+    .contents-link.is-active {
+      color: var(--on-surface);
+      border-left-color: var(--primary);
+      background: var(--brass-tint);
+    }
+
+    .contents-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    /* Sections */
+    .entry-section {
+      padding-top: var(--space-xl);
+      margin-bottom: var(--space-2xl);
+      border-top: var(--hairline);
+    }
+
+    .entry-section:first-of-type {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .section-header {
+      margin-bottom: var(--space-lg);
+    }
+
+    .section-num {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+    }
+
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 68ch;
+      color: var(--on-surface);
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Panels & Surfaces */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    /* Section 01: The Reading */
+    .reading-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+
+    .reading-ref {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .toggle-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-xs);
+    }
+
+    .toggle-btn {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border: none;
+      border-radius: var(--rounded);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .toggle-btn:hover {
+      color: var(--on-surface);
+    }
+
+    .toggle-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 500;
+    }
+
+    .hebrew-block {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+
+    .script-label {
+      display: inline-block;
+      margin-bottom: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .hebrew-verse-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .hebrew-line {
+      margin: 0;
+      max-width: none;
+      direction: rtl;
+      text-align: right;
+      font-family: var(--font-hebrew);
+      font-size: clamp(1.38rem, 1.2rem + 0.6vw, 1.65rem);
+      line-height: 1.9;
+      color: var(--on-surface);
+    }
+
+    .verse-tag {
+      display: inline-block;
+      margin-left: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      direction: ltr;
+    }
+
+    .hebrew-hl {
+      color: var(--tertiary);
+      border-bottom: 1px dotted var(--outline);
+      padding-bottom: 2px;
+    }
+
+    .translit-block {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+
+    .translit-text {
+      margin: 0;
+      max-width: none;
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.14rem;
+      line-height: 1.7;
+      color: var(--on-surface-variant);
+    }
+
+    .translations-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .translation-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .translation-card p {
+      font-size: 0.98rem;
+      line-height: 1.68;
+      color: var(--on-surface);
+    }
+
+    .syntax-callout {
+      background: var(--primary-container);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+
+    .syntax-callout[hidden] {
+      display: none;
+    }
+
+    .syntax-list {
+      margin: var(--space-sm) 0 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .syntax-list li {
+      color: var(--on-surface);
+      line-height: 1.55;
+    }
+
+    .syntax-alt-line {
+      font-family: var(--font-headline);
+      font-size: 1.18rem;
+      color: var(--on-surface);
+      margin-bottom: var(--space-sm);
+      padding-left: var(--space-md);
+      border-left: 2px solid var(--primary);
+    }
+
+    /* Section 02: Origins at a Glance */
+    .origins-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .origin-cell {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .origin-key {
+      display: block;
+      margin-bottom: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .origin-val {
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+    }
+
+    /* Section 03: Set the Scene + Provision Matrix Explorer */
+    .scene-intro {
+      margin-bottom: var(--space-lg);
+    }
+
+    .matrix-explorer {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      container-type: inline-size;
+    }
+
+    .matrix-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .matrix-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .matrix-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .matrix-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .matrix-btn:hover {
+      color: var(--on-surface);
+      border-color: var(--primary);
+    }
+
+    .matrix-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .matrix-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    @container (min-width: 620px) {
+      .matrix-layout {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+    }
+
+    .matrix-svg-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+
+    .provision-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .zone-node {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+
+    .zone-node:focus-visible {
+      outline: 2px solid var(--focus);
+    }
+
+    .matrix-readout {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      min-height: 15rem;
+    }
+
+    .readout-kicker {
+      display: block;
+      margin-bottom: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .readout-heading {
+      margin: 0 0 var(--space-sm);
+      font-family: var(--font-headline);
+      font-size: 1.45rem;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .readout-grant {
+      margin: 0 0 var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--brass-tint);
+      border-left: 2px solid var(--primary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+
+    .readout-body {
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 1.62;
+      color: var(--on-surface-variant);
+    }
+
+    /* Section 04: The Historical Record */
+    .evidence-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .evidence-col {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .evidence-col-title {
+      margin: 0 0 var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--tertiary);
+    }
+
+    .evidence-col p {
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: var(--on-surface);
+    }
+
+    /* Section 05: Language Under the Lens - Hebrew Word Inspector */
+    .inspector-shell {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+
+    .inspector-label {
+      display: block;
+      margin-bottom: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .word-chip {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .word-chip:hover {
+      border-color: var(--primary);
+      background: var(--surface-container-high);
+    }
+
+    .word-chip[aria-pressed="true"] {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .chip-he {
+      font-family: var(--font-hebrew);
+      font-size: 1.25rem;
+      line-height: 1.25;
+      direction: rtl;
+    }
+
+    .chip-tr {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      letter-spacing: 0.03em;
+      opacity: 0.9;
+    }
+
+    .inspector-readout {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .inspector-title {
+      margin: 0 0 var(--space-sm);
+      font-family: var(--font-headline);
+      font-size: clamp(1.35rem, 1.15rem + 0.6vw, 1.65rem);
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .inspector-title .he-inline {
+      font-family: var(--font-hebrew);
+      font-size: 1.45rem;
+      color: var(--tertiary);
+      margin-right: var(--space-xs);
+    }
+
+    .inspector-badge {
+      display: inline-block;
+      margin-bottom: var(--space-md);
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--brass-tint);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+
+    .inspector-parse {
+      margin: 0 0 var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-left: 2px solid var(--primary);
+      font-size: 0.96rem;
+      color: var(--on-surface);
+    }
+
+    .inspector-desc {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--on-surface-variant);
+    }
+
+    .wotw-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .wotw-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .wotw-card h3 {
+      margin: 0 0 var(--space-sm);
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--tertiary);
+    }
+
+    .wotw-card p {
+      font-size: 0.97rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Section 06: Read Between the Lines + Day Cadence Explorer */
+    .cadence-panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin: var(--space-lg) 0;
+    }
+
+    .cadence-strip {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .day-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 64px;
+      padding: var(--space-sm) var(--space-xs);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      text-align: center;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .day-pill:hover {
+      border-color: var(--primary);
+      color: var(--on-surface);
+    }
+
+    .day-pill[aria-pressed="true"] {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-surface);
+    }
+
+    .day-pill-num {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .day-pill-mark {
+      font-family: var(--font-headline);
+      font-size: 1rem;
+      margin-top: 2px;
+    }
+
+    .cadence-note {
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      font-size: 0.96rem;
+      color: var(--on-surface-variant);
+    }
+
+    .commentary-note {
+      border-left: 2px solid var(--outline);
+      padding-left: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+
+    /* Section 07: Ancient Tea */
+    .tea-panel {
+      background: var(--primary-container);
+      border: 1px solid var(--outline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+    }
+
+    .tea-disclaimer {
+      margin: 0 0 var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      line-height: 1.5;
+      color: var(--tertiary);
+    }
+
+    .tea-body {
+      font-size: 1.05rem;
+      line-height: 1.72;
+      color: var(--on-surface);
+    }
+
+    /* Section 09: Consider This */
+    .questions-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .question-item {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: var(--space-md);
+      align-items: baseline;
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .question-index {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+
+    .question-text {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: clamp(1.22rem, 1.1rem + 0.35vw, 1.38rem);
+      line-height: 1.45;
+      color: var(--on-surface);
+    }
+
+    /* Section 10: Follow the Evidence */
+    .sources-grid {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .source-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .source-type {
+      display: block;
+      margin-bottom: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .source-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .source-list li {
+      color: var(--on-surface-variant);
+      font-size: 0.96rem;
+      line-height: 1.55;
+    }
+
+    /* Locked Footer */
+    .archive-footer {
+      margin-top: var(--space-3xl);
+      padding-top: var(--space-xl);
+      border-top: var(--hairline-strong);
+      text-align: center;
+    }
+
+    .footer-colophon {
+      margin: 0 auto var(--space-lg);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .footer-nav {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .footer-ctrl {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 68px;
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      text-decoration: none;
+      color: var(--on-surface);
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .footer-ctrl:hover {
+      border-color: var(--primary);
+      background: var(--surface-container-high);
+    }
+
+    .footer-ctrl--muted {
+      opacity: 0.72;
+    }
+
+    .footer-ctrl-dir {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .footer-ctrl-title {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+
+    /* Mobile Responsiveness */
+    @media (max-width: 640px) {
+      .archive-shell {
+        padding: var(--space-md) var(--space-md) var(--space-xl);
+      }
+
+      .archive-masthead {
+        padding: var(--space-lg) var(--space-sm);
+      }
+
+      .contents-toggle {
+        display: inline-flex;
+      }
+
+      .contents-list {
+        grid-template-columns: 1fr;
+      }
+
+      .contents-list.is-collapsed {
+        display: none;
+      }
+
+      .translations-grid,
+      .evidence-split,
+      .footer-nav {
+        grid-template-columns: 1fr;
+      }
+
+      .cadence-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  
+    /* S_001 addition: linked source rows (the model has no linked source list) */
+    .source-list a {
+      color: var(--tertiary);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .source-list a:hover {
+      color: var(--on-surface);
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to entry content</a>
+
+  <div class="archive-shell">
+    <header class="archive-masthead">
+      <p class="series-kicker">The Ancient Texts</p>
+      <p class="path-line">Sources · Entry S_001</p>
+      <h1 class="lesson-title">The King James Version</h1>
+      <p class="lesson-lede">An exploration of the Bible the tradition has heard for four centuries: how it was made, what it changed, and where its wording still shapes the reading.</p>
+    </header>
+
+    <div class="panel" aria-label="Composition and reception">
+      <p><span class="script-label">Composition tag</span> 1604 to 1611. Commissioned at the Hampton Court Conference, translated by six companies at Westminster, Oxford, and Cambridge, published in London in 1611.</p>
+      <p><span class="script-label">Reception tag</span> The standard English Bible for three centuries, still the tradition’s text. Most KJV Bibles print a text descended from the 1769 Oxford edition.</p>
+    </div>
+
+    <nav class="contents-block" aria-label="In This Entry">
+      <div class="contents-header">
+        <h2 class="contents-heading">In This Entry</h2>
+        <button
+          type="button"
+          class="contents-toggle"
+          id="contents-toggle-btn"
+          aria-expanded="true"
+          aria-controls="contents-nav-list"
+          onclick="toggleMobileContents()">
+          Hide List
+        </button>
+      </div>
+      <ol class="contents-list" id="contents-nav-list">
+        <li><a class="contents-link is-active" href="#section-01"><span class="contents-num">01</span><span>The Source at a Glance</span></a></li>
+        <li><a class="contents-link" href="#section-02"><span class="contents-num">02</span><span>Archival Summary</span></a></li>
+        <li><a class="contents-link" href="#section-03"><span class="contents-num">03</span><span>A Bible for a Divided Church</span></a></li>
+        <li><a class="contents-link" href="#section-04"><span class="contents-num">04</span><span>Text, History, and the Limits of Evidence</span></a></li>
+        <li><a class="contents-link" href="#section-05"><span class="contents-num">05</span><span>Word Inspector</span></a></li>
+        <li><a class="contents-link" href="#section-06"><span class="contents-num">06</span><span>Why the Project Uses It</span></a></li>
+        <li><a class="contents-link" href="#section-07"><span class="contents-num">07</span><span>What It Changes in the Reading</span></a></li>
+        <li><a class="contents-link" href="#section-08"><span class="contents-num">08</span><span>What It Settles and What It Does Not</span></a></li>
+        <li><a class="contents-link" href="#section-09"><span class="contents-num">09</span><span>Questions for Investigation</span></a></li>
+        <li><a class="contents-link" href="#section-10"><span class="contents-num">10</span><span>Primary Sources and Scholarship</span></a></li>
+      </ol>
+    </nav>
+
+    <main id="main-content">
+      <section class="entry-section" id="section-01" aria-labelledby="heading-01">
+        <div class="section-header">
+          <span class="section-num">01 · The Source at a Glance</span>
+          <h2 class="section-title" id="heading-01">The Source at a Glance</h2>
+        </div>
+
+        <p>The King James Version is the English Bible published in 1611 under King James I. It was not a new translation made from nothing. It was a revision of the Bishops’ Bible, built on the work of William Tyndale and the English Bibles that followed him, and carried out by 47 scholars in six companies. It became the dominant Bible of the English-speaking world for about three centuries. Its wording is the wording in which the devil-story tradition was fixed and spread in English.</p>
+
+        <p>Key excerpt, Isaiah 14:12 (KJV):</p>
+
+        <div class="translit-block">
+          <p class="translit-text">“How art thou fallen from heaven, O Lucifer, son of the morning! how art thou cut down to the ground, which didst weaken the nations!”</p>
+        </div>
+
+        <p>This verse is why the entry comes first. “Lucifer” is not in the Hebrew. It is a Latin word that earlier readers, including Jerome’s Vulgate, had already carried into the language, and earlier English Bibles had carried it too: the Geneva Bible and the Wycliffe Bible both read “Lucifer” at this verse. Over time it became a name for the devil. The KJV did not start that movement, but its form of the verse is the one the English-speaking tradition heard most.</p>
+      </section>
+
+      <section class="entry-section" id="section-02" aria-labelledby="heading-02">
+        <div class="section-header">
+          <span class="section-num">02 · Archival Summary</span>
+          <h2 class="section-title" id="heading-02">Archival Summary</h2>
+        </div>
+
+        <div class="origins-grid">
+          <div class="origin-cell">
+            <span class="origin-key">Who</span>
+            <p class="origin-val">47 scholars, mostly clergy of the Church of England, in six companies. King James I commissioned the work and placed it under Richard Bancroft, bishop of London and soon archbishop of Canterbury, who oversaw the work and drew up the rules.</p>
+          </div>
+          <div class="origin-cell">
+            <span class="origin-key">What</span>
+            <p class="origin-val">A revision of the Bishops’ Bible into a single English Bible for the whole church, with 14 books of the Apocrypha between the Testaments.</p>
+          </div>
+          <div class="origin-cell">
+            <span class="origin-key">When</span>
+            <p class="origin-val">Commissioned 1604, published 1611. Most readers today hold a text descended from the Oxford edition of 1769.</p>
+          </div>
+          <div class="origin-cell">
+            <span class="origin-key">Where</span>
+            <p class="origin-val">Two companies each at Westminster, Oxford, and Cambridge; printed in London by Robert Barker, the King’s Printer.</p>
+          </div>
+          <div class="origin-cell">
+            <span class="origin-key">How</span>
+            <p class="origin-val">Each company translated its portion, the companies reviewed each other’s work, and a smaller committee in London carried out a final review.</p>
+          </div>
+          <div class="origin-cell">
+            <span class="origin-key">Why</span>
+            <p class="origin-val">To give the Church of England one Bible all parties could accept, without the Geneva Bible’s marginal notes.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="entry-section" id="section-03" aria-labelledby="heading-03">
+        <div class="section-header">
+          <span class="section-num">03 · A Bible for a Divided Church</span>
+          <h2 class="section-title" id="heading-03">A Bible for a Divided Church</h2>
+        </div>
+
+        <p>When Elizabeth I died on March 24, 1603, James VI of Scotland became James I of England and was crowned at the end of July. He inherited a church divided over which Bible to read. The Geneva Bible of 1560 was the household Bible: readable, handy in size, and full of study notes. The Bishops’ Bible of 1568 was the church’s official Bible, read in services, but it never won the affection of ordinary readers. So the church used one Bible in its services while many households read another.</p>
+
+        <p>James disliked the Geneva Bible, and especially its notes. Some of them seemed to approve resistance to kings, such as the note on Exodus 1:19, which held the Hebrew midwives’ disobedience lawful but their dissembling evil. A new Bible without such notes, accepted by the whole church, suited his purposes.</p>
+
+        <p>The Puritans had petitioned James on his way to London, in what became known as the Millenary Petition, said to be signed by a thousand Puritan ministers, though the actual count was lower, roughly 700 to 800. That petition did not ask for a new Bible. It asked for reform of certain ceremonies and abuses. James answered it by calling a conference at Hampton Court Palace for January 14, 16, and 18, 1604.</p>
+
+        <p>On the second day, John Rainolds, the Puritan president of Corpus Christi College, Oxford, moved that there might be a new translation of the Bible, because the translations allowed under Henry VIII and Edward VI were corrupt and not answerable to the truth of the original. He gave three examples where the wording missed the original: Galatians 4:25, Psalm 105:28, and Psalm 106:30. Bancroft, the Bishop of London, added that if every man’s humor should be followed, there would be no end of translating. James, who had refused most of the Puritans’ other requests, agreed at once. The few changes he did grant were small, such as adding a section on the sacraments to the catechism. He wanted “one uniform translation,” made by the best learned men of both universities, reviewed by the bishops, presented to the Privy Council, and ratified by his royal authority, so that his whole church would be bound to it and to no other.</p>
+      </section>
+
+      <section class="entry-section" id="section-04" aria-labelledby="heading-04">
+        <div class="section-header">
+          <span class="section-num">04 · Text, History, and the Limits of Evidence</span>
+          <h2 class="section-title" id="heading-04">Text, History, and the Limits of Evidence</h2>
+        </div>
+
+        <div class="evidence-split">
+          <article class="evidence-col">
+            <h3 class="evidence-col-title">What Evidence Establishes</h3>
+            <p>The making of the translation is documented in unusual detail. By June 30, 1604, James had approved a list of 54 men, and the records show that 47 actually took part. They were divided into six companies: three for the Old Testament, two for the New Testament, and one for the Apocrypha. Two companies met at Westminster (Genesis through 2 Kings; Romans through Jude), two at Oxford (Isaiah through Malachi; the Gospels, Acts, and Revelation), and two at Cambridge (1 Chronicles through the Song of Songs; the Apocrypha). John Rainolds, whose suggestion began the project, worked with the Oxford company on the Prophets and died in 1607, before the work was finished.</p>
+            <p>Bancroft drew up the rules, fifteen in all. The Bishops’ Bible was to be followed and changed only as far as faithfulness to the original required. The names of the prophets and holy writers were to be retained “as near as may be, accordingly as they are vulgarly used.” The old ecclesiastical words were to be kept: “as the word Church not to be translated Congregation.” No marginal notes were to be added, except to explain Hebrew or Greek words. And where the Bishops’ Bible fell short, the translators were to use Tyndale’s, Matthew’s, Coverdale’s, Whitchurch’s, and Geneva, the earlier English versions, where they agreed better with the original text.</p>
+            <p>The translators did add many marginal notes, mostly giving alternative renderings or the literal meaning of a Hebrew or Greek word. Scrivener counted 8,422 in the 1611 edition: 6,637 in the Old Testament, 1,018 in the Apocrypha, and 767 in the New Testament. Cross-references were part of the plan as well: Bancroft’s seventh rule called for places to be “marginally set down as shall serve for the fit reference of one Scripture to another,” and one count puts them at about 9,000. These notes matter for this project (see §07).</p>
+            <p>The base texts are known. The Old Testament was translated from the Hebrew Masoretic Text as printed in the editions of the day. The New Testament was translated from the printed Greek editions begun by Erasmus in 1516, chiefly those of Robertus Stephanus and Theodore Beza, the text later called the Textus Receptus, or received text. The Apocrypha was translated from the Greek Septuagint, with extensive reference to the Latin Vulgate; 2 Esdras was translated from the Vulgate. The translators also consulted the Vulgate, the Aramaic Targums, and the Syriac. Words they supplied to make the English read smoothly, with no direct equivalent in the original, were printed in a distinct type, which appears as italics in modern editions.</p>
+            <p>Miles Smith, of the First Oxford Company, wrote the preface, “The Translators to the Reader.” The translators did not claim to be replacing bad translations. They meant, in their own words, “to make a good one better, or out of many good ones, one principal good one.” They admitted they had not always rendered the same Hebrew or Greek word by the same English word, since they wished to keep their freedom of expression. They also wrote: “We affirm and avow, that the very meanest translation of the Bible in English, set forth by men of our profession (for we have seen none of theirs of the whole Bible as yet) containeth the word of God, nay, is the word of God.” The parenthesis shows the target: they were defending Protestant English Bibles against Catholic critics, not making a general claim about all translations. Miles Smith and Thomas Bilson, bishop of Winchester, saw the text through its final stages.</p>
+            <p>The book was printed in 1611 by Robert Barker in London, a large folio for church lecterns, set in heavy black-letter type. The title page described it as “Appointed to be read in Churches” and “by his Majesty’s special commandment.” Two distinct printings appeared that year, later called the “He” Bible and the “She” Bible, after their different readings at Ruth 3:15. The 1611 edition included the Apocrypha between the Testaments, as was usual in English Bibles of the period.</p>
+            <p>The text most readers hold today is not exactly the 1611 text. Printers corrected errors in editions such as the Cambridge printings of 1629 and 1638. Some errors became famous: in a 1631 edition the word “not” was left out of the seventh commandment, so that it read “Thou shalt commit adultery,” and the printers were fined 300 pounds. Major revisions came in the 18th century, at Cambridge in 1762 and at Oxford in 1769. The Oxford edition, prepared by Benjamin Blayney, regularized spelling, punctuation, and the use of italics, and corrected many misprints. It became the standard text for most later printings. The 1611 spelling and wording differ from it, and the 1611 text is not what sits in most KJV Bibles today.</p>
+            <p>The name “Authorized Version” also needs care. No record survives of formal approval by Parliament, the Privy Council, or the church’s Convocation. Some records of the Privy Council from those years were destroyed by fire in 1619, the registers for 1602 to 1613, so a formal order may once have existed, but none has been found. The name came into common use only later, chiefly in Britain. It reflects the translation’s royal sponsorship and its official use in the churches, not a known legal act.</p>
+          </article>
+          <article class="evidence-col">
+            <h3 class="evidence-col-title">What Evidence Cannot Establish</h3>
+            <p>The evidence cannot settle whether a formal authorization ever existed. The records that could answer the question are gone, and the name rests on sponsorship and use rather than on a surviving order.</p>
+            <p>It cannot settle the original wording behind every verse. The translators worked from printed editions that rested on a few late manuscripts. Codex Alexandrinus did not reach England until 1627, and Codex Sinaiticus was not discovered until the mid-19th century. The Textus Receptus includes some readings that are not found in the oldest manuscripts. The clearest example is the statement about the three heavenly witnesses in 1 John 5:7-8, which appears in the KJV but is absent from all early Greek manuscripts.</p>
+            <p>It cannot settle the KJV-only question, and the entry does not try. Some Christians hold that the Textus Receptus preserves the original wording better than the critical texts behind most modern versions. Some prefer the KJV for its accuracy, its tradition, and its literary quality. A smaller group holds that the English text of 1611 was itself providentially preserved or inspired, and that it can correct the Hebrew and Greek. Most evangelical scholars hold that the modern critical texts reflect the originals at least as well as the received text. The Revised Version’s history points the same way: Britannica reports that in the New Testament alone it made over 30,000 changes, more than 5,000 of them from differences in the Greek text. The evidence shows what the translators had and what they did with it. Which text to trust is a judgment, and readers will make it differently.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="entry-section" id="section-05" aria-labelledby="heading-05">
+        <div class="section-header">
+          <span class="section-num">05 · Word Inspector</span>
+          <h2 class="section-title" id="heading-05">Word Inspector</h2>
+        </div>
+
+        <p>The KJV’s words are old enough that some of them have changed their meaning, and some of them were choices that no modern translator would make. Six of them come first here. They are early examples of a theme the project will keep returning to: how language and tradition shape the text over time, as words shift their meaning, renderings are inherited, and the notes beside the text are forgotten. More words will matter as the project builds, some of them just as much as these, some of them more. These six are where the work begins.</p>
+
+        <div class="wotw-grid">
+          <article class="wotw-card">
+            <p><strong>lucifer</strong> (Isaiah 14:12). The Hebrew is helel, Strong’s H1966, “shining one” in the Brown-Driver-Briggs lexicon, a word that occurs only once in the Hebrew Bible. The Septuagint, the ancient Greek translation, rendered it with a word for dawn-bringer. Jerome’s Latin Vulgate used lucifer, an ordinary Latin word for the morning star, and the King James Version kept the Latin. Lucifer has no Strong’s number, because it is Latin, not Hebrew or Greek. The KJV’s own margin note reads “or, O day star.” Modern renderings say “shining one” or “day star.” This is the word the whole prologue turns on. The prologue is The Ancient Texts’ opening entry, tracing the devil-story across eight passages: Isaiah 14, Ezekiel 28, Luke 10:18, Revelation 12, Jude 6, 2 Peter 2:4, Job 1:6, and Genesis 3:1. A Latin word for the morning star became, in English, a name for the devil.</p>
+          </article>
+          <article class="wotw-card">
+            <p><strong>Easter</strong> (Acts 12:4). The Greek is pascha, Strong’s G3957, the Passover: the meal, the lamb, the festival. The KJV renders it “Easter” here and “Passover” in the other 28 places it occurs. “Intending after Easter to bring him forth to the people.” The rendering was inherited, not invented. Tyndale used “ester” for pascha in his New Testament, and Coverdale, the Great Bible, and the Bishops’ Bible kept it. The KJV kept it once, here, and said “Passover” everywhere else. Modern renderings say “Passover” throughout. The Greek underneath is the same word in every place.</p>
+          </article>
+          <article class="wotw-card">
+            <p><strong>charity</strong> (1 Corinthians 13). The Greek is agape, Strong’s G26, love, affection, goodwill. The KJV renders agape as “love” in most places but “charity” in 1 Corinthians 13 and some other verses, following the Latin caritas and the earlier English Bibles: Wycliffe already has “charity” throughout this chapter. In 1611 “charity” meant Christian love broadly, and giving to the poor was already one of its senses. “And now abideth faith, hope, charity, these three; but the greatest of these is charity.” Modern renderings say “love.” The Greek underneath is the same agape.</p>
+          </article>
+          <article class="wotw-card">
+            <p><strong>conversation</strong> (Philippians 3:20). The Greek is politeuma, Strong’s G4175, a citizenship, a commonwealth, the community of citizens. The KJV renders it “conversation” only here, and only this once in the whole Bible. “For our conversation is in heaven; from whence also we look for the Saviour, the Lord Jesus Christ.” Modern renderings say “citizenship.” In 1611 “conversation” meant a person’s whole conduct and way of life, not talk.</p>
+          </article>
+          <article class="wotw-card">
+            <p><strong>let</strong> (Romans 1:13). The Greek is koluo, Strong’s G2967, to hinder, prevent, forbid. In 1611 “let” meant to hinder. Today it means the opposite, to allow. “Now I would not have you ignorant, brethren, that oftentimes I purposed to come unto you, (but was let hitherto,).” Modern renderings say “hindered.” A reader who takes “let” in its modern sense reads the verse backwards.</p>
+          </article>
+          <article class="wotw-card">
+            <p><strong>unicorn</strong> (Numbers 23:22). The Hebrew is re’em, Strong’s H7214, a wild ox or aurochs, a great wild bull now extinct. The KJV renders it “unicorn” in all nine places it occurs. “God brought them out of Egypt; he hath as it were the strength of an unicorn.” The rendering came through the Septuagint’s monokeros, one-horned, and the Latin unicornis, and the earlier English Bibles had followed it: Wycliffe has “an vnicorn” and the Geneva Bible “an vnicorne” at this verse. Modern renderings say “wild ox.” The biblical writers did not mean a magical horse. They meant a powerful wild animal, and the KJV inherited the rendering through the Greek and Latin, as the earlier English Bibles had, rather than going back to the Hebrew.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="entry-section" id="section-06" aria-labelledby="heading-06">
+        <div class="section-header">
+          <span class="section-num">06 · Why the Project Uses It</span>
+          <h2 class="section-title" id="heading-06">Why the Project Uses It</h2>
+        </div>
+
+        <p>The project uses the KJV because it is the tradition’s text. The devil-story tradition was fixed and spread in its wording, and the prologue cannot be understood without it. When the prologue quotes Isaiah 14:12, it quotes “Lucifer, son of the morning,” because that is the form the English-speaking tradition has heard for four centuries, from 1611 to the present. A modern rendering that says “shining one” is closer to the Hebrew, and it is also further from the tradition the prologue is tracing. Both are needed, and the KJV is the one that carries the tradition.</p>
+
+        <p>The translators were honest about their work in a way the project can use. They did not claim to replace bad translations with a good one. They meant to make a good one better. They admitted they had not always rendered the same word the same way. They put alternative renderings in the margin where the sense was uncertain. That candor matches the project’s own standard: the translation is a witness, not the thing itself. The project does not claim the translators’ broader sentiment, since their “word of God” statement was aimed at Protestant English Bibles specifically.</p>
+
+        <p>The KJV is also the common ground. For about three centuries, English Protestants of every party read the same words. English Catholics read the Douay-Rheims. The Geneva Bible was the household Bible for a time, and the Pilgrims who sailed to New England in 1620 brought the Geneva Bible with them, not the KJV. But by the later 17th century the KJV had become the common Bible of English-speaking Protestants, and it held that place almost unchallenged until the late 19th century. The arguments were argued in its wording.</p>
+      </section>
+
+      <section class="entry-section" id="section-07" aria-labelledby="heading-07">
+        <div class="section-header">
+          <span class="section-num">07 · What It Changes in the Reading</span>
+          <h2 class="section-title" id="heading-07">What It Changes in the Reading</h2>
+        </div>
+
+        <p>Reading the prologue passages in KJV wording changes what the reader hears. “Lucifer, son of the morning” sounds like a name and a biography. The Hebrew helel appears in a taunt against a human king, and the KJV’s margin reads “or, O day star.” The translators recorded the alternative. The entry keeps both: the famous wording and the note beside it. The tradition is the gap between them.</p>
+
+        <p>The KJV’s English also fixed the phrases. The linguist David Crystal read the whole King James Bible and counted 257 idioms from it still current in modern English. Only 18 of them have wording unique to the KJV. The rest came through Tyndale, Wycliffe, Geneva, the Bishops’ Bible, or Douai-Rheims. Three of the 18: “a still small voice” (1 Kings 19:12), “a thorn in the flesh” (2 Corinthians 12:7), and “to every thing there is a season” (Ecclesiastes 3:1). A fourth, “turned the world upside down” (Acts 17:6), is on the same list. In my reading, the KJV’s gift was not inventing the phrases but giving them the form that stuck, because it was the Bible read aloud in churches for three centuries.</p>
+
+        <p>I’m speculating that the tradition’s devil kept his shape in part because the KJV’s wording was so memorable that it outlived the notes beside it. The margin said “day star.” The text said “Lucifer.” The name won. The name was already in the tradition before 1611, so the KJV’s role was to reinforce it, not to start it.</p>
+      </section>
+
+      <section class="entry-section" id="section-08" aria-labelledby="heading-08">
+        <div class="section-header">
+          <span class="section-num">08 · What It Settles and What It Does Not</span>
+          <h2 class="section-title" id="heading-08">What It Settles and What It Does Not</h2>
+        </div>
+
+        <p>What it settles: the wording the English-speaking tradition used for nearly three centuries, from 1611 to the late 19th century, is documented in unusual detail. That is the span of its dominance as the common Bible; the wording itself has been heard for four centuries, from 1611 to the present. The rules, the companies, the preface, and the base texts are all on record. Most KJV Bibles print a text descended from the 1769 Oxford edition, and the 1611 text behind it can still be read.</p>
+
+        <p>What it does not settle: the original wording. The Textus Receptus rests on late manuscripts, and 1 John 5:7-8 shows that some of its readings are absent from the oldest witnesses. It is not the oldest English Bible. The Wycliffite Bibles, c. 1382-1395, circulated in manuscript. Tyndale’s New Testament appeared in 1526, and Coverdale produced the first complete printed English Bible in 1535. The translators did not aim at word-for-word uniformity, which the preface makes clear. And the name “Authorized” rests on sponsorship and use, not on a surviving legal act.</p>
+
+        <p>The traditional reading is that the KJV is the faithful English Bible. Scholars widely agree it is one faithful translation among others, and that its base texts have since been improved on. Britannica reports the evidence: in the New Testament alone, the Revised Version made over 30,000 changes, more than 5,000 of them from differences in the Greek text. Both can be said without taking sides, and the project needs both: the KJV as the tradition’s text, and the Hebrew and Greek behind it as the check.</p>
+
+        <p>Later history. The change was slow: the Pilgrims who sailed in 1620 still brought the Geneva Bible, not the KJV, and the KJV became the common Bible only by the later 17th century. Its dominance was challenged in the 19th century by the Revised Version, whose New Testament appeared on May 17, 1881, and whose Old Testament followed in 1885. Most KJV Bibles today omit the Apocrypha, a practice that spread in the 19th century after the British and Foreign Bible Society resolved on November 21, 1825, to fund only the canonical books, a decision confirmed at its annual meetings in 1826 and 1827.</p>
+      </section>
+
+      <section class="entry-section" id="section-09" aria-labelledby="heading-09">
+        <div class="section-header">
+          <span class="section-num">09 · Questions for Investigation</span>
+          <h2 class="section-title" id="heading-09">Questions for Investigation</h2>
+        </div>
+
+        <ol class="questions-list">
+          <li class="question-item">
+            <span class="question-index">Q1</span>
+            <p class="question-text">If the KJV’s own margin note says “or, O day star,” why did “Lucifer” become a name while the note was forgotten?</p>
+          </li>
+          <li class="question-item">
+            <span class="question-index">Q2</span>
+            <p class="question-text">The translators were told to keep the old ecclesiastical words, so “Church” stayed “Church” and was not rendered “Congregation.” What changes in the reading when the familiar church word is kept and the plainer word is refused?</p>
+          </li>
+          <li class="question-item">
+            <span class="question-index">Q3</span>
+            <p class="question-text">The 1611 Bible included the Apocrypha, and most KJV Bibles today do not. What does the tradition lose when the books between the Testaments disappear from the volume?</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="entry-section" id="section-10" aria-labelledby="heading-10">
+        <div class="section-header">
+          <span class="section-num">10 · Primary Sources and Scholarship</span>
+          <h2 class="section-title" id="heading-10">Primary Sources and Scholarship</h2>
+        </div>
+
+        <div class="sources-grid">
+          <div class="source-card">
+            <ul class="source-list">
+            <li><a href="https://ebible.org/kjv/GEN01.htm">The King James Version, Genesis 1, eBible.org (a King James Version with Apocrypha text, public domain)</a></li>
+            <li><a href="https://en.wikisource.org/wiki/Bible_(King_James)/Preface">“The Translators to the Reader,” the 1611 preface, written by Miles Smith, Wikisource</a></li>
+            <li><a href="https://texts.earlyprint.org/downloads/A04/A04434.pdf">William Barlow, “The Summe and Substance of the Conference” (1604), the account of the Hampton Court Conference, EEBO-TCP text</a></li>
+            <li><a href="https://www.britannica.com/topic/biblical-literature/The-King-James-and-subsequent-versions">Encyclopaedia Britannica, “The King James (Authorized) Version,” in Biblical Literature</a></li>
+            <li><a href="https://bibleinterp.arizona.edu/opeds/begat358014">David Crystal, “The King James Bible and the English Language,” Bible and Interpretation, December 2010</a></li>
+            <li><a href="https://www.biblicaltraining.org/library/king-james-version">BiblicalTraining Library, “King James Version” (history, method, the KJV-only debate)</a></li>
+            <li><a href="https://rsc.byu.edu/king-james-bible-restoration/coming-forth-king-james-bible">Lincoln H. Blumell and David M. Whitchurch, “The Coming Forth of the King James Bible,” in The King James Bible and the Restoration, ed. Kent P. Jackson (Provo, UT: Religious Studies Center, Brigham Young University, 2011)</a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="archive-footer">
+      <p class="footer-colophon">The Ancient Texts · Sources · Entry S_001</p>
+      <nav class="footer-nav" aria-label="Entry Navigation">
+        <span class="footer-ctrl footer-ctrl--muted">
+          <span class="footer-ctrl-dir">Previous</span>
+          <span class="footer-ctrl-title">No earlier source entry</span>
+        </span>
+        <a class="footer-ctrl" href="library.html#sources">
+          <span class="footer-ctrl-dir">Back to Library</span>
+          <span class="footer-ctrl-title">Sources</span>
+        </a>
+        <span class="footer-ctrl footer-ctrl--muted">
+          <span class="footer-ctrl-dir">Next</span>
+          <span class="footer-ctrl-title">S_002 · Not yet built</span>
+        </span>
+      </nav>
+    </footer>
+  </div>
+
+  <script>
+    function toggleMobileContents() {
+      const list = document.getElementById('contents-nav-list');
+      const btn = document.getElementById('contents-toggle-btn');
+      if (!list || !btn) return;
+
+      const collapsed = list.classList.toggle('is-collapsed');
+      btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      btn.textContent = collapsed ? 'Show List' : 'Hide List';
+    }
+
+    (function initArchiveInteractions() {
+      if ('IntersectionObserver' in window) {
+        const sections = document.querySelectorAll('.entry-section');
+        const links = document.querySelectorAll('.contents-link');
+        const observer = new IntersectionObserver(function (entries) {
+          for (let i = 0; i < entries.length; i += 1) {
+            if (entries[i].isIntersecting) {
+              const targetId = entries[i].target.id;
+              for (let j = 0; j < links.length; j += 1) {
+                const href = links[j].getAttribute('href');
+                if (href === `#${targetId}`) {
+                  links[j].classList.add('is-active');
+                } else {
+                  links[j].classList.remove('is-active');
+                }
+              }
+            }
+          }
+        }, { rootMargin: '-20% 0px -65% 0px', threshold: 0.05 });
+
+        for (let i = 0; i < sections.length; i += 1) {
+          observer.observe(sections[i]);
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
