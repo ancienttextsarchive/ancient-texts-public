@@ -392,6 +392,19 @@
       line-height: 1.68;
     }
 
+    .sources-note {
+      margin: var(--space-md) 0 0;
+      padding-left: var(--space-sm);
+      border-left: 2px solid var(--primary);
+      color: var(--on-surface-variant);
+      font-weight: 300;
+      line-height: 1.68;
+    }
+
+    .sources-note a {
+      color: var(--primary);
+    }
+
     /* Two Entry Paths Grid */
     .paths-grid {
       display: grid;
@@ -1096,7 +1109,7 @@
           </a>
         </div>
         <p class="hero-note" style="margin-top:1rem;font-size:0.9rem;color:var(--on-surface-variant);">
-          Prefer a path? Scroll down to choose Book Order Path or Ancient Tea, or open <a href="#how-to-use" style="color:var(--primary);">How to Use</a>.
+          Prefer a path? Scroll down to choose The Deep Dive or Ancient Tea, or open <a href="#how-to-use" style="color:var(--primary);">How to Use</a>.
         </p>
         <p class="hero-note" style="margin-top:0.5rem;font-size:0.9rem;color:var(--on-surface-variant);">
           New: <a href="https://muse.ai/s/the-lexicon-lab-xtxz6xhxcwxkfrxn7/I9jbcKWeJolkuzalfz2Ek4d2Q3s7A5xw60MN4bfbj28" style="color:var(--primary);">The Lexicon Lab</a>: See the Hebrew word behind the English.
@@ -1129,7 +1142,7 @@
           <span class="section-num">01 · Collection Entry Paths</span>
           <h2 id="paths-heading" class="section-title">Two Ways Into the Archive</h2>
           <p class="section-intro">
-            Enter through the sequential canonical sequence or follow the standalone trail of surprising historical realities. Select either path to inspect its structure, reading layers, and scope.
+            Enter through the deep dive in canonical sequence or follow the standalone trail of surprising historical realities. Select either path to inspect its structure, reading layers, and scope.
           </p>
         </div>
 
@@ -1141,10 +1154,10 @@
                   <span class="path-ref">Path 01 · ARC-CANON</span>
                   <span class="path-badge">Primary Trail</span>
                 </div>
-                <h3 class="path-title">Book Order Path</h3>
+                <h3 class="path-title">The Deep Dive</h3>
                 <p class="path-subtitle">Genesis &rarr; Revelation</p>
                 <p class="path-desc">
-                  Read the anthology in canonical sequence while situating each passage inside its ancient Near Eastern, Second Temple Jewish, and Mediterranean environments.
+                  Read the anthology in canonical sequence, verse by verse in small pieces, while situating each passage inside its ancient Near Eastern, Second Temple Jewish, and Mediterranean environments.
                 </p>
               </div>
 
@@ -1170,7 +1183,7 @@
                 aria-pressed="true"
                 onclick="selectEntryPath('book-order')"
               >
-                <span>Inspect Book Order Trail</span>
+                <span>Inspect The Deep Dive Trail</span>
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                   <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/>
                 </svg>
@@ -1195,7 +1208,7 @@
               <ul class="path-specs">
                 <li>
                   <span class="spec-key">Format</span>
-                  <span class="spec-val">Standalone 80–150 word scholarly dispatches</span>
+                  <span class="spec-val">Opens with the Prologue, ten entries on the story the tradition tells, then chapter Teas, Shorts, and sidebar entries, only what’s interesting and unconventional</span>
                 </li>
                 <li>
                   <span class="spec-key">Guardrail</span>
@@ -1215,6 +1228,9 @@
                   <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/>
                 </svg>
               </button>
+              <p style="margin-top:0.75rem;">
+                <a href="library.html#ancient-tea" style="color:var(--primary);">Browse the Ancient Tea Path →</a>
+              </p>
             </article>
           </div>
         </div>
@@ -1223,7 +1239,7 @@
         <div id="trail-inspector" class="trail-inspector" aria-live="polite">
           <div class="inspector-header">
             <div>
-              <span id="inspector-kicker" class="inspector-kicker">Active Trail · Path 01 · Book Order Path</span>
+              <span id="inspector-kicker" class="inspector-kicker">Active Trail · Path 01 · The Deep Dive</span>
               <h3 id="inspector-title" class="inspector-title">Canonical Sequence With Comparative Context</h3>
             </div>
             <p id="inspector-note" class="inspector-note">
@@ -1346,6 +1362,9 @@
             </div>
           </div>
         </div>
+        <p class="sources-note">
+          Every entry draws on the <a href="library.html#sources">Sources</a>, the translations, Second Temple works, and ancient texts behind the reading. They live in the <a href="library.html#sources">Library</a>, one entry each, starting with the King James Version. If a passage raises a question, look up the entry, then explore the sources listed for it.
+        </p>
       </section>
 
       <!-- SECTION 03: 10-PART INSTALLMENT ANATOMY -->
@@ -1663,7 +1682,7 @@
   <script>
     const PATH_DATA = {
       'book-order': {
-        kicker: `Active Trail · Path 01 · Book Order Path`,
+        kicker: `Active Trail · Path 01 · The Deep Dive`,
         title: `Canonical Sequence With Comparative Context`,
         note: `Follows the anthology from Genesis through Revelation, situating every passage inside its historical setting while welcoming Jewish perspectives and early alternative texts.`,
         tiles: [
@@ -1692,12 +1711,12 @@
       'ancient-tea': {
         kicker: `Active Trail · Path 02 · Ancient Tea`,
         title: `Curated Standalone Historical Dispatches`,
-        note: `A self-contained trail of 80–150 word dispatches highlighting the strangest, most human, bodily, or dramatic evidence in the ancient archive.`,
+        note: `A self-contained trail of the interesting and unconventional, the Prologue, chapter Tea summaries, video Shorts, and sidebar entries that go deeper on one question.`,
         tiles: [
           {
             code: `Rule 01`,
             heading: `Built to Stand Alone`,
-            body: `Each entry delivers a complete, concrete historical detail in 80–150 words so curious readers can enter anywhere without prior study.`
+            body: `Each item delivers one complete, memorable insight, a Short, a summary, or a sidebar, so curious readers can enter anywhere without prior study.`
           },
           {
             code: `Rule 02`,
@@ -1895,6 +1914,27 @@
         panel.removeAttribute('hidden');
       }
     }
+
+    // Header links to sections inside the collapsed How to Use panel
+    // (Method, Journal Format) had no visible target while the panel was
+    // hidden, so the browser could not scroll to them. Expand the panel
+    // first, then scroll to the target.
+    document.addEventListener('click', function (e) {
+      const link = e.target.closest('a[href^="#"]');
+      if (!link) return;
+      const id = link.getAttribute('href').slice(1);
+      if (!id) return;
+      const target = document.getElementById(id);
+      if (!target) return;
+      const panel = document.getElementById('how-to-use-panel');
+      if (panel && panel.hasAttribute('hidden') && panel.contains(target)) {
+        e.preventDefault();
+        const btn = document.querySelector('.how-to-use-trigger');
+        if (btn) btn.setAttribute('aria-expanded', 'true');
+        panel.removeAttribute('hidden');
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
 
     document.addEventListener('DOMContentLoaded', function () {
       selectEntryPath('book-order');
