@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>Sources · Entry S_002 · The Open English Bible | The Ancient Texts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Frank+Ruhl+Libre:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Lato:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* 1. Nocturne adapted to The Ancient Texts palette */
+      --background: #171717;
+      --surface-container-low: #1e1d1b;
+      --surface-container: #292725;
+      --surface-container-high: #34312e;
+
+      --on-surface: #F4F0E8;
+      --on-surface-variant: #D8CCB6;
+
+      --outline: #6B583B;
+      --outline-variant: #3B3630;
+
+      --primary: #B08A50;
+      --on-primary: #171717;
+      --primary-container: #2B241A;
+      --on-primary-container: #F4F0E8;
+      --secondary: #8C7B63;
+      --tertiary: #C9A975;
+      --error: #E07A7A;
+      --on-error: #1A0A0A;
+
+      /* Data & diagram series */
+      --data-1: #B08A50;
+      --data-2: #D8CCB6;
+      --data-3: #74B48B;
+      --data-4: #C9A975;
+      --data-context: #595249;
+
+      /* Typography */
+      --font-headline: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+      --font-hebrew: 'Frank Ruhl Libre', 'SBL Hebrew', Georgia, serif;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(244, 240, 232, 0.06);
+      --brass-glow: radial-gradient(circle at 50% 0%, rgba(176, 138, 80, 0.12), transparent 62%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.08em;
+      --brass-tint: color-mix(in srgb, var(--primary) 15%, transparent);
+      --stone-tint: color-mix(in srgb, var(--on-surface-variant) 10%, transparent);
+      --mint-tint: color-mix(in srgb, var(--data-3) 14%, transparent);
+
+      /* 3. Shared design foundation tokens */
+      --positive: #74B48B;
+      --warning: #D4A15A;
+      --focus: #B08A50;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.35rem, 1.5rem + 3.2vw, 3.6rem);
+      --headline-size: clamp(1.65rem, 1.25rem + 1.4vw, 2.25rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.02rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Skip Link */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: var(--space-sm);
+      z-index: 100;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-decoration: none;
+      border-radius: var(--rounded);
+    }
+
+    .skip-link:focus {
+      left: var(--space-md);
+      outline: 2px solid var(--on-surface);
+      outline-offset: 2px;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Page Container */
+    .archive-shell {
+      max-width: 52rem;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+    }
+
+    /* Locked Centered Masthead */
+    .archive-masthead {
+      position: static !important;
+      text-align: center;
+      padding: var(--space-xl) var(--space-md) var(--space-xl);
+      border-bottom: var(--hairline-strong);
+      background-image: var(--brass-glow);
+      margin-bottom: var(--space-xl);
+    }
+
+    .series-kicker {
+      margin: 0 0 var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .path-line {
+      margin: 0 0 var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+    }
+
+    .lesson-title {
+      margin: 0 auto var(--space-md);
+      max-width: 18ch;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+    }
+
+    .lesson-lede {
+      margin: 0 auto;
+      max-width: 56ch;
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: clamp(1.18rem, 1.05rem + 0.45vw, 1.38rem);
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+    }
+
+    /* In This Entry - Vertical Contents List */
+    .contents-block {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-2xl);
+    }
+
+    .contents-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+
+    .contents-heading {
+      margin: 0;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .contents-toggle {
+      display: none;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background: transparent;
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+    }
+
+    .contents-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-xs) var(--space-lg);
+    }
+
+    .contents-link {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      font-size: 0.96rem;
+      line-height: 1.4;
+      border-left: 2px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .contents-link:hover {
+      color: var(--on-surface);
+      background: var(--surface-container);
+    }
+
+    .contents-link.is-active {
+      color: var(--on-surface);
+      border-left-color: var(--primary);
+      background: var(--brass-tint);
+    }
+
+    .contents-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    /* Sections */
+    .entry-section {
+      padding-top: var(--space-xl);
+      margin-bottom: var(--space-2xl);
+      border-top: var(--hairline);
+    }
+
+    .entry-section:first-of-type {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .section-header {
+      margin-bottom: var(--space-lg);
+    }
+
+    .section-num {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+    }
+
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 68ch;
+      color: var(--on-surface);
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Panels & Surfaces */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    /* Section 01: The Reading */
+    .reading-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+
+    .reading-ref {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .toggle-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-xs);
+    }
+
+    .toggle-btn {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border: none;
+      border-radius: var(--rounded);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .toggle-btn:hover {
+      color: var(--on-surface);
+    }
+
+    .toggle-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 500;
+    }
+
+    .hebrew-block {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+
+    .script-label {
+      display: inline-block;
+      margin-bottom: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .hebrew-verse-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .hebrew-line {
+      margin: 0;
+      max-width: none;
+      direction: rtl;
+      text-align: right;
+      font-family: var(--font-hebrew);
+      font-size: clamp(1.38rem, 1.2rem + 0.6vw, 1.65rem);
+      line-height: 1.9;
+      color: var(--on-surface);
+    }
+
+    .verse-tag {
+      display: inline-block;
+      margin-left: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      direction: ltr;
+    }
+
+    .hebrew-hl {
+      color: var(--tertiary);
+      border-bottom: 1px dotted var(--outline);
+      padding-bottom: 2px;
+    }
+
+    .translit-block {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+
+    .translit-text {
+      margin: 0;
+      max-width: none;
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.14rem;
+      line-height: 1.7;
+      color: var(--on-surface-variant);
+    }
+
+    .translations-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .translation-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .translation-card p {
+      font-size: 0.98rem;
+      line-height: 1.68;
+      color: var(--on-surface);
+    }
+
+    .syntax-callout {
+      background: var(--primary-container);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+
+    .syntax-callout[hidden] {
+      display: none;
+    }
+
+    .syntax-list {
+      margin: var(--space-sm) 0 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .syntax-list li {
+      color: var(--on-surface);
+      line-height: 1.55;
+    }
+
+    .syntax-alt-line {
+      font-family: var(--font-headline);
+      font-size: 1.18rem;
+      color: var(--on-surface);
+      margin-bottom: var(--space-sm);
+      padding-left: var(--space-md);
+      border-left: 2px solid var(--primary);
+    }
+
+    /* Section 02: Origins at a Glance */
+    .origins-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .origin-cell {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .origin-key {
+      display: block;
+      margin-bottom: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .origin-val {
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+    }
+
+    /* Section 03: Set the Scene + Provision Matrix Explorer */
+    .scene-intro {
+      margin-bottom: var(--space-lg);
+    }
+
+    .matrix-explorer {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      container-type: inline-size;
+    }
+
+    .matrix-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .matrix-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .matrix-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .matrix-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .matrix-btn:hover {
+      color: var(--on-surface);
+      border-color: var(--primary);
+    }
+
+    .matrix-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .matrix-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    @container (min-width: 620px) {
+      .matrix-layout {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+    }
+
+    .matrix-svg-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+
+    .provision-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .zone-node {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+
+    .zone-node:focus-visible {
+      outline: 2px solid var(--focus);
+    }
+
+    .matrix-readout {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      min-height: 15rem;
+    }
+
+    .readout-kicker {
+      display: block;
+      margin-bottom: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .readout-heading {
+      margin: 0 0 var(--space-sm);
+      font-family: var(--font-headline);
+      font-size: 1.45rem;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .readout-grant {
+      margin: 0 0 var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--brass-tint);
+      border-left: 2px solid var(--primary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+
+    .readout-body {
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 1.62;
+      color: var(--on-surface-variant);
+    }
+
+    /* Section 04: The Historical Record */
+    .evidence-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .evidence-col {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .evidence-col-title {
+      margin: 0 0 var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--tertiary);
+    }
+
+    .evidence-col p {
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: var(--on-surface);
+    }
+
+    /* Section 05: Language Under the Lens - Hebrew Word Inspector */
+    .inspector-shell {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+
+    .inspector-label {
+      display: block;
+      margin-bottom: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .word-chip {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .word-chip:hover {
+      border-color: var(--primary);
+      background: var(--surface-container-high);
+    }
+
+    .word-chip[aria-pressed="true"] {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .chip-he {
+      font-family: var(--font-hebrew);
+      font-size: 1.25rem;
+      line-height: 1.25;
+      direction: rtl;
+    }
+
+    .chip-tr {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      letter-spacing: 0.03em;
+      opacity: 0.9;
+    }
+
+    .inspector-readout {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .inspector-title {
+      margin: 0 0 var(--space-sm);
+      font-family: var(--font-headline);
+      font-size: clamp(1.35rem, 1.15rem + 0.6vw, 1.65rem);
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .inspector-title .he-inline {
+      font-family: var(--font-hebrew);
+      font-size: 1.45rem;
+      color: var(--tertiary);
+      margin-right: var(--space-xs);
+    }
+
+    .inspector-badge {
+      display: inline-block;
+      margin-bottom: var(--space-md);
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--brass-tint);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+
+    .inspector-parse {
+      margin: 0 0 var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-left: 2px solid var(--primary);
+      font-size: 0.96rem;
+      color: var(--on-surface);
+    }
+
+    .inspector-desc {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--on-surface-variant);
+    }
+
+    .wotw-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .wotw-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .wotw-card h3 {
+      margin: 0 0 var(--space-sm);
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--tertiary);
+    }
+
+    .wotw-card p {
+      font-size: 0.97rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Section 06: Read Between the Lines + Day Cadence Explorer */
+    .cadence-panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin: var(--space-lg) 0;
+    }
+
+    .cadence-strip {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .day-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 64px;
+      padding: var(--space-sm) var(--space-xs);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      text-align: center;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .day-pill:hover {
+      border-color: var(--primary);
+      color: var(--on-surface);
+    }
+
+    .day-pill[aria-pressed="true"] {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-surface);
+    }
+
+    .day-pill-num {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .day-pill-mark {
+      font-family: var(--font-headline);
+      font-size: 1rem;
+      margin-top: 2px;
+    }
+
+    .cadence-note {
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      font-size: 0.96rem;
+      color: var(--on-surface-variant);
+    }
+
+    .commentary-note {
+      border-left: 2px solid var(--outline);
+      padding-left: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+
+    /* Section 07: Ancient Tea */
+    .tea-panel {
+      background: var(--primary-container);
+      border: 1px solid var(--outline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+    }
+
+    .tea-disclaimer {
+      margin: 0 0 var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      line-height: 1.5;
+      color: var(--tertiary);
+    }
+
+    .tea-body {
+      font-size: 1.05rem;
+      line-height: 1.72;
+      color: var(--on-surface);
+    }
+
+    /* Section 09: Consider This */
+    .questions-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .question-item {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: var(--space-md);
+      align-items: baseline;
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .question-index {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+
+    .question-text {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: clamp(1.22rem, 1.1rem + 0.35vw, 1.38rem);
+      line-height: 1.45;
+      color: var(--on-surface);
+    }
+
+    /* Section 10: Follow the Evidence */
+    .sources-grid {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .source-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .source-type {
+      display: block;
+      margin-bottom: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .source-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .source-list li {
+      color: var(--on-surface-variant);
+      font-size: 0.96rem;
+      line-height: 1.55;
+    }
+
+    /* Locked Footer */
+    .archive-footer {
+      margin-top: var(--space-3xl);
+      padding-top: var(--space-xl);
+      border-top: var(--hairline-strong);
+      text-align: center;
+    }
+
+    .footer-colophon {
+      margin: 0 auto var(--space-lg);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .footer-nav {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .footer-ctrl {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 68px;
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      text-decoration: none;
+      color: var(--on-surface);
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .footer-ctrl:hover {
+      border-color: var(--primary);
+      background: var(--surface-container-high);
+    }
+
+    .footer-ctrl--muted {
+      opacity: 0.72;
+    }
+
+    .footer-ctrl-dir {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .footer-ctrl-title {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+
+    /* Mobile Responsiveness */
+    @media (max-width: 640px) {
+      .archive-shell {
+        padding: var(--space-md) var(--space-md) var(--space-xl);
+      }
+
+      .archive-masthead {
+        padding: var(--space-lg) var(--space-sm);
+      }
+
+      .contents-toggle {
+        display: inline-flex;
+      }
+
+      .contents-list {
+        grid-template-columns: 1fr;
+      }
+
+      .contents-list.is-collapsed {
+        display: none;
+      }
+
+      .translations-grid,
+      .evidence-split,
+      .footer-nav {
+        grid-template-columns: 1fr;
+      }
+
+      .cadence-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  
+    /* S_002 addition: linked source rows (the model has no linked source list) */
+    .source-list a {
+      color: var(--tertiary);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .source-list a:hover {
+      color: var(--on-surface);
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to entry content</a>
+
+  <div class="archive-shell">
+    <header class="archive-masthead">
+      <p class="series-kicker">The Ancient Texts</p>
+      <p class="path-line">Sources · Entry S_002</p>
+      <h1 class="lesson-title">The Open English Bible</h1>
+      <p class="lesson-lede">A modern English Bible made in the open, free for anyone to use, and still being built, book by book.</p>
+    </header>
+
+    <div class="panel" aria-label="Composition and reception">
+      <p><span class="script-label">Composition tag</span> 2010 to the present. Edited by Russell Allen, with volunteers. New Testament first published August 2010; Old Testament still in progress. Release 2025.6, a numbered release build rendered December 21, 2025, is the latest release found as of December 5, 2026.</p>
+      <p><span class="script-label">Reception tag</span> A work in progress, not a finished whole Bible. The complete New Testament, Psalms, and 17 Old Testament books are in release 2025.6: Genesis, Joshua, Ruth, Esther, Psalms, Hosea, Joel, Amos, Obadiah, Jonah, Micah, Nahum, Habakkuk, Zephaniah, Haggai, Zechariah, and Malachi. The rest of the Old Testament is still being built, book by book. The OEB has no Apocrypha.</p>
+    </div>
+
+    <nav class="contents-block" aria-label="In This Entry">
+      <div class="contents-header">
+        <h2 class="contents-heading">In This Entry</h2>
+        <button
+          type="button"
+          class="contents-toggle"
+          id="contents-toggle-btn"
+          aria-expanded="true"
+          aria-controls="contents-nav-list"
+          onclick="toggleMobileContents()">
+          Hide List
+        </button>
+      </div>
+      <ol class="contents-list" id="contents-nav-list">
+        <li><a class="contents-link is-active" href="#section-01"><span class="contents-num">01</span><span>The Source at a Glance</span></a></li>
+        <li><a class="contents-link" href="#section-02"><span class="contents-num">02</span><span>Archival Summary</span></a></li>
+        <li><a class="contents-link" href="#section-03"><span class="contents-num">03</span><span>A Modern Bible Made in the Open</span></a></li>
+        <li><a class="contents-link" href="#section-04"><span class="contents-num">04</span><span>Text, History, and the Limits of Evidence</span></a></li>
+        <li><a class="contents-link" href="#section-05"><span class="contents-num">05</span><span>Word Inspector</span></a></li>
+        <li><a class="contents-link" href="#section-06"><span class="contents-num">06</span><span>Why the Project Uses It</span></a></li>
+        <li><a class="contents-link" href="#section-07"><span class="contents-num">07</span><span>What It Changes in the Reading</span></a></li>
+        <li><a class="contents-link" href="#section-08"><span class="contents-num">08</span><span>What It Settles and What It Does Not</span></a></li>
+        <li><a class="contents-link" href="#section-09"><span class="contents-num">09</span><span>Questions for Investigation</span></a></li>
+        <li><a class="contents-link" href="#section-10"><span class="contents-num">10</span><span>Primary Sources and Scholarship</span></a></li>
+      </ol>
+    </nav>
+
+    <main id="main-content">
+      <section class="entry-section" id="section-01" aria-labelledby="heading-01">
+        <div class="section-header">
+          <span class="section-num">01 · The Source at a Glance</span>
+          <h2 class="section-title" id="heading-01">The Source at a Glance</h2>
+        </div>
+
+        <p>The Open English Bible, abbreviated OEB, is a modern English translation of the Bible made in the open and released under a Creative Commons Zero licence, known as CC0, which is effectively a waiver of copyright. Anyone may use it, print it, republish it, remix it, or take it as the base for a new translation, without asking permission or paying a fee. It is not strictly public domain in the legal sense in every country, because CC0 is a waiver, not a declaration that no copyright ever existed. For reuse, it works as a public domain text, and this entry uses that plain phrase only in that practical sense.</p>
+
+        <p>It is an edit, not a fresh translation. The OEB takes older public domain English texts and conforms them to modern English and to the Hebrew and Greek texts named in section 04, rather than translating every book anew from the original languages. That method is stated openly in the project’s own FAQ, and this entry keeps it in view wherever the OEB’s wording is discussed.</p>
+
+        <p>The Ancient Texts is a scholarly project that presents the Bible as ancient text, in written entries and in explainer videos. The King James Version, the 1611 English Bible, is the project’s traditional comparison text throughout this entry: public domain, and the version whose wording most English readers already know.</p>
+
+        <p>The OEB is a Bible still being built. Its New Testament is complete. Its Old Testament is in progress, book by book. Release 2025.6, rendered December 21, 2025, is the latest release found as of December 5, 2026, and it holds the complete New Testament, Psalms, and 17 Old Testament books: Genesis, Joshua, Ruth, Esther, Psalms, Hosea, Joel, Amos, Obadiah, Jonah, Micah, Nahum, Habakkuk, Zephaniah, Haggai, Zechariah, and Malachi. The OEB has no Apocrypha.</p>
+
+        <p>The project aims at formal but contemporary English, at a reading level corresponding roughly to the New English Bible / Revised English Bible (NEB/REB) or the New Revised Standard Version. It aims to be a scholarly defensible mainstream translation, in its own words, not to push any particular theological line.</p>
+
+        <p>One example of the plain wording, from Genesis 1:1-2 (OEB):</p>
+
+        <div class="translit-block">
+          <p class="translit-text">“In the beginning when God created the heavens and the earth, the earth was still unformed and chaotic, with darkness on the surface of the abyss, and the spirit of God hovering over the waters.”</p>
+        </div>
+
+        <p>This is an example, not the argument of this entry. The OEB does not say “In the beginning God created,” as a complete act in a single sentence. It says “In the beginning when God created,” which leaves the sentence open and makes the first verse a time clause, not a finished statement. Other modern translations make the same choice: the New Revised Standard Version renders it “In the beginning when God created the heavens and the earth, the earth was a formless void,” and the New Jewish Publication Society version renders it “When God began to create heaven and earth.”</p>
+
+        <p>Two more lines from the same chapter show the same plainness at work. Genesis 1:6: “Then God said, ‘Let there be a dome between the waters, and let it separate the waters from the waters.‘” Genesis 1:26-27: “Then God said, ‘Let us make humans who are images of us, who are like us. Let them rule over the fish of the sea, the birds of the sky, the cattle, the whole earth, and all the reptiles that crawl upon the ground.‘ So God created humans in his image, he created them in the image of God. He created them male and female.”</p>
+
+        <p>The divine name is rendered plainly, too. From Genesis 2 onward the OEB renders the Hebrew name as “the Lord,” as in Genesis 2:4-5: “This is the story of the heavens and earth when they were created. At the time when the Lord God made earth and heaven, there were not yet any plants on the earth, and no vegetation had sprung up; for the Lord God had not sent rain upon the earth, and there was no one to till the soil.” In Genesis, the OEB never uses Yahweh.</p>
+      </section>
+
+      <section class="entry-section" id="section-02" aria-labelledby="heading-02">
+        <div class="section-header">
+          <span class="section-num">02 · Archival Summary</span>
+          <h2 class="section-title" id="heading-02">Archival Summary</h2>
+        </div>
+
+        <div class="origins-grid">
+          <div class="origin-cell">
+            <span class="origin-key">Who</span>
+            <p class="origin-val">Russell Allen, organizer and editor, with a number of volunteers. The New Testament base was made by about twenty British volunteers a century earlier. The Old Testament work leans heavily on James Moffatt, John Edgar McFadyen, and Charles Foster Kent, as named in the release preface. McFadyen and Kent worked at the turn of the twentieth century; Moffatt’s Bible appeared a generation later, his New Testament in 1913 and his complete Bible in 1926. The FAQ names only McFadyen and Kent.</p>
+          </div>
+          <div class="origin-cell">
+            <span class="origin-key">What</span>
+            <p class="origin-val">A modern English Bible in formal but contemporary English, released under CC0, with no copyright restrictions on reuse in practice. The New Testament is complete. The Old Testament is in progress, with 17 books in release 2025.6. There is no Apocrypha in the OEB.</p>
+          </div>
+          <div class="origin-cell">
+            <span class="origin-key">When</span>
+            <p class="origin-val">The OEB project began publicly in March 2010 with a preview of Mark, according to Wikipedia, and the first New Testament edition appeared in August 2010. The licence moved from Creative Commons Attribution to CC0 on February 7, 2011, according to the project’s own blog post on that date. Release 2025.6, rendered December 21, 2025, is the latest release found as of December 5, 2026. No 2026 release was found.</p>
+          </div>
+          <div class="origin-cell">
+            <span class="origin-key">Where</span>
+            <p class="origin-val">An online project, edited and distributed through openenglishbible.org, with source files and a public record of changes on GitHub. Two spelling editions are published, United States spelling and Commonwealth spelling.</p>
+          </div>
+          <div class="origin-cell">
+            <span class="origin-key">How</span>
+            <p class="origin-val">By taking existing public domain English translations and conforming them to modern English and to suitable public domain Greek and Hebrew source texts. The New Testament is edited from the Twentieth Century New Testament, in particular the revised edition published in 1904. The Old Testament books completed so far lean on Moffatt, McFadyen, and Kent, as the preface states. The preface names the three for completed books generally, and does not say which one Genesis itself is based on. Neither the preface nor the FAQ names the Jewish Publication Society version of 1917 as a source; that attribution appears only in the Wikipedia infobox, and the entry does not rely on it. Changes are made transparently, and the project states in the FAQ that it endeavours to ensure that no new wording is added unless it is attested in at least one modern, scholarly, mainstream translation. That is an endeavour, not a rule stated as a guarantee.</p>
+          </div>
+          <div class="origin-cell">
+            <span class="origin-key">Why</span>
+            <p class="origin-val">Because almost every modern English Bible is owned by a particular organization or publisher, with limits on what readers may do with it. The OEB was made to remove those limits. Its own FAQ says the existing commercial translations are, for the large part, of a high standard of accuracy. The point is not to replace them with a better translation. The point is to give readers a modern translation they can use without restriction.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="entry-section" id="section-03" aria-labelledby="heading-03">
+        <div class="section-header">
+          <span class="section-num">03 · A Modern Bible Made in the Open</span>
+          <h2 class="section-title" id="heading-03">A Modern Bible Made in the Open</h2>
+        </div>
+
+        <p>The OEB begins a century before itself, with a Bible made by ordinary readers.</p>
+
+        <p>The Twentieth Century New Testament was inspired by Mary Higgs, a writer known for her work with homeless women, and Edward Malan, a signal and telegraph engineer, who wanted the New Testament in contemporary language. It was produced in Britain over a period of about fifteen years, according to Wikipedia, by a group of approximately twenty people. They were not professional scholars. They were ministers, housewives, school teachers, railroad workers, and businessmen, who, in Wikipedia’s wording, were all fluent in the Koine Greek of the New Testament. That wording holds a tension: fluent in the Greek, yet not professional scholars. The entry keeps both halves as Wikipedia states them, rather than smoothing the tension away.</p>
+
+        <p>Two well known scholars of the time, J. Rendel Harris and Richard Francis Weymouth, advised the group voluntarily and helped ensure scholarly integrity. The translation was made from the Westcott and Hort Greek text of 1881, then the cutting edge critical text. It was published in three parts, in 1898, 1900, and 1901, then revised after suggestions from readers and published in a final revised edition in 1904. The complete tentative edition was therefore complete in 1901; 1904 is the final revision, not the first full publication. Wikipedia, citing F. F. Bruce, calls it the first translation of the Bible into present day English. Bruce Metzger, the twentieth century textual scholar, is reported by Wikipedia to have concluded that the version still holds up remarkably well today, despite the lapse of over a hundred years. That is a paraphrase reported by Wikipedia, citing Metzger’s The Bible in Translation (2001), with no page number found in this check, and the entry does not present it as a direct Metzger quotation.</p>
+
+        <p>In a break with most translations, the Twentieth Century New Testament arranged the New Testament books in the order scholars believed they were written, with Mark before Matthew, and it printed brief introductions before each book.</p>
+
+        <p>The OEB takes that text as its New Testament base for two reasons, stated in its own FAQ. The Twentieth Century New Testament was one of the earliest twentieth century attempts at a translation in clear modern language aimed at the ordinary reader and based on a modern textual base. And it was out of copyright worldwide. Given the requirements of modern language and public domain status, the project judged it the best contender. It also had a particular resonance with the open source and free content communities of today, because it was created by a loose collaboration of volunteers rather than a top down hierarchy.</p>
+
+        <p>Russell Allen began the revision publicly in March 2010 with a preview of Mark, according to Wikipedia, and released the first New Testament edition in August 2010. The Old Testament moved more slowly, book by book. Psalms entered development early, with a preliminary translation announced on December 6, 2011, on the project’s blog, as a revision of a 1919 translation by John Edgar McFadyen. Other books followed at different stages, and the project’s development page marks books as absent, partial, unchecked, checked, or released, and warns readers to treat unfinished material with caution unless the book has been released and is in the main build. Genesis is in release 2025.6. No statement in the preface or the FAQ was found saying Genesis is new in that release, so the entry does not claim it is new. A secondary source, Living Word Bibles, describes Genesis as newly added in 2025.6, and that claim is recorded in the verification list only, not as a fact in the entry.</p>
+
+        <p>The method is open by design. Drafts and source files are publicly inspectable. Readers can report corrections. Releases are tagged. The GitHub account holds the original text of the Twentieth Century New Testament in USFM, a standard Scripture markup format, which can be checked against the published edition, and a list of all the changes made to that text. That transparency is part of the point. A reader does not have to trust a finished printed text. The reader can see what was changed, and when.</p>
+      </section>
+
+      <section class="entry-section" id="section-04" aria-labelledby="heading-04">
+        <div class="section-header">
+          <span class="section-num">04 · Text, History, and the Limits of Evidence</span>
+          <h2 class="section-title" id="heading-04">Text, History, and the Limits of Evidence</h2>
+        </div>
+
+        <div class="evidence-split">
+          <article class="evidence-col">
+            <h3 class="evidence-col-title">What Evidence Establishes</h3>
+            <p>The New Testament base is documented. The Twentieth Century New Testament was published in three parts in 1898, 1900, and 1901, with the final revised version in 1904. Its translators were about twenty volunteers, advised by Harris and Weymouth, working from the Westcott and Hort Greek text of 1881. The OEB’s own preface and FAQ both name the 1904 edition as the base, and both state the aim in the same words: a scholarly defensible mainstream translation, at a reading level corresponding roughly to the NEB/REB or the New Revised Standard Version.</p>
+            <p>The base texts for the OEB itself are stated in the preface to release 2025.6. The normative text for the New Testament is the Westcott and Hort critical text. The project explains the choice plainly in the preface: since the Nestle-Aland 28th edition is subject to a claim of copyright, Westcott and Hort remains the best available public domain text. The FAQ says the same thing with the 27th edition named instead. The entry names the 28th edition, because that is what the 2025.6 preface says, and notes the FAQ names the 27th. The normative text for the Old Testament is the Codex Leningradensis, the Leningrad Codex, the oldest complete Hebrew Bible, specifically the electronic version of the Westminster Leningrad Codex. The Old Testament books completed so far lean heavily on Moffatt, McFadyen, and Kent, as the preface states.</p>
+            <p>The licence is also documented. The OEB is available under CC0, effectively a waiver of copyright which allows the maximum reuse. The project moved to CC0 on February 7, 2011, having originally used a Creative Commons Attribution licence, according to its blog post of that date. The blog post also explains the choice: public domain declarations were not an option for a translation which may be used throughout the world, because many legal systems outside the United States, including Australia and the United Kingdom, do not recognise public domain declarations. The project requests, though this is not a licence condition, that altered versions be distributed under another name, or with changes clearly and comprehensively disclosed, so readers are not confused. That request is not a condition, and the entry does not call it one.</p>
+            <p>The current state is documented in the release itself. Release 2025.6, rendered December 21, 2025, contains the complete New Testament, Psalms, and 17 Old Testament books. The internal table of contents in the PDF lists Genesis, Joshua, Ruth, Esther, Psalms, Hosea, Joel, Amos, Obadiah, Jonah, Micah, Nahum, Habakkuk, Zephaniah, Haggai, Zechariah, and Malachi. The top of the release page lists the full canon as navigation, and that list is not the contents. The books not yet in the main release are the other 22 Old Testament books: Exodus, Leviticus, Numbers, Deuteronomy, Judges, 1 Samuel, 2 Samuel, 1 Kings, 2 Kings, 1 Chronicles, 2 Chronicles, Ezra, Nehemiah, Job, Proverbs, Ecclesiastes, Song of Songs, Isaiah, Jeremiah, Lamentations, Ezekiel, and Daniel. They are not all in the same state. The project’s development page lists drafts of varying status: Isaiah’s draft is dated 2021.7.2, Jeremiah’s and Ezekiel’s 2022.7.11, Job’s, Proverbs’, Daniel’s, and Lamentations’ 2021.3.7, and 1 Samuel’s 2018.11.25, while Exodus, Leviticus, Numbers, Deuteronomy, and Judges show no draft date at all. A draft date does not by itself mean a book is unreleased: Genesis, Joshua, Psalms, and other released books also have dated development entries. The development page warns that books not yet released should be treated with caution, since they probably contain errors. That list is the honest measure of the work. It is not a whole Bible yet, and it has no Apocrypha.</p>
+            <p>The OEB is also the translation used, except for Colossians, in Hal Taussig’s book A New, New Testament, published in 2013, which combines traditional and newly discovered texts. The copyright page of that book states the translation of the traditional New Testament, except for the Letter to the Colossians, is from the Open English Bible, with permitted revisions by Hal Taussig. The book credits the OEB for its traditional New Testament translation. The entry notes the credit and claims no more than that: a free licence may explain the choice as much as scholarly regard.</p>
+            <p>Outside that credit, independent scholarly coverage of the OEB is thin. The Wikipedia article on the OEB rests on a short reference list: the official website, The Bible Hunter, and the Gentle Wisdom blog.</p>
+            <p>Two details of method matter for this entry. First, the OEB is comfortable with the words Christ and Messiah, and will not replace them with a paraphrase such as Anointed One. The editing was moderate, aiming for a mainstream translation usable within a religious community, not for a readership completely unfamiliar with the Bible. Second, the OEB attracts copyright when it is edited. The FAQ states that merely suggesting changes to the editor is not enough to give a volunteer a copyright claim, but anything more will require the volunteer to either give a written assignment of any copyright they may hold in the text they are contributing to Russell Allen, who will then place it under the CC0 licence, or themselves place that text directly under the CC0 licence. That chain of title is how a volunteer project keeps its text free.</p>
+          </article>
+          <article class="evidence-col">
+            <h3 class="evidence-col-title">What Evidence Cannot Establish</h3>
+            <p>The evidence cannot settle whether Westcott and Hort is the best Greek text to use. It was the best available public domain text, by the project’s own account, because the Nestle-Aland text is subject to a copyright claim. That is a licensing judgment, not a textual one. Later critical texts differ from Westcott and Hort in places. The OEB inherits the 1881 text with its strengths and its limits.</p>
+            <p>It cannot settle the wording of books not yet completed. No rendering exists in the main release for a book that has not been translated there, and none can be cited from it. A reader who wants an OEB rendering of a passage in one of those books will have to wait for the book to be completed in the main release, or look to another translation.</p>
+            <p>It cannot settle who made every change. The project is organized by Russell Allen and includes the comments, corrections, and work of a number of volunteers. The changes are listed transparently, but the OEB has no named committee of scholars with published rules. Its authority rests on the openness of its process and on the endeavour stated in the FAQ, that no new wording is added unless it is attested in at least one modern, scholarly, mainstream translation, not on a single institutional imprimatur.</p>
+            <p>It cannot settle whether Moffatt’s work is public domain everywhere. James Moffatt died on June 27, 1944. His complete Bible was first published in 1926, with the New Testament in 1913 and the Old Testament in 1924 to 1925, and a revised edition in 1935. Whether a given edition is public domain turns on publication date and country, not on the death date alone, and the entry does not claim public domain everywhere for his work.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="entry-section" id="section-05" aria-labelledby="heading-05">
+        <div class="section-header">
+          <span class="section-num">05 · Word Inspector</span>
+          <h2 class="section-title" id="heading-05">Word Inspector</h2>
+        </div>
+
+        <p>The OEB’s words are modern enough that they do not mislead the way words can when their meanings have shifted over centuries. Their value is different. They show, in plain English, what the Hebrew underneath is doing. Six words from Genesis 1 are offered here as examples of that plainness. The numbers beside them, such as H7225, are Strong’s numbers, a numbering system for Hebrew and Greek words, so readers can look them up. They show how a translation can either hide or reveal the shape of the Hebrew, as a time clause becomes a finished sentence, a chaos becomes a void, and a dome becomes a firmament. More words will matter as the project builds, some of them just as much as these, some of them more. These six are where the modern check begins.</p>
+
+        <div class="wotw-grid">
+          <article class="wotw-card">
+            <p><strong>bereshit</strong> (Genesis 1:1). The Hebrew is be, in, plus reshiyth, Strong’s H7225, beginning, first, the first part. Together they form bereshit, in the beginning. The OEB renders the verse “In the beginning when God created the heavens and the earth,” with a comma at the end, so the verse runs on into what follows. The King James Version renders it “In the beginning God created the heaven and the earth,” as a complete sentence. The difference is grammar, not vocabulary. The Hebrew can be read as a time clause, when God began to create, and the OEB chooses that reading in its published text. The project’s own alternate literal rendering, “When God began to create,” says the same thing in plainer form. The OEB is one precedent for that reading, not proof of it on its own. The New Revised Standard Version and the New Jewish Publication Society version make the same time clause choice, and together they show it is a mainstream choice, not an invention of this project.</p>
+          </article>
+          <article class="wotw-card">
+            <p><strong>tohu wa-bohu</strong> (Genesis 1:2). The Hebrew is tohu, Strong’s H8414, formlessness, emptiness, chaos, and bohu, Strong’s H922, emptiness, void. Together they form a rhyming pair, a Hebrew way of saying unformed and empty at once. The OEB renders them “unformed and chaotic.” The King James Version renders them “without form, and void.” The OEB keeps the sense of disorder that the King James Version’s void can soften. The earth in verse 2 is not nothing. It is something unformed, still to be shaped, with darkness already present on its surface.</p>
+          </article>
+          <article class="wotw-card">
+            <p><strong>tehom</strong> (Genesis 1:2). The Hebrew is tehom, Strong’s H8415, the deep, the primeval ocean, the abyss. The OEB renders it “the abyss,” in the phrase “darkness on the surface of the abyss.” The King James Version renders it “the deep,” in “darkness was upon the face of the deep.” The OEB’s abyss keeps the scale of the word. It is not a puddle or a sea. It is the watery depth that is there before the ordering begins, and that the dome in verse 6 will divide. Tehom and Tiamat, the salt water ocean in the Babylonian Enuma Elish, are cognates from a common Semitic root for the ocean depths, not a borrowing of the Hebrew word from the goddess. The standard Hebrew lexicon HALOT derives the Hebrew and Akkadian forms together from a common Semitic root, and scholars now generally reject the idea that tehom was borrowed from Tiamat, so the entry does not claim dependence, only the shared root.</p>
+          </article>
+          <article class="wotw-card">
+            <p><strong>ruach</strong> (Genesis 1:2). The Hebrew is ruach, Strong’s H7307, wind, breath, spirit. One word covers all three, and the context must choose. The OEB renders it “the spirit of God hovering over the waters.” The King James Version renders it “the Spirit of God moved upon the face of the waters.” The verb underneath is rachaph, Strong’s H7363, to hover, to flutter, to sweep. Whether that verb means hovering over the waters or a mighty wind sweeping over them is contested. The majority reading is hovering. A minority reading is a mighty wind sweeping. The brooding reading, of a bird incubating eggs over the waters, is disfavored by many scholars, since the parallel in Deuteronomy 32:11 speaks of fledglings rather than eggs. The OEB keeps the hovering reading and the lower case spirit, which leaves the ambiguity of wind, breath, or spirit open. The Hebrew does not decide, and the OEB does not force it.</p>
+          </article>
+          <article class="wotw-card">
+            <p><strong>raqia</strong> (Genesis 1:6-8). The Hebrew is raqia, Strong’s H7549, an expanse, a beaten out sheet, a dome. The OEB renders it “dome” throughout: “Let there be a dome between the waters,” and “God called the dome the ‘sky’.” The King James Version renders it “firmament,” a Latin word carried through Jerome, which in modern English sounds like a technical term for the sky. The OEB’s dome restores the ancient picture. The text imagines a solid vault above the earth, holding back the waters above from the waters below. A modern reader who hears firmament may miss that the text is describing a world with a roof. A reader who hears dome cannot miss it.</p>
+          </article>
+          <article class="wotw-card">
+            <p><strong>adam</strong> (Genesis 1:26-27). The Hebrew is adam, Strong’s H120, human, humankind, a person formed from adamah, the ground. The OEB renders it “humans”: “Let us make humans who are images of us,” and “So God created humans in his image.” The King James Version renders it “man”: “Let us make man in our image,” and “So God created man in his own image.” The Hebrew adam in this verse is collective. It means humankind, male and female together, as the verse itself says in its next line, “He created them male and female.” The OEB’s humans keeps that collective sense in the open. The King James Version’s man, which in 1611 could mean humankind, can read to most modern hearers as a single male, and in the project’s reading that is where it can mislead.</p>
+            <p>The same word shifts in the OEB as Genesis goes on, and the shift is worth naming. In Genesis 2:7 the OEB renders it “a human being”: “Then the Lord God molded a human being out of dust taken from the ground and breathed into his nostrils the breath of life, and he became a living being.” In Genesis 2:20 it renders it “the human, Adam”: “So the human, Adam gave names to all cattle and all the wild birds and beasts. But there was no companion suitable for him.” In Genesis 5:1-2 it renders it both ways in two verses: “This is the list of the descendants of Adam. On the day that God created human beings, he made them in his own image. He created them male and female created, and blessed them, and called their name Adam.” The word moves from humankind, to a human being, to a name, and the OEB follows that movement instead of fixing one English word for every place.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="entry-section" id="section-06" aria-labelledby="heading-06">
+        <div class="section-header">
+          <span class="section-num">06 · Why the Project Uses It</span>
+          <h2 class="section-title" id="heading-06">Why the Project Uses It</h2>
+        </div>
+
+        <p>The project uses the OEB as the modern, open counterpart to the King James Version. The OEB gives readers a plain modern English rendering, edited from older public domain English texts and conformed to the Hebrew, without a copyright barrier in the way. Both texts are free to quote at length here and in the project’s explainer videos, without a permission letter or a verse allowance to track, the King James Version because it is public domain, the OEB because it is released under CC0.</p>
+
+        <p>The OEB is also a precedent for the temporal reading of Genesis 1:1, not proof of it on its own. A reader who wants to check that reading can open the OEB and find “In the beginning when God created,” in a published Bible, and can open the New Revised Standard Version and the New Jewish Publication Society version and find the same time clause choice there. The project does not need to ask the reader to trust its own rendering alone. It can point to translations made by other hands, from the same Hebrew, that made the same choice.</p>
+
+        <p>A reader may ask why the project does not use the World English Bible, which is also free. The OEB’s FAQ calls the WEB an impressive achievement, but says its language, based on the American Standard Version, remains bound to the Tyndale tradition, and its New Testament is based on the Byzantine Majority Text, while the OEB is based on the heavily Alexandrian focused text of Westcott and Hort. The FAQ says there is still a need for a free Bible as a counterpart to the NEB/REB and TNIV/NIV translations.</p>
+
+        <p>The FAQ also says the OEB consults a number of modern translations to ensure accuracy, and aims at the levels of accuracy and natural language those translations achieve, while its purpose is not to offer a more accurate or better translation.</p>
+
+        <p>The OEB’s openness matches the project’s own standard. The translation is a witness, not the thing itself, and the OEB makes its witnessing visible. Its source files are public. Its changes are listed. Its base texts are named. Its limits are stated on the page, in the release note that says which books are done and which are not. That candor is the standard the project holds itself to: show the work, name the base, and say what is not yet known.</p>
+      </section>
+
+      <section class="entry-section" id="section-07" aria-labelledby="heading-07">
+        <div class="section-header">
+          <span class="section-num">07 · What It Changes in the Reading</span>
+          <h2 class="section-title" id="heading-07">What It Changes in the Reading</h2>
+        </div>
+
+        <p>Reading Genesis 1 in the OEB changes what the reader hears at the first verse. In the project’s reading, “In the beginning when God created” does not describe a finished act before the story starts, though the grammar of the verse is debated. It opens a story that is still beginning. The earth in verse 2 is already there, unformed and chaotic, with darkness on the abyss and the spirit hovering. In the project’s reading, creation in this telling is not making something from nothing in a single sentence. It is ordering what is already there, separating light from darkness, waters from waters, land from sea, over six days.</p>
+
+        <p>The OEB’s dome changes the cosmology in the same way. A reader who has only heard firmament can picture the sky as empty space. A reader who hears dome pictures a structure, a vault with waters above it. That is the world the ancient writers imagined. The OEB does not modernize the cosmology away. It translates the word plainly, and the ancient picture comes back into view.</p>
+
+        <p>The OEB’s humans changes the anthropology. “Let us make humans” does not single out one man. It makes humankind, male and female together, in the image of God. The King James Version’s man can still be read that way, and in 1611 it was, but in modern English it can mislead more often than it helps, in the project’s reading.</p>
+
+        <p>I’m speculating that the OEB’s greatest value to this project will turn out to be negative, in the best sense: it shows what disappears when the old words are replaced. Firmament disappears, and a dome takes its place. Man disappears as a singular, and humans take its place. What disappears is not the text. It is the tradition layered over the text, and seeing it disappear is how a reader learns to tell the two apart.</p>
+      </section>
+
+      <section class="entry-section" id="section-08" aria-labelledby="heading-08">
+        <div class="section-header">
+          <span class="section-num">08 · What It Settles and What It Does Not</span>
+          <h2 class="section-title" id="heading-08">What It Settles and What It Does Not</h2>
+        </div>
+
+        <p>What it settles: that a modern, readable, CC0 English Bible exists, and that it can be quoted freely, in full, without permission. That the temporal reading of Genesis 1:1 is a mainstream translation choice, attested in the OEB and in the New Revised Standard Version and the New Jewish Publication Society version, not only in this project’s own rendering. That the OEB renders the Hebrew words underneath Genesis 1 in the plain way this entry describes: bereshit as a time clause, tohu wa-bohu as unformed and chaotic, tehom as the abyss, ruach as the spirit hovering, raqia as a dome, and adam as humans. The senses themselves rest on the lexicon entries in section 05, not on the OEB alone; what the OEB settles is how one modern translation renders them. And that the OEB’s New Testament is complete and its Genesis is in release 2025.6, so it can be cited for Genesis 1 with confidence.</p>
+
+        <p>What it does not settle: the original wording. The OEB New Testament rests on the Westcott and Hort text of 1881, chosen because it is public domain, not because it is the latest critical text. Later critical texts differ from it in places. The OEB Old Testament rests on the Leningrad Codex, a single medieval manuscript, the oldest complete Hebrew Bible, and the project conforms older English renderings to it rather than translating every book fresh from the Hebrew. That method is stated openly, and its results must be checked book by book.</p>
+
+        <p>It does not settle which translation to trust, and it does not offer renderings for books not yet in the main release. Where no OEB text exists yet, there is nothing to cite, and a reader will have to look to another translation.</p>
+
+        <p>The OEB’s own FAQ states its purpose plainly: its purpose is not to gift the world with a more accurate or better translation per se. The existing commercial English translations are, for the large part, of a high standard of accuracy. The OEB aims at the levels of accuracy and natural language achieved by those translations, while removing the copyright barrier that keeps those translations from free reuse. The entry does not claim a scholarly consensus for that purpose beyond what the FAQ itself says.</p>
+      </section>
+
+      <section class="entry-section" id="section-09" aria-labelledby="heading-09">
+        <div class="section-header">
+          <span class="section-num">09 · Questions for Investigation</span>
+          <h2 class="section-title" id="heading-09">Questions for Investigation</h2>
+        </div>
+
+        <ol class="questions-list">
+          <li class="question-item">
+            <span class="question-index">Q1</span>
+            <p class="question-text">If the OEB renders Genesis 1:1 as “In the beginning when God created,” why do most modern Bibles still print “In the beginning God created” as a complete sentence, and what does each choice assume about what was there before the first day?</p>
+          </li>
+          <li class="question-item">
+            <span class="question-index">Q2</span>
+            <p class="question-text">The OEB renders raqia as “dome” and tehom as “the abyss.” What changes in the reader’s picture of the world when the firmament becomes a dome and the deep becomes an abyss?</p>
+          </li>
+          <li class="question-item">
+            <span class="question-index">Q3</span>
+            <p class="question-text">What does it change when a Bible is free and open, with its source files public and its changes listed, and what does it mean to trust a translation that is honest about being unfinished? How should a reader weigh a rendering from a book that is released against a rendering from a book that is still a draft?</p>
+          </li>
+          <li class="question-item">
+            <span class="question-index">Q4</span>
+            <p class="question-text">The OEB conforms older public domain renderings to modern English and to the Hebrew text, rather than translating every book fresh. What is lost and what is gained when old renderings are reshaped this way, and how would a reader tell?</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="entry-section" id="section-10" aria-labelledby="heading-10">
+        <div class="section-header">
+          <span class="section-num">10 · Primary Sources and Scholarship</span>
+          <h2 class="section-title" id="heading-10">Primary Sources and Scholarship</h2>
+        </div>
+
+        <div class="sources-grid">
+          <div class="source-card">
+            <ul class="source-list">
+            <li><a href="https://ebible.org/engoebus/GEN01.htm">The Open English Bible, Genesis 1, eBible.org (United States spelling, CC0; the page itself does not state the release number, the release page does)</a></li>
+            <li><a href="https://openenglishbible.org/oeb/2025.6/OEB-2025.6-US.html">The Open English Bible, release 2025.6, United States spelling, full text with preface, openenglishbible.org</a></li>
+            <li><a href="https://openenglishbible.org/faq/">The Open English Bible, Frequently Asked Questions, openenglishbible.org (base texts, method, licence, why the Twentieth Century New Testament)</a></li>
+            <li><a href="https://openenglishbible.org/development/">The Open English Bible, development page, openenglishbible.org (book status labels, Isaiah draft 2021.7.2)</a></li>
+            <li><a href="https://openenglishbible.org/blog/move-to-cc0/">“The OEB moves to CC0,” Open English Bible blog, February 7, 2011 (move from CC-BY to CC0, public domain declarations outside the United States)</a></li>
+            <li><a href="https://en.wikipedia.org/wiki/Open_English_Bible">“Open English Bible,” Wikipedia (first publication August 2010, CC0 licence, textual basis, reading level; secondary source, not checked against the primary site in this pass for every claim)</a></li>
+            <li><a href="https://en.wikipedia.org/wiki/Twentieth_Century_New_Testament">“Twentieth Century New Testament,” Wikipedia (published in parts 1898 to 1901, final version 1904, about twenty volunteers, Westcott and Hort text; secondary source, not checked against the primary edition in this pass for every claim)</a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="archive-footer">
+      <p class="footer-colophon">The Ancient Texts · Sources · Entry S_002</p>
+      <nav class="footer-nav" aria-label="Entry Navigation">
+        <a class="footer-ctrl" href="s-001-kjv.html">
+          <span class="footer-ctrl-dir">Previous</span>
+          <span class="footer-ctrl-title">S_001 · The King James Version</span>
+        </a>
+        <a class="footer-ctrl" href="library.html#sources">
+          <span class="footer-ctrl-dir">Back to Library</span>
+          <span class="footer-ctrl-title">Sources</span>
+        </a>
+        <span class="footer-ctrl footer-ctrl--muted">
+          <span class="footer-ctrl-dir">Next</span>
+          <span class="footer-ctrl-title">S_003 · Not yet built</span>
+        </span>
+      </nav>
+    </footer>
+  </div>
+
+  <script>
+    function toggleMobileContents() {
+      const list = document.getElementById('contents-nav-list');
+      const btn = document.getElementById('contents-toggle-btn');
+      if (!list || !btn) return;
+
+      const collapsed = list.classList.toggle('is-collapsed');
+      btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      btn.textContent = collapsed ? 'Show List' : 'Hide List';
+    }
+
+    (function initArchiveInteractions() {
+      if ('IntersectionObserver' in window) {
+        const sections = document.querySelectorAll('.entry-section');
+        const links = document.querySelectorAll('.contents-link');
+        const observer = new IntersectionObserver(function (entries) {
+          for (let i = 0; i < entries.length; i += 1) {
+            if (entries[i].isIntersecting) {
+              const targetId = entries[i].target.id;
+              for (let j = 0; j < links.length; j += 1) {
+                const href = links[j].getAttribute('href');
+                if (href === `#${targetId}`) {
+                  links[j].classList.add('is-active');
+                } else {
+                  links[j].classList.remove('is-active');
+                }
+              }
+            }
+          }
+        }, { rootMargin: '-20% 0px -65% 0px', threshold: 0.05 });
+
+        for (let i = 0; i < sections.length; i += 1) {
+          observer.observe(sections[i]);
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

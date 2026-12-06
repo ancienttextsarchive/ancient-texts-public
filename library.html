@@ -823,6 +823,70 @@
         padding: var(--space-sm);
       }
     }
+
+    /* Library paths switcher */
+    .path-switcher {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+
+    .path-switch-item {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .path-switch-item .path-switch-btn {
+      width: 100%;
+    }
+
+    .path-switch-desc {
+      margin: 0;
+      font-size: 0.85rem;
+      line-height: 1.55;
+      color: var(--on-surface-variant);
+    }
+
+    .path-switch-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 var(--space-lg);
+      background-color: transparent;
+      border: var(--hairline);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--tracking-label);
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .path-switch-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .path-switch-btn[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .collections-grid[hidden] {
+      display: none;
+    }
+
+    .entry-tags {
+      display: block;
+      margin-top: 2px;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+    }
   </style>
 </head>
 <body>
@@ -842,8 +906,7 @@
       </div>
 
       <h1 class="page-title">The Library</h1>
-      <p class="page-subtitle">Choose a collection, then a book, then a chapter.</p>
-      <p class="page-subtitle">Book Order Path — Genesis, Chapter 1 is open. Start with Entry 1_001 and read straight through, in book order.</p>
+      <p class="page-subtitle">Choose a path or the Sources, then an entry.</p>
     </header>
 
     <!-- ======================================================================
@@ -857,9 +920,57 @@
     <!-- ======================================================================
          MAIN COLLECTION INDEX: Two primary archival collections
          ====================================================================== -->
+    <!-- ======================================================================
+         PATH SWITCHER: The Deep Dive / Ancient Tea Path / Sources
+         ====================================================================== -->
+    <nav class="path-switcher" aria-label="Library paths and sources">
+      <div class="path-switch-item">
+        <button
+          type="button"
+          class="path-switch-btn"
+          id="btn-path-book-order"
+          aria-pressed="true"
+          onclick="selectLibraryPath('book-order')"
+        >
+          The Deep Dive
+        </button>
+        <p class="path-switch-desc">The book-order path, and the full facts laid out. Genesis through Revelation, verse by verse in small pieces, each passage set inside its ancient world. Genesis Chapter 1 is open now, nine entries; the rest follows as installments are finished.</p>
+      </div>
+      <div class="path-switch-item">
+        <button
+          type="button"
+          class="path-switch-btn"
+          id="btn-path-ancient-tea"
+          aria-pressed="false"
+          onclick="selectLibraryPath('ancient-tea')"
+        >
+          Ancient Tea Path
+        </button>
+        <p class="path-switch-desc">An entertaining journey through the unanswered questions, and the spaces where tradition and text vary. Only what&rsquo;s interesting and unconventional, in the order the tradition tells it. The Prologue opens the trail, then the chapter Teas and the Shorts. Speculation is marked as speculation.</p>
+      </div>
+      <div class="path-switch-item">
+        <button
+          type="button"
+          class="path-switch-btn"
+          id="btn-path-sources"
+          aria-pressed="false"
+          onclick="selectLibraryPath('sources')"
+        >
+          Sources
+        </button>
+        <p class="path-switch-desc">The reference shelf the paths draw on, and the prerequisite to them. Look up a passage, then explore the sources listed for it, one entry each. Translations, Second Temple works, and the ancient texts themselves, starting with the King James Version.</p>
+      </div>
+    </nav>
+
     <main aria-label="Archive collections">
       <section class="collections-grid" id="collections-grid">
         <!-- Collections and nested books/chapters/entries are rendered here -->
+      </section>
+      <section class="collections-grid" id="ancient-tea" aria-label="Ancient Tea Path" hidden>
+        <!-- Ancient Tea Path rows are rendered here -->
+      </section>
+      <section class="collections-grid" id="sources" aria-label="Sources" hidden>
+        <!-- Source entries are rendered here -->
       </section>
     </main>
 
@@ -1128,12 +1239,376 @@
     ];
 
     /* ========================================================================
+       1b. ANCIENT TEA PATH DATA
+       Nested like the Deep Dive: groups hold entries. The Prologue
+       (hub + P_001-P_010) is one collapsed category; Genesis 1
+       (chapter Tea + Shorts) is the second. Narrative order is the
+       sort key. Each row jumps straight to that entry's Ancient Tea
+       (Section 07), except the Prologue hub, which links to its
+       full page.
+       ======================================================================== */
+    const TEA_GROUPS = [
+      {
+        id: `prologue`,
+        title: `Prologue`,
+        scope: `Before the Beginning`,
+        statusLabel: `Hub + 10 entries`,
+        hasActiveEntries: true,
+        entries: [
+          {
+            num: `Hub`,
+            file: `prologue.html`,
+            title: `Before the Beginning: The Story the Tradition Tells`,
+            range: `Isaiah 14 – 2 Peter 2:4`,
+            status: `Full entry`,
+            available: true,
+            tags: `Eight passages, six genres — the story the tradition tells, from Isaiah to Milton`
+          },
+          {
+            num: `P_001`,
+            file: `prologue-p_001.html`,
+            title: `Isaiah 14 — Helel, the Morning Star`,
+            range: `Isaiah 14:12–15`,
+            status: `Full entry`,
+            available: true,
+            tags: `helel, the morning star, and the name Lucifer born in translation`
+          },
+          {
+            num: `P_002`,
+            file: `prologue-p_002.html`,
+            title: `Ezekiel 28 — The Eden Cherub`,
+            range: `Ezekiel 28:12–16`,
+            status: `Full entry`,
+            available: true,
+            tags: `the Eden cherub, and the manuscript split over verse 14`
+          },
+          {
+            num: `P_003`,
+            file: `prologue-p_003.html`,
+            title: `Luke 10:18 — The Lightning`,
+            range: `Luke 10:17–19`,
+            status: `Full entry`,
+            available: true,
+            tags: `the imperfect tense, and the three readings of the lightning`
+          },
+          {
+            num: `P_004`,
+            file: `prologue-p_004.html`,
+            title: `Revelation 12 — The Woman, the Child, and the War`,
+            range: `Revelation 12:7–11`,
+            status: `Full entry`,
+            available: true,
+            tags: `the woman and the child, and the six schools on the war's timing`
+          },
+          {
+            num: `P_005`,
+            file: `prologue-p_005.html`,
+            title: `Jude 6 &amp; 2 Peter 2:4 — The Chains`,
+            range: `Jude 6–7 · 2 Peter 2:4`,
+            status: `Full entry`,
+            available: true,
+            tags: `Tartarus, Jude 7, and the Watchers behind the chains`
+          },
+          {
+            num: `P_006`,
+            file: `prologue-p_006.html`,
+            title: `Job 1 &amp; the Satan Texts — The Divine Council`,
+            range: `Job 1:6–12`,
+            status: `Full entry`,
+            available: true,
+            tags: `the divine council, and the title that became a name`
+          },
+          {
+            num: `P_007`,
+            file: `prologue-p_007.html`,
+            title: `Genesis 3:1 — The Serpent`,
+            range: `Genesis 3:1–5`,
+            status: `Full entry`,
+            available: true,
+            tags: `nachash, the arum wordplay, and the serpent with no past`
+          },
+          {
+            num: `P_008`,
+            file: `prologue-p_008.html`,
+            title: `The Watchers — 1 Enoch and the Second Temple Bridge`,
+            range: `1 Enoch 1:9`,
+            status: `Full entry`,
+            available: true,
+            tags: `1 Enoch, the Life of Adam and Eve, and 2 Enoch`
+          },
+          {
+            num: `P_009`,
+            file: `prologue-p_009.html`,
+            title: `From the Fathers to Milton — How the Story Was Built`,
+            range: `Origen – Scofield, 3rd c. CE – 1917`,
+            status: `Full entry`,
+            available: true,
+            tags: `Origen and Augustine, the Vulgate, Milton, and the gap theory`
+          },
+          {
+            num: `P_010`,
+            file: `prologue-p_010.html`,
+            title: `The Timing Question`,
+            range: `The whole series`,
+            status: `Full entry`,
+            available: true,
+            tags: `the timing question, and the villain without a past`
+          }
+        ]
+      },
+      {
+        id: `genesis-1`,
+        title: `Genesis 1`,
+        scope: `Chapter Tea & Shorts`,
+        statusLabel: `Chapter Tea · 9 Shorts`,
+        hasActiveEntries: true,
+        entries: [
+          {
+            num: `Chapter Tea`,
+            file: `genesis-1-tea.html`,
+            title: `The Ancient Tea of Genesis 1`,
+            range: `Genesis 1:1–31`,
+            status: `Chapter Tea`,
+            available: true,
+            tags: `Nine Teas, one sitting — the high points of Genesis 1:1–31`
+          },
+          {
+            num: `Short 1_001`,
+            file: ``,
+            title: `When God Began`,
+            range: `Genesis 1:1`,
+            status: `Coming soon`,
+            available: false,
+            tags: `Draws on Entry 1_001 — the Tea as a video`
+          },
+          {
+            num: `Short 1_002`,
+            file: ``,
+            title: `Darkness, the Deep, and the First Light`,
+            range: `Genesis 1:2–5`,
+            status: `Coming soon`,
+            available: false,
+            tags: `Draws on Entry 1_002 — the Tea as a video`
+          },
+          {
+            num: `Short 1_003`,
+            file: ``,
+            title: `The Expanse Between the Waters`,
+            range: `Genesis 1:6–8`,
+            status: `Coming soon`,
+            available: false,
+            tags: `Draws on Entry 1_003 — the Tea as a video`
+          },
+          {
+            num: `Short 1_004`,
+            file: ``,
+            title: `Dry Land, Seas, and the First Green`,
+            range: `Genesis 1:9–13`,
+            status: `Coming soon`,
+            available: false,
+            tags: `Draws on Entry 1_004 — the Tea as a video`
+          },
+          {
+            num: `Short 1_005`,
+            file: ``,
+            title: `Lights in the Expanse`,
+            range: `Genesis 1:14–19`,
+            status: `Coming soon`,
+            available: false,
+            tags: `Draws on Entry 1_005 — the Tea as a video`
+          },
+          {
+            num: `Short 1_006`,
+            file: ``,
+            title: `Creatures of Sky and Sea`,
+            range: `Genesis 1:20–23`,
+            status: `Coming soon`,
+            available: false,
+            tags: `Draws on Entry 1_006 — the Tea as a video`
+          },
+          {
+            num: `Short 1_007`,
+            file: ``,
+            title: `Living Creatures of the Earth`,
+            range: `Genesis 1:24–25`,
+            status: `Coming soon`,
+            available: false,
+            tags: `Draws on Entry 1_007 — the Tea as a video`
+          },
+          {
+            num: `Short 1_008`,
+            file: ``,
+            title: `The Creation of Humanity`,
+            range: `Genesis 1:26–28`,
+            status: `Coming soon`,
+            available: false,
+            tags: `Draws on Entry 1_008 — the Tea as a video`
+          },
+          {
+            num: `Short 1_009`,
+            file: ``,
+            title: `Food, Completion, and Very Good`,
+            range: `Genesis 1:29–31`,
+            status: `Coming soon`,
+            available: false,
+            tags: `Draws on Entry 1_009 — the Tea as a video`
+          }
+        ]
+      }
+    ];
+
+    /* ========================================================================
+       1c. SOURCES DATA
+       The reference shelf, in presentation order: translations, Second
+       Temple works, ancient texts, Rashi. Not a path — a collection
+       the entries draw on. S_001 and S_002 are open; the rest follow in order.
+       ======================================================================== */
+    const SOURCES = [
+      {
+        num: `S_001`,
+        file: `sources-s_001.html`,
+        title: `The King James Version`,
+        range: `1611`,
+        status: `Full entry`,
+        available: true,
+        tags: `The 1611 translation, and the one the name Lucifer came through`
+      },
+      {
+        num: `S_002`,
+        file: `sources-s_002.html`,
+        title: `The Open English Bible`,
+        range: `2025.6`,
+        status: `Full entry`,
+        available: true,
+        tags: `The Deep Dive's modern public-domain reading text`
+      },
+      {
+        num: `S_003`,
+        file: ``,
+        title: `The World English Bible`,
+        range: `2020 stable text`,
+        status: `Coming soon`,
+        available: false,
+        tags: `The Ancient Tea path's reading text`
+      },
+      {
+        num: `S_004`,
+        file: ``,
+        title: `The Berean Standard Bible`,
+        range: `Berean Standard Bible`,
+        status: `Coming soon`,
+        available: false,
+        tags: `The cross-check text behind the entries`
+      },
+      {
+        num: `S_005`,
+        file: ``,
+        title: `The Apocrypha`,
+        range: `Fourteen books`,
+        status: `Coming soon`,
+        available: false,
+        tags: `Fourteen books between the Testaments, in the 1611 KJV`
+      },
+      {
+        num: `S_006`,
+        file: ``,
+        title: `1 Enoch`,
+        range: `3rd–1st c. BCE`,
+        status: `Coming soon`,
+        available: false,
+        tags: `The Watchers, quoted by Jude`
+      },
+      {
+        num: `S_007`,
+        file: ``,
+        title: `2 Enoch`,
+        range: `c. 1st c. CE`,
+        status: `Coming soon`,
+        available: false,
+        tags: `The Second Temple bridge, with the Life of Adam and Eve`
+      },
+      {
+        num: `S_008`,
+        file: ``,
+        title: `The Life of Adam and Eve`,
+        range: `c. 1st c. CE`,
+        status: `Coming soon`,
+        available: false,
+        tags: `The serpent's backstory, as the tradition told it`
+      },
+      {
+        num: `S_009`,
+        file: ``,
+        title: `The Wisdom of Solomon`,
+        range: `c. 1st c. BCE`,
+        status: `Coming soon`,
+        available: false,
+        tags: `Wisdom 2:24 — the serpent identified with the devil`
+      },
+      {
+        num: `S_010`,
+        file: ``,
+        title: `Enuma Elish`,
+        range: `2nd millennium BCE`,
+        status: `Coming soon`,
+        available: false,
+        tags: `The Babylonian creation epic behind the comparison`
+      },
+      {
+        num: `S_011`,
+        file: ``,
+        title: `Atrahasis`,
+        range: `2nd millennium BCE`,
+        status: `Coming soon`,
+        available: false,
+        tags: `The flood story Genesis answers`
+      },
+      {
+        num: `S_012`,
+        file: ``,
+        title: `Gilgamesh`,
+        range: `2nd millennium BCE`,
+        status: `Coming soon`,
+        available: false,
+        tags: `The flood, and the plant of life`
+      },
+      {
+        num: `S_013`,
+        file: ``,
+        title: `The Baal Cycle`,
+        range: `Ugarit, 2nd millennium BCE`,
+        status: `Coming soon`,
+        available: false,
+        tags: `The storm god Baal, and Athtar's failed ascent`
+      },
+      {
+        num: `S_014`,
+        file: ``,
+        title: `The Instruction for Merikare`,
+        range: `Egypt, c. 2100 BCE`,
+        status: `Coming soon`,
+        available: false,
+        tags: `The instruction that calls humans the god's images`
+      },
+      {
+        num: `S_015`,
+        file: ``,
+        title: `Rashi`,
+        range: `11th c. CE`,
+        status: `Coming soon`,
+        available: false,
+        tags: `The medieval commentator the entries argue with most`
+      }
+    ];
+
+    /* ========================================================================
        2. UI STATE (Tracks currently expanded collections, books, and chapters)
        ======================================================================== */
     const openState = {
       collections: new Set(),
       books: new Set(),
-      chapters: new Set()
+      chapters: new Set(),
+      teaGroups: new Set()
     };
 
     /* ========================================================================
@@ -1320,6 +1795,150 @@
       }).join(``);
     }
 
+    function renderTeaEntries(entries) {
+      return `
+              <ul class="entry-list">
+                ${entries.map(function (item) {
+                  if (!item.available) {
+                    return `
+              <li>
+                <span class="entry-link">
+                  <span class="entry-num">${item.num}</span>
+                  <span class="entry-main">
+                    <span class="entry-title">${item.title}</span>
+                    <span class="entry-range">${item.range}</span>
+                    <span class="entry-tags">${item.tags}</span>
+                  </span>
+                  <span class="entry-status entry-status--soon">${item.status}</span>
+                </span>
+              </li>
+                    `;
+                  }
+                  return `
+              <li>
+                <a href="${item.file}" class="entry-link">
+                  <span class="entry-num">${item.num}</span>
+                  <span class="entry-main">
+                    <span class="entry-title">${item.title}</span>
+                    <span class="entry-range">${item.range}</span>
+                    <span class="entry-tags">${item.tags}</span>
+                  </span>
+                  <span class="entry-status entry-status--available">${item.status}</span>
+                </a>
+              </li>
+                  `;
+                }).join(``)}
+              </ul>
+      `;
+    }
+
+    function renderTeaGroup(group) {
+      const isOpen = openState.teaGroups.has(group.id);
+      const metaClass = group.hasActiveEntries ? `chapter-meta chapter-meta--active` : `chapter-meta`;
+      const panelContent = group.entries && group.entries.length > 0
+        ? renderTeaEntries(group.entries)
+        : `<p class="book-empty">Entries for this group are forthcoming.</p>`;
+      return `
+              <li class="chapter-item ${isOpen ? `is-open` : ``}">
+                <button
+                  type="button"
+                  class="chapter-toggle"
+                  aria-expanded="${isOpen ? `true` : `false`}"
+                  aria-controls="panel-tea-${group.id}"
+                  onclick="toggleTeaGroup('${group.id}')"
+                >
+                  <span class="chapter-heading-wrap">
+                    <span class="chapter-label">${group.title}</span>
+                    <span class="chapter-scope">${group.scope}</span>
+                  </span>
+                  <span class="${metaClass}">
+                    <span>${group.statusLabel}</span>
+                    ${chevronSvg()}
+                  </span>
+                </button>
+                <div id="panel-tea-${group.id}" class="chapter-panel ${isOpen ? `is-open` : ``}">
+                  ${panelContent}
+                </div>
+              </li>
+      `;
+    }
+
+    function renderTeaPath() {
+      const grid = document.getElementById(`ancient-tea`);
+      if (!grid) return;
+
+      grid.innerHTML = `
+          <article class="collection-card is-expanded" id="collection-ancient-tea">
+            <div class="collection-header">
+              <div>
+                <div class="collection-meta">
+                  <span class="collection-num">Path 02</span>
+                  <span class="collection-count">2 groups · 21 entries</span>
+                </div>
+                <h2 class="collection-title">Ancient Tea Path</h2>
+                <p class="collection-desc">Only what’s interesting and unconventional — the Prologue, the chapter Tea, and the Shorts, in narrative order.</p>
+              </div>
+            </div>
+
+            <div class="collection-body is-open">
+              <p class="collection-note">The Prologue and the chapter Tea are written entries. The Shorts are videos, coming soon — each one takes a single Tea from the Deep Dive and tells it on camera. Every row points back to the book-order entry it draws on.</p>
+              <ul class="chapter-list">
+                ${TEA_GROUPS.map(renderTeaGroup).join(``)}
+              </ul>
+            </div>
+          </article>
+      `;
+    }
+
+    function renderSources() {
+      const grid = document.getElementById(`sources`);
+      if (!grid) return;
+
+      grid.innerHTML = `
+          <article class="collection-card is-expanded" id="collection-sources">
+            <div class="collection-header">
+              <div>
+                <div class="collection-meta">
+                  <span class="collection-num">Reference</span>
+                  <span class="collection-count">15 entries</span>
+                </div>
+                <h2 class="collection-title">Sources</h2>
+                <p class="collection-desc">The texts the entries draw on — translations, Second Temple works, and the ancient texts themselves, one entry each.</p>
+              </div>
+            </div>
+
+            <div class="collection-body is-open">
+              <p class="collection-note">Each source gets its own entry: what it is, when it was written, and why the project uses it. The King James Version and the Open English Bible are open now; the rest follow in order.</p>
+              ${renderTeaEntries(SOURCES)}
+            </div>
+          </article>
+      `;
+    }
+
+    function selectLibraryPath(path) {
+      const bookGrid = document.getElementById(`collections-grid`);
+      const teaGrid = document.getElementById(`ancient-tea`);
+      const srcGrid = document.getElementById(`sources`);
+      const bookBtn = document.getElementById(`btn-path-book-order`);
+      const teaBtn = document.getElementById(`btn-path-ancient-tea`);
+      const srcBtn = document.getElementById(`btn-path-sources`);
+
+      if (bookGrid) bookGrid.hidden = path !== `book-order`;
+      if (teaGrid) teaGrid.hidden = path !== `ancient-tea`;
+      if (srcGrid) srcGrid.hidden = path !== `sources`;
+      if (bookBtn) bookBtn.setAttribute(`aria-pressed`, path === `book-order` ? `true` : `false`);
+      if (teaBtn) teaBtn.setAttribute(`aria-pressed`, path === `ancient-tea` ? `true` : `false`);
+      if (srcBtn) srcBtn.setAttribute(`aria-pressed`, path === `sources` ? `true` : `false`);
+
+      if (path === `ancient-tea`) {
+        history.replaceState(null, ``, `#ancient-tea`);
+      } else if (path === `sources`) {
+        history.replaceState(null, ``, `#sources`);
+      } else {
+        history.replaceState(null, ``, window.location.pathname + window.location.search);
+      }
+    }
+
     /* ========================================================================
        5. INTERACTIVE EXPAND / COLLAPSE HANDLERS
        ======================================================================== */
@@ -1350,6 +1969,15 @@
       renderCollections();
     }
 
+    function toggleTeaGroup(groupId) {
+      if (openState.teaGroups.has(groupId)) {
+        openState.teaGroups.delete(groupId);
+      } else {
+        openState.teaGroups.add(groupId);
+      }
+      renderTeaPath();
+    }
+
     /* ========================================================================
        6. DELEGATED LINK HANDLING FOR PLACEHOLDER ROUTES
        ======================================================================== */
@@ -1376,7 +2004,18 @@
        ======================================================================== */
     document.addEventListener(`DOMContentLoaded`, function () {
       renderCollections();
+      renderTeaPath();
+      renderSources();
       document.addEventListener(`click`, handleArchiveLinkClick);
+      if (window.location.hash === `#ancient-tea`) {
+        selectLibraryPath(`ancient-tea`);
+        const teaGrid = document.getElementById(`ancient-tea`);
+        if (teaGrid) teaGrid.scrollIntoView();
+      } else if (window.location.hash === `#sources`) {
+        selectLibraryPath(`sources`);
+        const srcGrid = document.getElementById(`sources`);
+        if (srcGrid) srcGrid.scrollIntoView();
+      }
     });
   </script>
 </body>
