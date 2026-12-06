@@ -279,6 +279,39 @@
       flex-shrink: 0;
     }
 
+    /* Listen to this entry - audio player card */
+    .listen-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-2xl);
+    }
+
+    .listen-heading {
+      margin: 0 0 var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .listen-note {
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.96rem;
+      line-height: 1.5;
+    }
+
+    .listen-card audio {
+      display: block;
+      width: 100%;
+      accent-color: var(--primary);
+    }
+
     /* Sections */
     .entry-section {
       padding-top: var(--space-xl);
@@ -1186,6 +1219,12 @@
         <li><a class="contents-link" href="#section-10"><span class="contents-num">10</span><span>Primary Sources and Scholarship</span></a></li>
       </ol>
     </nav>
+
+    <section class="listen-card" aria-label="Listen to this entry">
+      <h2 class="listen-heading">Listen to this entry</h2>
+      <p class="listen-note">A full reading of this entry, 43 minutes.</p>
+      <audio controls preload="metadata" src="https://pub-489c1ecdf7df4f07bc010e6431984bd3.r2.dev/s-002-entry-reading-mono-24khz.mp3"></audio>
+    </section>
 
     <main id="main-content">
       <section class="entry-section" id="section-01" aria-labelledby="heading-01">
