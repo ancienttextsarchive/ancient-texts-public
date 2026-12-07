@@ -159,6 +159,15 @@
       letter-spacing: var(--tracking-label);
       color: var(--muted-stone);
     }
+    .masthead-kicker a,
+    .masthead-path a {
+      color: inherit;
+      text-decoration: none;
+    }
+    .masthead-kicker a:hover,
+    .masthead-path a:hover {
+      text-decoration: underline;
+    }
 
     .masthead-title {
       margin: 0 auto var(--space-md);
@@ -1180,7 +1189,39 @@
       }
     }
   
-  </style>
+  
+    /* Listen to this entry - audio player card */
+    .listen-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-2xl);
+    }
+
+    .listen-heading {
+      margin: 0 0 var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .listen-note {
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.96rem;
+      line-height: 1.5;
+    }
+
+    .listen-card audio {
+      display: block;
+      width: 100%;
+      accent-color: var(--primary);
+    }
+</style>
 </head>
 <body>
   <div class="archive-shell">
@@ -1188,8 +1229,8 @@
          HEADER
          ================================================================= -->
     <header id="masthead" class="masthead">
-      <p class="masthead-kicker">The Ancient Texts</p>
-      <p class="masthead-path">Genesis &middot; Entry 1_003</p>
+      <p class="masthead-kicker"><a href="index.html">The Ancient Texts</a></p>
+      <p class="masthead-path"><a href="library.html?book=genesis">Genesis</a> &middot; Entry 1_003</p>
       <h1 class="masthead-title">The Expanse Between the Waters</h1>
       <p class="masthead-lede">An exploration of Genesis 1:6&ndash;8, its historical world, and the language that shapes it.</p>
     </header>
@@ -1267,7 +1308,12 @@
       <!-- ===============================================================
            01 · THE READING
            =============================================================== -->
-      <section id="section-01" class="lesson-section" aria-labelledby="heading-01">
+            <section class="listen-card" aria-label="Listen to this entry">
+        <h2 class="listen-heading">Listen to this entry</h2>
+        <p class="listen-note">A full reading of this entry is coming soon.</p>
+      </section>
+
+<section id="section-01" class="lesson-section" aria-labelledby="heading-01">
         <h2 id="heading-01" class="section-heading"><span class="sec-num">01 &middot;</span> The Reading</h2>
 
         <div class="reading-controls" role="region" aria-label="Reading text controls">
@@ -1292,29 +1338,17 @@
         </div>
 
         <div class="reading-stack">
-          <!-- Hebrew -->
-          <article class="reading-panel" aria-label="Hebrew text of Genesis 1:6 to 8">
-            <div class="reading-panel-head">
-              <span class="reading-lang">Hebrew</span>
-              <span class="reading-ref">Genesis 1:6&ndash;8</span>
-            </div>
-            <div class="hebrew-block" lang="he" dir="rtl">
-              <p class="verse-line" data-verse="6"><span class="verse-tag">6</span>וַיֹּאמֶר אֱלֹהִים יְהִי <span class="term-span" data-term="raqia">רָקִיעַ</span> בְּתוֹךְ <span class="term-span" data-term="mayim">הַמָּיִם</span> וִיהִי מַבְדִּיל בֵּין <span class="term-span" data-term="mayim">מַיִם</span> <span class="term-span" data-term="mayim">לָמָיִם</span>׃</p>
-              <p class="verse-line" data-verse="7"><span class="verse-tag">7</span>וַיַּעַשׂ אֱלֹהִים אֶת־<span class="term-span" data-term="raqia">הָרָקִיעַ</span> וַיַּבְדֵּל בֵּין <span class="term-span" data-term="mayim">הַמַּיִם</span> אֲשֶׁר מִתַּחַת <span class="term-span" data-term="raqia">לָרָקִיעַ</span> וּבֵין <span class="term-span" data-term="mayim">הַמַּיִם</span> אֲשֶׁר מֵעַל <span class="term-span" data-term="raqia">לָרָקִיעַ</span> וַיְהִי־כֵן׃</p>
-              <p class="verse-line" data-verse="8"><span class="verse-tag">8</span>וַיִּקְרָא אֱלֹהִים <span class="term-span" data-term="raqia">לָרָקִיעַ</span> <span class="term-span" data-term="shamayim">שָׁמָיִם</span> וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם שֵׁנִי׃</p>
-            </div>
-          </article>
 
-          <!-- Transliteration -->
-          <article class="reading-panel" aria-label="Transliteration of Genesis 1:6 to 8">
+          <!-- KJV -->
+          <article class="reading-panel" aria-label="King James Version translation of Genesis 1:6 to 8">
             <div class="reading-panel-head">
-              <span class="reading-lang">Transliteration</span>
-              <span class="reading-ref">Romanized Reading</span>
+              <span class="reading-lang">KJV</span>
+              <span class="reading-ref">King James Version</span>
             </div>
-            <div class="translit-text">
-              <p class="verse-line" data-verse="6"><span class="verse-tag">6</span>Vayomer elohim yehi <span class="term-span" data-term="raqia">raqia</span> betokh <span class="term-span" data-term="mayim">hammayim</span> vihi mavdil bein <span class="term-span" data-term="mayim">mayim</span> <span class="term-span" data-term="mayim">lamayim</span>.</p>
-              <p class="verse-line" data-verse="7"><span class="verse-tag">7</span>Vaya&#8217;as elohim et-<span class="term-span" data-term="raqia">haraqia</span> vayavdel bein <span class="term-span" data-term="mayim">hammayim</span> asher mitachat <span class="term-span" data-term="raqia">laraqia</span> uvein <span class="term-span" data-term="mayim">hammayim</span> asher me&#8217;al <span class="term-span" data-term="raqia">laraqia</span> vayehi-khen.</p>
-              <p class="verse-line" data-verse="8"><span class="verse-tag">8</span>Vayiqra elohim <span class="term-span" data-term="raqia">laraqia</span> <span class="term-span" data-term="shamayim">shamayim</span> vayehi-erev vayehi-voqer yom sheni.</p>
+            <div class="translation-text">
+              <p class="verse-line" data-verse="6"><span class="verse-tag">6</span>And God said, Let there be a <span class="term-span" data-term="raqia">firmament</span> in the midst of the <span class="term-span" data-term="mayim">waters</span>, and let it divide the <span class="term-span" data-term="mayim">waters</span> from the <span class="term-span" data-term="mayim">waters</span>.</p>
+              <p class="verse-line" data-verse="7"><span class="verse-tag">7</span>And God made the <span class="term-span" data-term="raqia">firmament</span>, and divided the <span class="term-span" data-term="mayim">waters</span> which were under the <span class="term-span" data-term="raqia">firmament</span> from the <span class="term-span" data-term="mayim">waters</span> which were above the <span class="term-span" data-term="raqia">firmament</span>: and it was so.</p>
+              <p class="verse-line" data-verse="8"><span class="verse-tag">8</span>And God called the <span class="term-span" data-term="raqia">firmament</span> <span class="term-span" data-term="shamayim">Heaven</span>. And the evening and the morning were the second day.</p>
             </div>
           </article>
 
@@ -1331,26 +1365,38 @@
             </div>
           </article>
 
-          <!-- KJV -->
-          <article class="reading-panel" aria-label="King James Version translation of Genesis 1:6 to 8">
+  <div class="literal-line" id="literal-line">
+            <span class="literal-line-label">Alternate Literal Rendering (v. 6)</span>
+            <p>&ldquo;Let there be a <em>hammered-out expanse</em> in the midst of the waters, and let it keep dividing water from water.&rdquo;</p>
+          </div>
+          <!-- Transliteration -->
+          <article class="reading-panel" aria-label="Transliteration of Genesis 1:6 to 8">
             <div class="reading-panel-head">
-              <span class="reading-lang">KJV</span>
-              <span class="reading-ref">King James Version</span>
+              <span class="reading-lang">Transliteration</span>
+              <span class="reading-ref">Romanized Reading</span>
             </div>
-            <div class="translation-text">
-              <p class="verse-line" data-verse="6"><span class="verse-tag">6</span>And God said, Let there be a <span class="term-span" data-term="raqia">firmament</span> in the midst of the <span class="term-span" data-term="mayim">waters</span>, and let it divide the <span class="term-span" data-term="mayim">waters</span> from the <span class="term-span" data-term="mayim">waters</span>.</p>
-              <p class="verse-line" data-verse="7"><span class="verse-tag">7</span>And God made the <span class="term-span" data-term="raqia">firmament</span>, and divided the <span class="term-span" data-term="mayim">waters</span> which were under the <span class="term-span" data-term="raqia">firmament</span> from the <span class="term-span" data-term="mayim">waters</span> which were above the <span class="term-span" data-term="raqia">firmament</span>: and it was so.</p>
-              <p class="verse-line" data-verse="8"><span class="verse-tag">8</span>And God called the <span class="term-span" data-term="raqia">firmament</span> <span class="term-span" data-term="shamayim">Heaven</span>. And the evening and the morning were the second day.</p>
+            <div class="translit-text">
+              <p class="verse-line" data-verse="6"><span class="verse-tag">6</span>Vayomer elohim yehi <span class="term-span" data-term="raqia">raqia</span> betokh <span class="term-span" data-term="mayim">hammayim</span> vihi mavdil bein <span class="term-span" data-term="mayim">mayim</span> <span class="term-span" data-term="mayim">lamayim</span>.</p>
+              <p class="verse-line" data-verse="7"><span class="verse-tag">7</span>Vaya&#8217;as elohim et-<span class="term-span" data-term="raqia">haraqia</span> vayavdel bein <span class="term-span" data-term="mayim">hammayim</span> asher mitachat <span class="term-span" data-term="raqia">laraqia</span> uvein <span class="term-span" data-term="mayim">hammayim</span> asher me&#8217;al <span class="term-span" data-term="raqia">laraqia</span> vayehi-khen.</p>
+              <p class="verse-line" data-verse="8"><span class="verse-tag">8</span>Vayiqra elohim <span class="term-span" data-term="raqia">laraqia</span> <span class="term-span" data-term="shamayim">shamayim</span> vayehi-erev vayehi-voqer yom sheni.</p>
+            </div>
+          </article>
+          <!-- Hebrew -->
+          <article class="reading-panel" aria-label="Hebrew text of Genesis 1:6 to 8">
+            <div class="reading-panel-head">
+              <span class="reading-lang">Hebrew</span>
+              <span class="reading-ref">Genesis 1:6&ndash;8</span>
+            </div>
+            <div class="hebrew-block" lang="he" dir="rtl">
+              <p class="verse-line" data-verse="6"><span class="verse-tag">6</span>וַיֹּאמֶר אֱלֹהִים יְהִי <span class="term-span" data-term="raqia">רָקִיעַ</span> בְּתוֹךְ <span class="term-span" data-term="mayim">הַמָּיִם</span> וִיהִי מַבְדִּיל בֵּין <span class="term-span" data-term="mayim">מַיִם</span> <span class="term-span" data-term="mayim">לָמָיִם</span>׃</p>
+              <p class="verse-line" data-verse="7"><span class="verse-tag">7</span>וַיַּעַשׂ אֱלֹהִים אֶת־<span class="term-span" data-term="raqia">הָרָקִיעַ</span> וַיַּבְדֵּל בֵּין <span class="term-span" data-term="mayim">הַמַּיִם</span> אֲשֶׁר מִתַּחַת <span class="term-span" data-term="raqia">לָרָקִיעַ</span> וּבֵין <span class="term-span" data-term="mayim">הַמַּיִם</span> אֲשֶׁר מֵעַל <span class="term-span" data-term="raqia">לָרָקִיעַ</span> וַיְהִי־כֵן׃</p>
+              <p class="verse-line" data-verse="8"><span class="verse-tag">8</span>וַיִּקְרָא אֱלֹהִים <span class="term-span" data-term="raqia">לָרָקִיעַ</span> <span class="term-span" data-term="shamayim">שָׁמָיִם</span> וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם שֵׁנִי׃</p>
             </div>
           </article>
         </div>
 
         <div id="term-readout" class="term-note" hidden></div>
 
-        <div class="literal-line" id="literal-line">
-          <span class="literal-line-label">Alternate Literal Rendering (v. 6)</span>
-          <p>&ldquo;Let there be a <em>hammered-out expanse</em> in the midst of the waters, and let it keep dividing water from water.&rdquo;</p>
-        </div>
       </section>
 
       <!-- ===============================================================

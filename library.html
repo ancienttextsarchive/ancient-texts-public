@@ -1461,7 +1461,7 @@
        1c. SOURCES DATA
        The reference shelf, in presentation order: translations, Second
        Temple works, ancient texts, Rashi. Not a path — a collection
-       the entries draw on. S_001 is open; the rest follow in order.
+       the entries draw on. S_001 and S_002 are open; the rest follow in order.
        ======================================================================== */
     const SOURCES = [
       {
@@ -1475,11 +1475,11 @@
       },
       {
         num: `S_002`,
-        file: ``,
+        file: `sources-s_002.html`,
         title: `The Open English Bible`,
         range: `2025.6`,
-        status: `Coming soon`,
-        available: false,
+        status: `Full entry`,
+        available: true,
         tags: `The Deep Dive's modern public-domain reading text`
       },
       {
@@ -1908,7 +1908,7 @@
             </div>
 
             <div class="collection-body is-open">
-              <p class="collection-note">Each source gets its own entry: what it is, when it was written, and why the project uses it. The King James Version is open now; the rest follow in order.</p>
+              <p class="collection-note">Each source gets its own entry: what it is, when it was written, and why the project uses it. The King James Version and the Open English Bible are open now; the rest follow in order.</p>
               ${renderTeaEntries(SOURCES)}
             </div>
           </article>
@@ -2015,6 +2015,17 @@
         selectLibraryPath(`sources`);
         const srcGrid = document.getElementById(`sources`);
         if (srcGrid) srcGrid.scrollIntoView();
+      } else {
+        const bookParam = new URLSearchParams(window.location.search).get(`book`);
+        if (bookParam) {
+          const panelId = `book-panel-${bookParam}`;
+          if (document.getElementById(panelId)) {
+            openState.books.add(bookParam);
+            renderCollections();
+            const panel = document.getElementById(panelId);
+            if (panel) panel.scrollIntoView();
+          }
+        }
       }
     });
   </script>

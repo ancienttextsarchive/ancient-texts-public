@@ -168,6 +168,15 @@
       color: var(--on-surface-muted);
       margin: 0 0 var(--space-lg);
     }
+    .series-kicker a,
+    .path-line a {
+      color: inherit;
+      text-decoration: none;
+    }
+    .series-kicker a:hover,
+    .path-line a:hover {
+      text-decoration: underline;
+    }
     .lesson-title {
       font-family: var(--font-headline);
       font-size: var(--display-size);
@@ -1073,15 +1082,48 @@
       }
     }
   
-  </style>
+  
+    /* Listen to this entry - audio player card */
+    .listen-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-2xl);
+    }
+
+    .listen-heading {
+      margin: 0 0 var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .listen-note {
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.96rem;
+      line-height: 1.5;
+    }
+
+    .listen-card audio {
+      display: block;
+      width: 100%;
+      accent-color: var(--primary);
+    }
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <div class="archive-shell">
     <header class="archive-masthead">
-      <p class="series-kicker">The Ancient Texts</p>
-      <p class="path-line">Genesis · Entry 1_008</p>
+      <p class="series-kicker"><a href="index.html">The Ancient Texts</a></p>
+      <p class="path-line"><a href="library.html?book=genesis">Genesis</a> · Entry 1_008</p>
       <h1 class="lesson-title">The Creation of Humanity</h1>
       <p class="lesson-lede">An exploration of Genesis 1:26–28, the heavenly court, the royal “image” (tselem), and the ancient democratization of divine status.</p>
     </header>
@@ -1107,7 +1149,12 @@
       </nav>
 
       <!-- 01 · The Reading -->
-      <section class="entry-section" id="section-01" aria-labelledby="heading-01">
+            <section class="listen-card" aria-label="Listen to this entry">
+        <h2 class="listen-heading">Listen to this entry</h2>
+        <p class="listen-note">A full reading of this entry is coming soon.</p>
+      </section>
+
+<section class="entry-section" id="section-01" aria-labelledby="heading-01">
         <div class="section-head">
           <span class="section-num">01</span>
           <h2 class="section-title" id="heading-01">The Reading</h2>
@@ -1115,6 +1162,26 @@
 
         <div class="reading-passage-card">
           <p class="coord-label">Genesis 1:26–28 · Masoretic Hebrew &amp; Transliteration</p>
+
+          <div class="translations-grid">
+            <div class="translation-col">
+              <p class="coord-label">KJV (Public Domain)</p>
+              <p><span class="verse-num">26</span>And God said, Let us make man in our image, after our likeness: and let them have dominion over the fish of the sea, and over the fowl of the air, and over the cattle, and over all the earth, and over every creeping thing that creepeth upon the earth.</p>
+              <p><span class="verse-num">27</span>So God created man in his own image, in the image of God created he him; male and female created he them.</p>
+              <p><span class="verse-num">28</span>And God blessed them, and God said unto them, Be fruitful, and multiply, and replenish the earth, and subdue it: and have dominion over the fish of the sea, and over the fowl of the air, and over every living thing that moveth upon the earth.</p>
+            </div>
+            <div class="translation-col">
+              <p class="coord-label">OEB · 2025.6</p>
+              <p><span class="verse-num">26</span>Then God said, “Let us make humans who are images of us, who are like us. Let them rule over the fish of the sea, the birds of the sky, the cattle, the whole earth, and all the reptiles that crawl upon the ground.”</p>
+              <p><span class="verse-num">27</span>So God created humans in his image, he created them in the image of God. He created them male and female.</p>
+              <p><span class="verse-num">28</span>Then God blessed them, and said to them: “Be fruitful, grow in number, fill the earth and govern it; rule over the fish of the sea, the birds of the sky, and over every living thing that crawls on the ground,”</p>
+            </div>
+          </div>
+
+          <div class="literal-line">
+            <p class="coord-label">Alternate Literal Rendering</p>
+            <p>When God said, “Let us make human beings in our image, according to our likeness, and let them rule over the fish of the sea, over the birds of the sky, over the livestock, over all the earth, and over every creeping thing that creeps upon the earth,” God created the human being in God’s own image—in the image of God he created him; male and female he created them. And God blessed them, and God said to them, “Be fruitful and multiply, and fill the earth and subdue it, and rule over the fish of the sea, over the birds of the sky, and over every living creature that moves upon the earth.”</p>
+          </div>
           <div class="hebrew-block" lang="he" dir="rtl">
             <span class="hebrew-verse"><span class="verse-tag">1:26</span>וַיֹּאמֶר אֱלֹהִים נַעֲשֶׂה אָדָם בְּצַלְמֵנוּ כִּדְמוּתֵנוּ וְיִרְדּוּ בִדְגַת הַיָּם וּבְעוֹף הַשָּׁמַיִם וּבַבְּהֵמָה וּבְכָל־הָאָרֶץ וּבְכָל־הָרֶמֶשׂ הָרֹמֵשׂ עַל־הָאָרֶץ׃</span>
             <span class="hebrew-verse"><span class="verse-tag">1:27</span>וַיִּבְרָא אֱלֹהִים אֶת־הָאָדָם בְּצַלְמוֹ בְּצֶלֶם אֱלֹהִים בָּרָא אֹתוֹ זָכָר וּנְקֵבָה בָּרָא אֹתָם׃</span>
@@ -1126,26 +1193,6 @@
             <span class="verse-num">27</span>Vayyivra elohim et-ha’adam betsalmo betselem elohim bara oto zachar unqevah bara otam.
             <span class="verse-num">28</span>Vayevarech otam elohim vayomer lahem elohim peru urevu umil’u et-ha’arets vechivshuha uredu bidgat hayyam uve‘of hashshamayim uvechol-chayyah haromeset al-ha’arets.
           </p>
-
-          <div class="literal-line">
-            <p class="coord-label">Alternate Literal Rendering</p>
-            <p>When God said, “Let us make human beings in our image, according to our likeness, and let them rule over the fish of the sea, over the birds of the sky, over the livestock, over all the earth, and over every creeping thing that creeps upon the earth,” God created the human being in God’s own image—in the image of God he created him; male and female he created them. And God blessed them, and God said to them, “Be fruitful and multiply, and fill the earth and subdue it, and rule over the fish of the sea, over the birds of the sky, and over every living creature that moves upon the earth.”</p>
-          </div>
-
-          <div class="translations-grid">
-            <div class="translation-col">
-              <p class="coord-label">OEB · 2025.6</p>
-              <p><span class="verse-num">26</span>Then God said, “Let us make humans who are images of us, who are like us. Let them rule over the fish of the sea, the birds of the sky, the cattle, the whole earth, and all the reptiles that crawl upon the ground.”</p>
-              <p><span class="verse-num">27</span>So God created humans in his image, he created them in the image of God. He created them male and female.</p>
-              <p><span class="verse-num">28</span>Then God blessed them, and said to them: “Be fruitful, grow in number, fill the earth and govern it; rule over the fish of the sea, the birds of the sky, and over every living thing that crawls on the ground,”</p>
-            </div>
-            <div class="translation-col">
-              <p class="coord-label">KJV (Public Domain)</p>
-              <p><span class="verse-num">26</span>And God said, Let us make man in our image, after our likeness: and let them have dominion over the fish of the sea, and over the fowl of the air, and over the cattle, and over all the earth, and over every creeping thing that creepeth upon the earth.</p>
-              <p><span class="verse-num">27</span>So God created man in his own image, in the image of God created he him; male and female created he them.</p>
-              <p><span class="verse-num">28</span>And God blessed them, and God said unto them, Be fruitful, and multiply, and replenish the earth, and subdue it: and have dominion over the fish of the sea, and over the fowl of the air, and over every living thing that moveth upon the earth.</p>
-            </div>
-          </div>
         </div>
 
         

@@ -171,6 +171,15 @@
       color: var(--muted-stone);
       margin: 0 0 var(--space-lg);
     }
+    .series-kicker a,
+    .path-line a {
+      color: inherit;
+      text-decoration: none;
+    }
+    .series-kicker a:hover,
+    .path-line a:hover {
+      text-decoration: underline;
+    }
 
     .lesson-title {
       font-family: var(--font-headline);
@@ -1002,7 +1011,39 @@
       }
     }
   
-  </style>
+  
+    /* Listen to this entry - audio player card */
+    .listen-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-2xl);
+    }
+
+    .listen-heading {
+      margin: 0 0 var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--tracking-label);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .listen-note {
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.96rem;
+      line-height: 1.5;
+    }
+
+    .listen-card audio {
+      display: block;
+      width: 100%;
+      accent-color: var(--primary);
+    }
+</style>
 </head>
 <body>
   <div class="archive-shell">
@@ -1012,8 +1053,8 @@
            HEADER
            ================================================================== -->
       <header class="archive-header">
-        <p class="series-kicker">The Ancient Texts</p>
-        <p class="path-line">Genesis · Entry 1_002</p>
+        <p class="series-kicker"><a href="index.html">The Ancient Texts</a></p>
+        <p class="path-line"><a href="library.html?book=genesis">Genesis</a> · Entry 1_002</p>
         <h1 class="lesson-title">Darkness, the Deep, and the First Light</h1>
         <p class="lesson-lede">Genesis 1:2–5 — Before dry land or sun, a voice speaks light into a dark, watery deep and draws the first boundary of time.</p>
       </header>
@@ -1043,7 +1084,12 @@
       <main class="lesson-body">
 
         <!-- 01 · THE READING -->
-        <section id="section-01" class="entry-section">
+                <section class="listen-card" aria-label="Listen to this entry">
+          <h2 class="listen-heading">Listen to this entry</h2>
+          <p class="listen-note">A full reading of this entry is coming soon.</p>
+        </section>
+
+<section id="section-01" class="entry-section">
           <h2 class="section-heading">
             <span class="section-num">01</span>
             <span class="section-sep">·</span>
@@ -1062,31 +1108,18 @@
           </div>
 
           <div class="reading-stack">
-            <!-- Hebrew -->
-            <div class="reading-panel reading-panel--primary">
-              <p class="panel-label">
-                <span>Hebrew</span>
-                <span class="panel-subnote">Masoretic Text</span>
-              </p>
-              <p class="hebrew-block" lang="he" dir="rtl">
-                <span class="verse-span" data-v="2">וְהָאָרֶץ הָיְתָה תֹהוּ וָבֹהוּ וְחֹשֶׁךְ עַל־פְּנֵי תְהוֹם וְרוּחַ אֱלֹהִים מְרַחֶפֶת עַל־פְּנֵי הַמָּיִם׃</span>
-                <span class="verse-span" data-v="3">וַיֹּאמֶר אֱלֹהִים יְהִי אוֹר וַיְהִי־אוֹר׃</span>
-                <span class="verse-span" data-v="4">וַיַּרְא אֱלֹהִים אֶת־הָאוֹר כִּי־טוֹב וַיַּבְדֵּל אֱלֹהִים בֵּין הָאוֹר וּבֵין הַחֹשֶׁךְ׃</span>
-                <span class="verse-span" data-v="5">וַיִּקְרָא אֱלֹהִים לָאוֹר יוֹם וְלַחֹשֶׁךְ קָרָא לָיְלָה וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם אֶחָד׃</span>
-              </p>
-            </div>
 
-            <!-- Transliteration -->
+            <!-- KJV -->
             <div class="reading-panel">
               <p class="panel-label">
-                <span>Transliteration</span>
-                <span class="panel-subnote">Romanized Reading</span>
+                <span>KJV</span>
+                <span class="panel-subnote">Traditional Literary Voice</span>
               </p>
-              <p class="translit-block">
-                <span class="verse-span" data-v="2">Veha’aretz hayetah tohu vabohu vechoshekh al-penei tehom veruach elohim merachefet al-penei hammayim.</span>
-                <span class="verse-span" data-v="3">Vayomer elohim yehi or vayehi-or.</span>
-                <span class="verse-span" data-v="4">Vayar elohim et-ha’or ki-tov vayavdel elohim bein ha’or uvein hachoshekh.</span>
-                <span class="verse-span" data-v="5">Vayiqra elohim la’or yom velachoshekh qara laylah vayehi-erev vayehi-voqer yom echad.</span>
+              <p class="english-block english-block--kjv">
+                <span class="verse-span" data-v="2">And the earth was without form, and void; and darkness was upon the face of the deep. And the Spirit of God moved upon the face of the waters.</span>
+                <span class="verse-span" data-v="3">And God said, Let there be light: and there was light.</span>
+                <span class="verse-span" data-v="4">And God saw the light, that it was good: and God divided the light from the darkness.</span>
+                <span class="verse-span" data-v="5">And God called the light Day, and the darkness he called Night. And the evening and the morning were the first day.</span>
               </p>
             </div>
 
@@ -1104,17 +1137,30 @@
               </p>
             </div>
 
-            <!-- KJV -->
+            <!-- Transliteration -->
             <div class="reading-panel">
               <p class="panel-label">
-                <span>KJV</span>
-                <span class="panel-subnote">Traditional Literary Voice</span>
+                <span>Transliteration</span>
+                <span class="panel-subnote">Romanized Reading</span>
               </p>
-              <p class="english-block english-block--kjv">
-                <span class="verse-span" data-v="2">And the earth was without form, and void; and darkness was upon the face of the deep. And the Spirit of God moved upon the face of the waters.</span>
-                <span class="verse-span" data-v="3">And God said, Let there be light: and there was light.</span>
-                <span class="verse-span" data-v="4">And God saw the light, that it was good: and God divided the light from the darkness.</span>
-                <span class="verse-span" data-v="5">And God called the light Day, and the darkness he called Night. And the evening and the morning were the first day.</span>
+              <p class="translit-block">
+                <span class="verse-span" data-v="2">Veha’aretz hayetah tohu vabohu vechoshekh al-penei tehom veruach elohim merachefet al-penei hammayim.</span>
+                <span class="verse-span" data-v="3">Vayomer elohim yehi or vayehi-or.</span>
+                <span class="verse-span" data-v="4">Vayar elohim et-ha’or ki-tov vayavdel elohim bein ha’or uvein hachoshekh.</span>
+                <span class="verse-span" data-v="5">Vayiqra elohim la’or yom velachoshekh qara laylah vayehi-erev vayehi-voqer yom echad.</span>
+              </p>
+            </div>
+            <!-- Hebrew -->
+            <div class="reading-panel reading-panel--primary">
+              <p class="panel-label">
+                <span>Hebrew</span>
+                <span class="panel-subnote">Masoretic Text</span>
+              </p>
+              <p class="hebrew-block" lang="he" dir="rtl">
+                <span class="verse-span" data-v="2">וְהָאָרֶץ הָיְתָה תֹהוּ וָבֹהוּ וְחֹשֶׁךְ עַל־פְּנֵי תְהוֹם וְרוּחַ אֱלֹהִים מְרַחֶפֶת עַל־פְּנֵי הַמָּיִם׃</span>
+                <span class="verse-span" data-v="3">וַיֹּאמֶר אֱלֹהִים יְהִי אוֹר וַיְהִי־אוֹר׃</span>
+                <span class="verse-span" data-v="4">וַיַּרְא אֱלֹהִים אֶת־הָאוֹר כִּי־טוֹב וַיַּבְדֵּל אֱלֹהִים בֵּין הָאוֹר וּבֵין הַחֹשֶׁךְ׃</span>
+                <span class="verse-span" data-v="5">וַיִּקְרָא אֱלֹהִים לָאוֹר יוֹם וְלַחֹשֶׁךְ קָרָא לָיְלָה וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם אֶחָד׃</span>
               </p>
             </div>
           </div>

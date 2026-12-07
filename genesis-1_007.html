@@ -180,6 +180,15 @@
       letter-spacing: var(--label-tracking);
       color: var(--on-surface-variant);
     }
+    .series-kicker a,
+    .path-line a {
+      color: inherit;
+      text-decoration: none;
+    }
+    .series-kicker a:hover,
+    .path-line a:hover {
+      text-decoration: underline;
+    }
 
     .lesson-title {
       margin: 0 auto var(--space-md);
@@ -1138,15 +1147,48 @@
       }
     }
   
-  </style>
+  
+    /* Listen to this entry - audio player card */
+    .listen-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-2xl);
+    }
+
+    .listen-heading {
+      margin: 0 0 var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .listen-note {
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.96rem;
+      line-height: 1.5;
+    }
+
+    .listen-card audio {
+      display: block;
+      width: 100%;
+      accent-color: var(--primary);
+    }
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to entry content</a>
 
   <div class="archive-shell">
     <header class="archive-masthead">
-      <p class="series-kicker">The Ancient Texts</p>
-      <p class="path-line">Genesis · Entry 1_007</p>
+      <p class="series-kicker"><a href="index.html">The Ancient Texts</a></p>
+      <p class="path-line"><a href="library.html?book=genesis">Genesis</a> · Entry 1_007</p>
       <h1 class="lesson-title">Living Creatures of the Earth</h1>
       <p class="lesson-lede">An exploration of Genesis 1:24–25, the land brought to life, and the double agency of earth and maker.</p>
     </header>
@@ -1179,10 +1221,26 @@
 
     <main id="main-content">
       <!-- 01. THE READING -->
-      <section class="entry-section" id="section-01" aria-labelledby="heading-01">
+            <section class="listen-card" aria-label="Listen to this entry">
+        <h2 class="listen-heading">Listen to this entry</h2>
+        <p class="listen-note">A full reading of this entry is coming soon.</p>
+      </section>
+
+<section class="entry-section" id="section-01" aria-labelledby="heading-01">
         <div class="section-header">
           <span class="section-num">01</span>
           <h2 class="section-title" id="heading-01">The Reading</h2>
+        </div>
+
+        <div class="translation-grid">
+          <article class="translation-card">
+            <p class="well-label">KJV · King James Version (Public Domain)</p>
+            <p>And God said, Let the earth bring forth the living creature after his kind, cattle, and creeping thing, and beast of the earth after his kind: and it was so. And God made the beast of the earth after his kind, and cattle after their kind, and every thing that creepeth upon the earth after his kind: and God saw that it was good.</p>
+          </article>
+          <article class="translation-card">
+            <p class="well-label">OEB · Open English Bible (Public Domain)</p>
+            <p>Then God said, “Let the earth produce all kinds of living creatures: cattle and reptiles and wild beasts.” It was so. So God made all the different kinds of wild beasts, and the cattle, and everything that crawls upon the ground. God saw that it was good.</p>
+          </article>
         </div>
 
         <div class="scripture-well">
@@ -1197,17 +1255,6 @@
             Vayomer elohim totze ha’aretz nefesh chayah leminah behemah varames vechayeto-erets leminah vayehi-khen. Vaya‘as elohim et-chayyat ha’aretz leminah ve’et-habbehemah leminah ve’et kol-remes ha’adamah leminehu vayyar’ elohim ki-tov.
           </p>
 
-        </div>
-
-        <div class="translation-grid">
-          <article class="translation-card">
-            <p class="well-label">OEB · Open English Bible (Public Domain)</p>
-            <p>Then God said, “Let the earth produce all kinds of living creatures: cattle and reptiles and wild beasts.” It was so. So God made all the different kinds of wild beasts, and the cattle, and everything that crawls upon the ground. God saw that it was good.</p>
-          </article>
-          <article class="translation-card">
-            <p class="well-label">KJV · King James Version (Public Domain)</p>
-            <p>And God said, Let the earth bring forth the living creature after his kind, cattle, and creeping thing, and beast of the earth after his kind: and it was so. And God made the beast of the earth after his kind, and cattle after their kind, and every thing that creepeth upon the earth after his kind: and God saw that it was good.</p>
-          </article>
         </div>
 
         <!-- Syntax Comparison Toggle -->

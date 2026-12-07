@@ -184,6 +184,15 @@
       color: var(--on-surface-variant);
       margin: 0 0 var(--space-md);
     }
+    .series-kicker a,
+    .path-line a {
+      color: inherit;
+      text-decoration: none;
+    }
+    .series-kicker a:hover,
+    .path-line a:hover {
+      text-decoration: underline;
+    }
 
     .lesson-title {
       font-family: var(--font-headline);
@@ -1465,15 +1474,48 @@
       }
     }
   
-  </style>
+  
+    /* Listen to this entry - audio player card */
+    .listen-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-2xl);
+    }
+
+    .listen-heading {
+      margin: 0 0 var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .listen-note {
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.96rem;
+      line-height: 1.5;
+    }
+
+    .listen-card audio {
+      display: block;
+      width: 100%;
+      accent-color: var(--primary);
+    }
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to entry</a>
 
   <div class="archive-shell">
     <header class="archive-masthead">
-      <p class="series-kicker">The Ancient Texts</p>
-      <p class="path-line">Genesis · Entry 1_005</p>
+      <p class="series-kicker"><a href="index.html">The Ancient Texts</a></p>
+      <p class="path-line"><a href="library.html?book=genesis">Genesis</a> · Entry 1_005</p>
       <h1 class="lesson-title">Lights in the Expanse</h1>
       <p class="lesson-lede">An exploration of Genesis 1:14–19, its historical world, and the language that shapes it.</p>
     </header>
@@ -1499,7 +1541,12 @@
 
     <main id="main-content">
       <!-- 01 · THE READING -->
-      <section class="entry-section" id="section-01">
+            <section class="listen-card" aria-label="Listen to this entry">
+        <h2 class="listen-heading">Listen to this entry</h2>
+        <p class="listen-note">A full reading of this entry is coming soon.</p>
+      </section>
+
+<section class="entry-section" id="section-01">
         <div class="section-header">
           <span class="section-num">01 · The Reading</span>
           <h2 class="section-title">Genesis 1:14–19</h2>
@@ -1516,26 +1563,6 @@
         <div class="syntax-note-box" id="syntax-note-box" aria-live="polite">
           <p class="syntax-note-title" id="syntax-note-title">Functional Lamp Model — Liturgical Timekeepers</p>
           <p id="syntax-note-copy">Priestly Hebrew calls them <em>me’orot</em> — “lamps” on one reading — installed in the sky/expanse (<em>raqia</em>) to govern day and night and mark <em>mo’adim</em> (“appointed times”).</p>
-        </div>
-
-        <div class="reading-well">
-          <div class="reading-well-head">
-            <span class="well-kicker">Masoretic Hebrew</span>
-          </div>
-
-          <p class="hebrew-passage" lang="he" dir="rtl">
-            <span class="hebrew-verse"><span class="verse-tag">1:14</span>וַיֹּאמֶר אֱלֹהִים יְהִי מְאֹרֹת בִּרְקִיעַ הַשָּׁמַיִם לְהַבְדִּיל בֵּין הַיּוֹם וּבֵין הַלָּיְלָה וְהָיוּ לְאֹתֹת וּלְמוֹעֲדִים וּלְיָמִים וְשָׁנִים׃</span>
-            <span class="hebrew-verse"><span class="verse-tag">1:15</span>וְהָיוּ לִמְאוֹרֹת בִּרְקִיעַ הַשָּׁמַיִם לְהָאִיר עַל־הָאָרֶץ וַיְהִי־כֵן׃</span>
-            <span class="hebrew-verse"><span class="verse-tag">1:16</span>וַיַּעַשׂ אֱלֹהִים אֶת־שְׁנֵי הַמְּאֹרֹת הַגְּדֹלִים אֶת־הַמָּאוֹר הַגָּדֹל לְמֶמְשֶׁלֶת הַיּוֹם וְאֶת־הַמָּאוֹר הַקָּטֹן לְמֶמְשֶׁלֶת הַלַּיְלָה וְאֵת הַכּוֹכָבִים׃</span>
-            <span class="hebrew-verse"><span class="verse-tag">1:17</span>וַיִּתֵּן אֹתָם אֱלֹהִים בִּרְקִיעַ הַשָּׁמָיִם לְהָאִיר עַל־הָאָרֶץ׃</span>
-            <span class="hebrew-verse"><span class="verse-tag">1:18</span>וְלִמְשֹׁל בַּיּוֹם וּבַלַּיְלָה וּלְהַבְדִּיל בֵּין הָאוֹר וּבֵין הַחֹשֶׁךְ וַיַּרְא אֱלֹהִים כִּי־טוֹב׃</span>
-            <span class="hebrew-verse"><span class="verse-tag">1:19</span>וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם רְבִיעִי׃</span>
-          </p>
-
-          <div class="translit-block">
-            <span class="translit-label">Transliteration</span>
-            Vayomer elohim yehi me’orot bireqia hashamayim lehavdil bein hayom uvein hallaylah vehayu le’otot ulemo’adim uleyamim veshanim. Vehayu lime’orot bireqia hashamayim leha’ir al-ha’aretz vayehi-khen. Vaya’as elohim et-shenei hamme’orot hagedolim et-hamma’or hagadol lememshelet hayom ve’et-hamma’or haqaton lememshelet hallaylah ve’et hakkokhavim. Vayitten otam elohim bireqia hashamayim leha’ir al-ha’aretz. Velimshol bayom uvallaylah ulehavdil bein ha’or uvein hachoshekh vayar elohim ki-tov. Vayehi-erev vayehi-boqer yom revi’i.
-          </div>
         </div>
 
         <!-- Side by Side KJV and OEB -->
@@ -1564,6 +1591,26 @@
         <div class="literal-line" id="literal-line">
           <span class="literal-line-label" id="literal-line-label">Alternate Literal Rendering (v. 14, v. 16)</span>
           <p>“Let there be <em>lights</em> in the hammered-out expanse of the heavens to divide between the day and the night; and let them serve as <em>signs</em> and for <em>appointed times</em>… And God made the two great lights: the <em>greater light to rule the day</em>, and the <em>lesser light to rule the night</em>—and the stars.”</p>
+        </div>
+
+        <div class="reading-well">
+          <div class="reading-well-head">
+            <span class="well-kicker">Masoretic Hebrew</span>
+          </div>
+
+          <p class="hebrew-passage" lang="he" dir="rtl">
+            <span class="hebrew-verse"><span class="verse-tag">1:14</span>וַיֹּאמֶר אֱלֹהִים יְהִי מְאֹרֹת בִּרְקִיעַ הַשָּׁמַיִם לְהַבְדִּיל בֵּין הַיּוֹם וּבֵין הַלָּיְלָה וְהָיוּ לְאֹתֹת וּלְמוֹעֲדִים וּלְיָמִים וְשָׁנִים׃</span>
+            <span class="hebrew-verse"><span class="verse-tag">1:15</span>וְהָיוּ לִמְאוֹרֹת בִּרְקִיעַ הַשָּׁמַיִם לְהָאִיר עַל־הָאָרֶץ וַיְהִי־כֵן׃</span>
+            <span class="hebrew-verse"><span class="verse-tag">1:16</span>וַיַּעַשׂ אֱלֹהִים אֶת־שְׁנֵי הַמְּאֹרֹת הַגְּדֹלִים אֶת־הַמָּאוֹר הַגָּדֹל לְמֶמְשֶׁלֶת הַיּוֹם וְאֶת־הַמָּאוֹר הַקָּטֹן לְמֶמְשֶׁלֶת הַלַּיְלָה וְאֵת הַכּוֹכָבִים׃</span>
+            <span class="hebrew-verse"><span class="verse-tag">1:17</span>וַיִּתֵּן אֹתָם אֱלֹהִים בִּרְקִיעַ הַשָּׁמָיִם לְהָאִיר עַל־הָאָרֶץ׃</span>
+            <span class="hebrew-verse"><span class="verse-tag">1:18</span>וְלִמְשֹׁל בַּיּוֹם וּבַלַּיְלָה וּלְהַבְדִּיל בֵּין הָאוֹר וּבֵין הַחֹשֶׁךְ וַיַּרְא אֱלֹהִים כִּי־טוֹב׃</span>
+            <span class="hebrew-verse"><span class="verse-tag">1:19</span>וַיְהִי־עֶרֶב וַיְהִי־בֹקֶר יוֹם רְבִיעִי׃</span>
+          </p>
+
+          <div class="translit-block">
+            <span class="translit-label">Transliteration</span>
+            Vayomer elohim yehi me’orot bireqia hashamayim lehavdil bein hayom uvein hallaylah vehayu le’otot ulemo’adim uleyamim veshanim. Vehayu lime’orot bireqia hashamayim leha’ir al-ha’aretz vayehi-khen. Vaya’as elohim et-shenei hamme’orot hagedolim et-hamma’or hagadol lememshelet hayom ve’et-hamma’or haqaton lememshelet hallaylah ve’et hakkokhavim. Vayitten otam elohim bireqia hashamayim leha’ir al-ha’aretz. Velimshol bayom uvallaylah ulehavdil bein ha’or uvein hachoshekh vayar elohim ki-tov. Vayehi-erev vayehi-boqer yom revi’i.
+          </div>
         </div>
       </section>
 

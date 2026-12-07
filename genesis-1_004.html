@@ -199,6 +199,15 @@
       color: var(--on-surface-muted);
       margin: 0 0 var(--space-md);
     }
+    .series-kicker a,
+    .path-line a {
+      color: inherit;
+      text-decoration: none;
+    }
+    .series-kicker a:hover,
+    .path-line a:hover {
+      text-decoration: underline;
+    }
 
     .lesson-title {
       font-family: var(--font-headline);
@@ -1196,15 +1205,48 @@
       }
     }
   
-  </style>
+  
+    /* Listen to this entry - audio player card */
+    .listen-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-2xl);
+    }
+
+    .listen-heading {
+      margin: 0 0 var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .listen-note {
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.96rem;
+      line-height: 1.5;
+    }
+
+    .listen-card audio {
+      display: block;
+      width: 100%;
+      accent-color: var(--primary);
+    }
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to entry content</a>
 
   <div class="archive-shell">
     <header class="archive-masthead">
-      <p class="series-kicker">The Ancient Texts</p>
-      <p class="path-line">Genesis · Entry 1_004</p>
+      <p class="series-kicker"><a href="index.html">The Ancient Texts</a></p>
+      <p class="path-line"><a href="library.html?book=genesis">Genesis</a> · Entry 1_004</p>
       <h1 class="lesson-title">Dry Land, Seas, and the First Green</h1>
       <p class="lesson-lede">An exploration of Genesis 1:9–13, its historical world, and the language that shapes it.</p>
     </header>
@@ -1230,11 +1272,33 @@
 
     <main id="main-content">
       <!-- SECTION 01: THE READING -->
-      <section class="entry-section" id="section-01" aria-labelledby="heading-01">
+            <section class="listen-card" aria-label="Listen to this entry">
+        <h2 class="listen-heading">Listen to this entry</h2>
+        <p class="listen-note">A full reading of this entry is coming soon.</p>
+      </section>
+
+<section class="entry-section" id="section-01" aria-labelledby="heading-01">
         <h2 class="section-heading" id="heading-01"><span class="section-heading-num">01 ·</span> The Reading</h2>
         <span class="verse-badge">Genesis 1:9–13 · Day Three · Priestly Tradition</span>
 
         <div class="reading-stack">
+
+          <div class="translations-grid">
+            <article class="translation-card">
+              <p class="mono-label">KJV (Public Domain)</p>
+              <p><strong>9</strong> And God said, Let the waters under the heaven be gathered together unto one place, and let the dry land appear: and it was so. <strong>10</strong> And God called the dry land Earth; and the gathering together of the waters called he Seas: and God saw that it was good. <strong>11</strong> And God said, Let the earth bring forth grass, the herb yielding seed, and the fruit tree yielding fruit after his kind, whose seed is in itself, upon the earth: and it was so. <strong>12</strong> And the earth brought forth grass, and herb yielding seed after his kind, and the tree yielding fruit, whose seed was in itself, after his kind: and God saw that it was good. <strong>13</strong> And the evening and the morning were the third day.</p>
+            </article>
+
+            <article class="translation-card">
+              <p class="mono-label">OEB (Public Domain)</p>
+              <p><strong>9</strong> Then God said, “Let the waters under the sky be gathered together, and let the dry ground appear.” It was so. <strong>10</strong> God called the dry ground ‘land’ and he called the gathered waters ‘seas’. God saw that it was good. <strong>11</strong> God said, “Let the earth put forth vegetation: Plants on the earth which yield their own kind of seed, and trees that bear fruits in which are their own seed.” It was so. <strong>12</strong> The earth sprouted vegetation: seed-bearing plants, and trees with seed-bearing fruit. God saw that it was good. <strong>13</strong> There was an evening and a morning, making the third day.</p>
+            </article>
+          </div>
+
+          <div class="literal-callout">
+            <p class="mono-label">Alternate Literal Rendering (v. 11)</p>
+            <p>“Let the earth green-forth greenery (<em>tadshe’ ha’aretz deshe</em>), herbage seeding seed, fruit-tree making fruit according to its kind, whose seed is in it upon the earth.” English translations separate the verb and noun (“bring forth grass” in KJV, “put forth vegetation” in OEB), masking the Hebrew cognate wordplay that bonds the earth directly to its green covering.</p>
+          </div>
           <div class="hebrew-block">
             <p class="mono-label">Masoretic Hebrew</p>
             <div class="hebrew-verses" lang="he" dir="rtl">
@@ -1255,23 +1319,6 @@
               <strong>12</strong> Vatotze ha’aretz deshe esev mazria zera leminehu ve’etz oseh-pri asher zar’o-vo leminehu vayar elohim ki-tov.
               <strong>13</strong> Vayehi-erev vayehi-voqer yom shelishi.
             </p>
-          </div>
-
-          <div class="translations-grid">
-            <article class="translation-card">
-              <p class="mono-label">KJV (Public Domain)</p>
-              <p><strong>9</strong> And God said, Let the waters under the heaven be gathered together unto one place, and let the dry land appear: and it was so. <strong>10</strong> And God called the dry land Earth; and the gathering together of the waters called he Seas: and God saw that it was good. <strong>11</strong> And God said, Let the earth bring forth grass, the herb yielding seed, and the fruit tree yielding fruit after his kind, whose seed is in itself, upon the earth: and it was so. <strong>12</strong> And the earth brought forth grass, and herb yielding seed after his kind, and the tree yielding fruit, whose seed was in itself, after his kind: and God saw that it was good. <strong>13</strong> And the evening and the morning were the third day.</p>
-            </article>
-
-            <article class="translation-card">
-              <p class="mono-label">OEB (Public Domain)</p>
-              <p><strong>9</strong> Then God said, “Let the waters under the sky be gathered together, and let the dry ground appear.” It was so. <strong>10</strong> God called the dry ground ‘land’ and he called the gathered waters ‘seas’. God saw that it was good. <strong>11</strong> God said, “Let the earth put forth vegetation: Plants on the earth which yield their own kind of seed, and trees that bear fruits in which are their own seed.” It was so. <strong>12</strong> The earth sprouted vegetation: seed-bearing plants, and trees with seed-bearing fruit. God saw that it was good. <strong>13</strong> There was an evening and a morning, making the third day.</p>
-            </article>
-          </div>
-
-          <div class="literal-callout">
-            <p class="mono-label">Alternate Literal Rendering (v. 11)</p>
-            <p>“Let the earth green-forth greenery (<em>tadshe’ ha’aretz deshe</em>), herbage seeding seed, fruit-tree making fruit according to its kind, whose seed is in it upon the earth.” English translations separate the verb and noun (“bring forth grass” in KJV, “put forth vegetation” in OEB), masking the Hebrew cognate wordplay that bonds the earth directly to its green covering.</p>
           </div>
 
           <!-- Interactive 2: Syntax & Agency Toggle -->

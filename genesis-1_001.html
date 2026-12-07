@@ -158,6 +158,15 @@
       text-transform: uppercase;
       color: var(--secondary);
     }
+    .series-kicker a,
+    .path-line a {
+      color: inherit;
+      text-decoration: none;
+    }
+    .series-kicker a:hover,
+    .path-line a:hover {
+      text-decoration: underline;
+    }
     .lesson-title {
       margin: 0;
       font-family: var(--font-headline);
@@ -352,10 +361,19 @@
       color: var(--tertiary);
     }
     .word-inspector-bar {
-      background-color: var(--surface-container);
-      border-left: 2px solid var(--tertiary);
-      padding: var(--space-md) var(--space-lg);
+      margin-top: var(--space-lg);
+      border: var(--hairline);
+      background-color: var(--surface-container-low);
+      padding: var(--space-lg);
       margin-bottom: var(--space-lg);
+    }
+    .inspector-word-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .inspector-grid {
       display: grid;
       grid-template-columns: auto 1fr;
       gap: var(--space-sm) var(--space-lg);
@@ -827,7 +845,7 @@
       .tea-panel {
         padding: var(--space-lg) var(--space-md);
       }
-      .word-inspector-bar {
+      .inspector-grid {
         grid-template-columns: 1fr;
       }
       .evidence-item {
@@ -859,7 +877,39 @@
       color: var(--tertiary);
     }
   
-  </style>
+  
+    /* Listen to this entry - audio player card */
+    .listen-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-2xl);
+    }
+
+    .listen-heading {
+      margin: 0 0 var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--tracking-label);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .listen-note {
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.96rem;
+      line-height: 1.5;
+    }
+
+    .listen-card audio {
+      display: block;
+      width: 100%;
+      accent-color: var(--primary);
+    }
+</style>
 </head>
 <body id="top">
   <div class="archive-shell">
@@ -868,8 +918,8 @@
          HEADER
          ================================================================= -->
     <header class="archive-masthead">
-      <p class="series-kicker">The Ancient Texts</p>
-      <p class="path-line">Genesis · Entry 1_001</p>
+      <p class="series-kicker"><a href="index.html">The Ancient Texts</a></p>
+      <p class="path-line"><a href="library.html?book=genesis">Genesis</a> · Entry 1_001</p>
       <h1 class="lesson-title">When God Began</h1>
       <p class="lesson-lede">
         The opening sentence of the Hebrew Bible—an act of cosmic ordering, on one reading, balanced on a grammatical tightrope.
@@ -883,61 +933,61 @@
       <p class="contents-label">In This Entry</p>
       <ol class="contents-list">
         <li class="contents-item">
-          <a class="contents-link" href="#section-01">
+          <a class="contents-link" href="#sec-01">
             <span class="contents-num">01</span>
             <span class="contents-title">The Reading</span>
           </a>
         </li>
         <li class="contents-item">
-          <a class="contents-link" href="#section-02">
+          <a class="contents-link" href="#sec-02">
             <span class="contents-num">02</span>
             <span class="contents-title">Origins at a Glance</span>
           </a>
         </li>
         <li class="contents-item">
-          <a class="contents-link" href="#section-03">
+          <a class="contents-link" href="#sec-03">
             <span class="contents-num">03</span>
             <span class="contents-title">Set the Scene + Life in Their World</span>
           </a>
         </li>
         <li class="contents-item">
-          <a class="contents-link" href="#section-04">
+          <a class="contents-link" href="#sec-04">
             <span class="contents-num">04</span>
             <span class="contents-title">The Historical Record</span>
           </a>
         </li>
         <li class="contents-item">
-          <a class="contents-link" href="#section-05">
+          <a class="contents-link" href="#sec-05">
             <span class="contents-num">05</span>
             <span class="contents-title">Language Under the Lens</span>
           </a>
         </li>
         <li class="contents-item">
-          <a class="contents-link" href="#section-06">
+          <a class="contents-link" href="#sec-06">
             <span class="contents-num">06</span>
             <span class="contents-title">Read Between the Lines</span>
           </a>
         </li>
         <li class="contents-item">
-          <a class="contents-link" href="#section-07">
+          <a class="contents-link" href="#sec-07">
             <span class="contents-num">07</span>
             <span class="contents-title">Ancient Tea</span>
           </a>
         </li>
         <li class="contents-item">
-          <a class="contents-link" href="#section-08">
+          <a class="contents-link" href="#sec-08">
             <span class="contents-num">08</span>
             <span class="contents-title">The Human Connection</span>
           </a>
         </li>
         <li class="contents-item">
-          <a class="contents-link" href="#section-09">
+          <a class="contents-link" href="#sec-09">
             <span class="contents-num">09</span>
             <span class="contents-title">Consider This</span>
           </a>
         </li>
         <li class="contents-item">
-          <a class="contents-link" href="#section-10">
+          <a class="contents-link" href="#sec-10">
             <span class="contents-num">10</span>
             <span class="contents-title">Follow the Evidence</span>
           </a>
@@ -950,7 +1000,12 @@
       <!-- ===============================================================
            01 · THE READING
            =============================================================== -->
-      <section id="section-01" class="lesson-section">
+            <section class="listen-card" aria-label="Listen to this entry">
+        <h2 class="listen-heading">Listen to this entry</h2>
+        <p class="listen-note">A full reading of this entry is coming soon.</p>
+      </section>
+
+<section id="sec-01" class="lesson-section">
         <h2 class="section-heading">
           <span class="section-num">01 ·</span>
           <span>The Reading</span>
@@ -958,6 +1013,22 @@
         <p class="passage-reference">Genesis 1:1</p>
 
         <div class="reading-plate">
+          <div class="reading-versions">
+            <div class="version-block">
+              <span class="voice-label">KJV</span>
+              <p class="translation-text"><span class="syntax-highlight">In the beginning</span> God created the heaven and the earth.</p>
+            </div>
+            <div class="version-block">
+              <span class="voice-label">OEB · 2025.6</span>
+              <p class="translation-text">In the beginning <span class="syntax-highlight">when God created</span> the heavens and the earth,</p>
+            </div>
+            <div class="version-block">
+              <span class="voice-label">Transliteration</span>
+              <p class="translit-text"><em>Bereshit</em> bara elohim et hashamayim ve’et ha’aretz.</p>
+            </div>
+          </div>
+          <p class="source-line">On the temporal reading, this sentence continues into the following verses — verse 1 should not be read in isolation. OEB text: Open English Bible, 2025.6 release (U.S. spelling).</p>
+
           <span class="voice-label">Hebrew (Select a word to inspect)</span>
           <div class="hebrew-interactive-line" role="group" aria-label="Genesis 1:1 Hebrew word-by-word inspector">
             <button type="button" class="hebrew-token" data-idx="0" aria-pressed="true" onclick="selectHebrewWord(0)">בְּרֵאשִׁית</button>
@@ -970,38 +1041,33 @@
           </div>
 
           <div class="word-inspector-bar" id="word-inspector" aria-live="polite">
-            <span class="inspector-hebrew" id="insp-hebrew">בְּרֵאשִׁית</span>
-            <div class="inspector-meta">
+            <div class="inspector-word-row" role="group" aria-label="Select a word to inspect">
+              <button type="button" class="tab-btn inspector-word-btn" data-idx="0" aria-pressed="true" onclick="selectHebrewWord(0)">Bereshit</button>
+              <button type="button" class="tab-btn inspector-word-btn" data-idx="1" aria-pressed="false" onclick="selectHebrewWord(1)">Bara</button>
+              <button type="button" class="tab-btn inspector-word-btn" data-idx="2" aria-pressed="false" onclick="selectHebrewWord(2)">Elohim</button>
+              <button type="button" class="tab-btn inspector-word-btn" data-idx="3" aria-pressed="false" onclick="selectHebrewWord(3)">Et</button>
+              <button type="button" class="tab-btn inspector-word-btn" data-idx="4" aria-pressed="false" onclick="selectHebrewWord(4)">Hashamayim</button>
+              <button type="button" class="tab-btn inspector-word-btn" data-idx="5" aria-pressed="false" onclick="selectHebrewWord(5)">Ve’et</button>
+              <button type="button" class="tab-btn inspector-word-btn" data-idx="6" aria-pressed="false" onclick="selectHebrewWord(6)">Ha’aretz</button>
+            </div>
+            <div class="inspector-grid">
+              <span class="inspector-hebrew" id="insp-hebrew">בְּרֵאשִׁית</span>
+              <div class="inspector-meta">
               <span class="inspector-translit" id="insp-translit">Bereshit</span>
               <span class="inspector-gloss" id="insp-gloss">“In [the] beginning” or “When [God] began”</span>
               <span class="inspector-badge" id="insp-badge">Gen 1:1 · Strong’s H7225</span>
               <span class="inspector-parse" id="insp-parse">Preposition <em>be-</em> (“in”) + noun <em>reshit</em> (“beginning”), probably in construct state — “in the beginning of” something that follows.</span>
               <span class="inspector-note" id="insp-note">Noun <em>reshit</em>, from <em>rosh</em> (“head”). The Masoretic vocalization has no definite article (<em>be-</em>, not <em>ba-</em>) — so the opening may introduce a temporal clause, my rendering “When God began to create…”, rather than stand alone as “In the beginning God created…”.</span>
+              </div>
             </div>
           </div>
-
-          <div class="reading-versions">
-            <div class="version-block">
-              <span class="voice-label">Transliteration</span>
-              <p class="translit-text"><em>Bereshit</em> bara elohim et hashamayim ve’et ha’aretz.</p>
-            </div>
-            <div class="version-block">
-              <span class="voice-label">OEB · 2025.6</span>
-              <p class="translation-text">In the beginning <span class="syntax-highlight">when God created</span> the heavens and the earth,</p>
-            </div>
-            <div class="version-block">
-              <span class="voice-label">KJV</span>
-              <p class="translation-text"><span class="syntax-highlight">In the beginning</span> God created the heaven and the earth.</p>
-            </div>
-          </div>
-          <p class="source-line">On the temporal reading, this sentence continues into the following verses — verse 1 should not be read in isolation. OEB text: Open English Bible, 2025.6 release (U.S. spelling).</p>
         </div>
       </section>
 
       <!-- ===============================================================
            02 · ORIGINS AT A GLANCE
            =============================================================== -->
-      <section id="section-02" class="lesson-section reveal-section">
+      <section id="sec-02" class="lesson-section reveal-section">
         <h2 class="section-heading">
           <span class="section-num">02 ·</span>
           <span>Origins at a Glance</span>
@@ -1038,7 +1104,7 @@
       <!-- ===============================================================
            03 · SET THE SCENE + LIFE IN THEIR WORLD
            =============================================================== -->
-      <section id="section-03" class="lesson-section reveal-section">
+      <section id="sec-03" class="lesson-section reveal-section">
         <h2 class="section-heading">
           <span class="section-num">03 ·</span>
           <span>Set the Scene + Life in Their World</span>
@@ -1059,7 +1125,7 @@
       <!-- ===============================================================
            04 · THE HISTORICAL RECORD
            =============================================================== -->
-      <section id="section-04" class="lesson-section reveal-section">
+      <section id="sec-04" class="lesson-section reveal-section">
         <h2 class="section-heading">
           <span class="section-num">04 ·</span>
           <span>The Historical Record</span>
@@ -1128,7 +1194,7 @@
       <!-- ===============================================================
            05 · LANGUAGE UNDER THE LENS
            =============================================================== -->
-      <section id="section-05" class="lesson-section reveal-section">
+      <section id="sec-05" class="lesson-section reveal-section">
         <h2 class="section-heading">
           <span class="section-num">05 ·</span>
           <span>Language Under the Lens</span>
@@ -1171,7 +1237,7 @@
       <!-- ===============================================================
            06 · READ BETWEEN THE LINES
            =============================================================== -->
-      <section id="section-06" class="lesson-section reveal-section">
+      <section id="sec-06" class="lesson-section reveal-section">
         <h2 class="section-heading">
           <span class="section-num">06 ·</span>
           <span>Read Between the Lines</span>
@@ -1186,7 +1252,7 @@
       <!-- ===============================================================
            07 · ANCIENT TEA
            =============================================================== -->
-      <section id="section-07" class="lesson-section reveal-section">
+      <section id="sec-07" class="lesson-section reveal-section">
         <h2 class="section-heading">
           <span class="section-num">07 ·</span>
           <span>Ancient Tea</span>
@@ -1210,7 +1276,7 @@
       <!-- ===============================================================
            08 · THE HUMAN CONNECTION
            =============================================================== -->
-      <section id="section-08" class="lesson-section reveal-section">
+      <section id="sec-08" class="lesson-section reveal-section">
         <h2 class="section-heading">
           <span class="section-num">08 ·</span>
           <span>The Human Connection</span>
@@ -1228,7 +1294,7 @@
       <!-- ===============================================================
            09 · CONSIDER THIS
            =============================================================== -->
-      <section id="section-09" class="lesson-section reveal-section">
+      <section id="sec-09" class="lesson-section reveal-section">
         <h2 class="section-heading">
           <span class="section-num">09 ·</span>
           <span>Consider This</span>
@@ -1264,7 +1330,7 @@
       <!-- ===============================================================
            10 · FOLLOW THE EVIDENCE
            =============================================================== -->
-      <section id="section-10" class="lesson-section reveal-section">
+      <section id="sec-10" class="lesson-section reveal-section">
         <h2 class="section-heading">
           <span class="section-num">10 ·</span>
           <span>Follow the Evidence</span>
@@ -1407,6 +1473,11 @@
         btn.setAttribute('aria-pressed', i === index ? 'true' : 'false');
       });
 
+      const wordBtns = document.querySelectorAll('.inspector-word-btn');
+      wordBtns.forEach(function (btn, i) {
+        btn.setAttribute('aria-pressed', i === index ? 'true' : 'false');
+      });
+
       const hebrewEl = document.getElementById('insp-hebrew');
       const translitEl = document.getElementById('insp-translit');
       const glossEl = document.getElementById('insp-gloss');
@@ -1420,6 +1491,9 @@
       if (badgeEl) badgeEl.textContent = word.badge;
       if (parseEl) parseEl.textContent = word.parse;
       if (noteEl) noteEl.textContent = word.note;
+
+      const inspector = document.getElementById('word-inspector');
+      if (inspector) inspector.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
     function setGrammarReading(mode) {

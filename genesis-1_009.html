@@ -172,6 +172,15 @@
       letter-spacing: var(--label-tracking);
       color: var(--on-surface-variant);
     }
+    .series-kicker a,
+    .path-line a {
+      color: inherit;
+      text-decoration: none;
+    }
+    .series-kicker a:hover,
+    .path-line a:hover {
+      text-decoration: underline;
+    }
 
     .lesson-title {
       margin: 0 auto var(--space-md);
@@ -1132,15 +1141,48 @@
       }
     }
   
-  </style>
+  
+    /* Listen to this entry - audio player card */
+    .listen-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-2xl);
+    }
+
+    .listen-heading {
+      margin: 0 0 var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .listen-note {
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.96rem;
+      line-height: 1.5;
+    }
+
+    .listen-card audio {
+      display: block;
+      width: 100%;
+      accent-color: var(--primary);
+    }
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to entry content</a>
 
   <div class="archive-shell">
     <header class="archive-masthead">
-      <p class="series-kicker">The Ancient Texts</p>
-      <p class="path-line">Genesis · Entry 1_009</p>
+      <p class="series-kicker"><a href="index.html">The Ancient Texts</a></p>
+      <p class="path-line"><a href="library.html?book=genesis">Genesis</a> · Entry 1_009</p>
       <h1 class="lesson-title">Food, Completion, and Very Good</h1>
       <p class="lesson-lede">An exploration of Genesis 1:29–31, its historical world, and the language that shapes it.</p>
     </header>
@@ -1174,7 +1216,12 @@
 
     <main id="main-content">
       <!-- 01 · THE READING -->
-      <section class="entry-section" id="section-01" aria-labelledby="heading-01">
+            <section class="listen-card" aria-label="Listen to this entry">
+        <h2 class="listen-heading">Listen to this entry</h2>
+        <p class="listen-note">A full reading of this entry is coming soon.</p>
+      </section>
+
+<section class="entry-section" id="section-01" aria-labelledby="heading-01">
         <div class="section-header">
           <span class="section-num">01</span>
           <h2 class="section-title" id="heading-01">The Reading</h2>
@@ -1202,6 +1249,22 @@
           </div>
         </div>
 
+        <div class="translations-grid">
+          <article class="translation-card">
+            <span class="script-label">King James Version (KJV · Public Domain)</span>
+            <p>
+              And God said, Behold, I have given you every herb bearing seed, which is upon the face of all the earth, and every tree, in the which is the fruit of a tree yielding seed; to you it shall be for meat. And to every beast of the earth, and to every fowl of the air, and to every thing that creepeth upon the earth, wherein there is life, I have given every green herb for meat: and it was so. And God saw every thing that he had made, and, behold, it was very good. And the evening and the morning were the sixth day.
+            </p>
+          </article>
+
+          <article class="translation-card">
+            <span class="script-label">Open English Bible (OEB · Public Domain)</span>
+            <p>
+              God said, “I give you every seed-bearing plant throughout all the earth, and every tree that has seed-bearing fruit. They will be food for you, and to every wild beast and to every bird of the sky, and to everything that crawls on the earth – everything with the breath of life in it, I give every green plant for food.” It was so. When God saw all that he had made, he perceived that it was very good. There was an evening and a morning, making the sixth day.
+            </p>
+          </article>
+        </div>
+
         <div class="hebrew-block">
           <span class="script-label">Hebrew (Masoretic Text)</span>
           <div class="hebrew-verse-list">
@@ -1225,22 +1288,6 @@
           <p class="translit-text">
             Vayomer elohim hinneh natatti lakhem et-kol-esev zorea zera asher al-penei khol-ha’arets ve’et-kol-ha’ets asher-bo peri-ets zorea zara lakhem yihyeh le’okhlah. Ulekhol-chayyat ha’arets ulekhol-of hashamayim ulekhol romes al-ha’arets asher-bo nefesh chayah et-kol-yereq esev le’okhlah vayehi-khen. Vayyar’ elohim et-kol-asher asah vehinneh-tov me’od vayehi-erev vayehi-voqer yom hashishi.
           </p>
-        </div>
-
-        <div class="translations-grid">
-          <article class="translation-card">
-            <span class="script-label">Open English Bible (OEB · Public Domain)</span>
-            <p>
-              God said, “I give you every seed-bearing plant throughout all the earth, and every tree that has seed-bearing fruit. They will be food for you, and to every wild beast and to every bird of the sky, and to everything that crawls on the earth – everything with the breath of life in it, I give every green plant for food.” It was so. When God saw all that he had made, he perceived that it was very good. There was an evening and a morning, making the sixth day.
-            </p>
-          </article>
-
-          <article class="translation-card">
-            <span class="script-label">King James Version (KJV · Public Domain)</span>
-            <p>
-              And God said, Behold, I have given you every herb bearing seed, which is upon the face of all the earth, and every tree, in the which is the fruit of a tree yielding seed; to you it shall be for meat. And to every beast of the earth, and to every fowl of the air, and to every thing that creepeth upon the earth, wherein there is life, I have given every green herb for meat: and it was so. And God saw every thing that he had made, and, behold, it was very good. And the evening and the morning were the sixth day.
-            </p>
-          </article>
         </div>
 
         <div class="syntax-callout" id="syntax-callout-panel" hidden>

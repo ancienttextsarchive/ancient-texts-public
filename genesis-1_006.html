@@ -174,6 +174,15 @@
       color: var(--muted-stone);
       margin: 0 0 var(--space-md);
     }
+    .series-kicker a,
+    .path-line a {
+      color: inherit;
+      text-decoration: none;
+    }
+    .series-kicker a:hover,
+    .path-line a:hover {
+      text-decoration: underline;
+    }
     .lesson-title {
       font-family: var(--font-headline);
       font-size: var(--display-size);
@@ -832,6 +841,10 @@
       font-weight: 500;
     }
 
+    .lex-switch {
+      margin-bottom: var(--space-lg);
+    }
+
     .lex-card {
       background: var(--surface-container);
       border: var(--hairline);
@@ -1105,15 +1118,48 @@
       }
     }
   
-  </style>
+  
+    /* Listen to this entry - audio player card */
+    .listen-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-2xl);
+    }
+
+    .listen-heading {
+      margin: 0 0 var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .listen-note {
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.96rem;
+      line-height: 1.5;
+    }
+
+    .listen-card audio {
+      display: block;
+      width: 100%;
+      accent-color: var(--primary);
+    }
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to entry content</a>
 
   <div class="archive-shell">
     <header class="archive-masthead">
-      <p class="series-kicker">The Ancient Texts</p>
-      <p class="path-line">Genesis · Entry 1_006</p>
+      <p class="series-kicker"><a href="index.html">The Ancient Texts</a></p>
+      <p class="path-line"><a href="library.html?book=genesis">Genesis</a> · Entry 1_006</p>
       <h1 class="lesson-title">Creatures of Sky and Sea</h1>
       <p class="lesson-lede">On the fifth day, the waters swarm with breathing life, winged birds cross the open sky, and the great sea monsters are created (<em>bara’</em>) and blessed.</p>
     </header>
@@ -1139,7 +1185,12 @@
 
     <main id="main-content">
       <!-- 01. THE READING -->
-      <section class="entry-section" id="section-01" aria-labelledby="heading-01">
+            <section class="listen-card" aria-label="Listen to this entry">
+        <h2 class="listen-heading">Listen to this entry</h2>
+        <p class="listen-note">A full reading of this entry is coming soon.</p>
+      </section>
+
+<section class="entry-section" id="section-01" aria-labelledby="heading-01">
         <div class="section-header">
           <span class="section-num">01</span>
           <h2 class="section-title" id="heading-01">The Reading</h2>
@@ -1153,6 +1204,27 @@
           </div>
         </div>
 
+        <div class="translations-grid">
+          <article class="trans-panel">
+            <h3 class="trans-tag">King James Version (KJV) <span>1611 · Public Domain</span></h3>
+            <p class="trans-body">And God said, Let the waters <span class="diff-mark">bring forth abundantly</span> the <span class="diff-mark">moving creature that hath life</span>, and fowl that may fly above the earth in the <span class="diff-mark">open firmament of heaven</span>. And God created <span class="diff-mark">great whales</span>, and every living creature that moveth, which the waters brought forth abundantly, after their kind, and every winged fowl after his kind: and God saw that it was good. And God blessed them, saying, Be fruitful, and multiply, and fill the waters in the seas, and let fowl multiply in the earth. And the evening and the morning were the fifth day.</p>
+          </article>
+
+          <article class="trans-panel">
+            <h3 class="trans-tag">OEB · 2025.6 <span>Public Domain</span></h3>
+            <p class="trans-body">Then God said, “Let the waters <span class="diff-mark">teem with living creatures</span>, and let birds fly over the earth in the <span class="diff-mark">open dome of the sky</span>.” God created the <span class="diff-mark">great sea monsters</span>, all kinds of living, moving creatures with which the waters teem, and all kinds of winged birds. God saw that it was good. He blessed them, saying, “<span class="diff-mark">Be fruitful, increase, fill the oceans</span>, and let the birds increase on the land.” There was an evening and a morning, making the fifth day.</p>
+          </article>
+        </div>
+
+        <div class="literal-strip">
+          <span class="well-label">Alternate Literal Rendering (Highlighting Hebrew Texture)</span>
+          <p>And God said: “Let the waters swarm a swarm of living breath (<em>nefesh chayah</em>), and let flyers fly over the earth across the face of the sky / expanse (<em>reqia‘</em> — literally a beaten-out expanse; whether it is solid is a matter of inference).” And God created (<em>bara’</em>) the great sea dragons (<em>tanninim</em>) and every living breath that creeps, with which the waters swarmed according to their kinds, and every flyer of wing according to its kind. And God saw that it was good. And God blessed them, saying: “Be fruitful and multiply and fill the waters in the seas, and let the flyers multiply on the earth.”</p>
+        </div>
+
+<div class="translit-box">
+          <span class="well-label">Transliteration</span>
+          <p class="translit-text">Vayomer elohim yishretzu hammayim sheretz nefesh chayah ve‘of ye‘ofef ‘al-ha’aretz ‘al-penei reqia‘ hashamayim. Vayivra’ elohim et-hattanninim haggedolim ve’et kol-nefesh hachayah haromeset asher sharatzu hammayim leminehem ve’et kol-‘of kanaf leminehu vayyar’ elohim ki-tov. Vayvarekh otam elohim lemor peru urevu umil’u et-hammayim bayyammim veha‘of yirev ba’aretz. Vayehi-erev vayehi-voqer yom chamishi.</p>
+        </div>
         <div class="hebrew-well">
           <span class="well-label">Hebrew (Masoretic) — Select any highlighted term to inspect</span>
 
@@ -1215,27 +1287,6 @@
             <p class="inspector-gloss" id="insp-gloss">From sharats, “to swarm, teem.” The waters are the subject: God speaks, and the waters teem. Spoken here in v. 20, before God’s direct act of creating in v. 21.</p>
           </div>
 
-          <div class="translit-box">
-            <span class="well-label">Transliteration</span>
-            <p class="translit-text">Vayomer elohim yishretzu hammayim sheretz nefesh chayah ve‘of ye‘ofef ‘al-ha’aretz ‘al-penei reqia‘ hashamayim. Vayivra’ elohim et-hattanninim haggedolim ve’et kol-nefesh hachayah haromeset asher sharatzu hammayim leminehem ve’et kol-‘of kanaf leminehu vayyar’ elohim ki-tov. Vayvarekh otam elohim lemor peru urevu umil’u et-hammayim bayyammim veha‘of yirev ba’aretz. Vayehi-erev vayehi-voqer yom chamishi.</p>
-          </div>
-        </div>
-
-        <div class="translations-grid">
-          <article class="trans-panel">
-            <h3 class="trans-tag">King James Version (KJV) <span>1611 · Public Domain</span></h3>
-            <p class="trans-body">And God said, Let the waters <span class="diff-mark">bring forth abundantly</span> the <span class="diff-mark">moving creature that hath life</span>, and fowl that may fly above the earth in the <span class="diff-mark">open firmament of heaven</span>. And God created <span class="diff-mark">great whales</span>, and every living creature that moveth, which the waters brought forth abundantly, after their kind, and every winged fowl after his kind: and God saw that it was good. And God blessed them, saying, Be fruitful, and multiply, and fill the waters in the seas, and let fowl multiply in the earth. And the evening and the morning were the fifth day.</p>
-          </article>
-
-          <article class="trans-panel">
-            <h3 class="trans-tag">OEB · 2025.6 <span>Public Domain</span></h3>
-            <p class="trans-body">Then God said, “Let the waters <span class="diff-mark">teem with living creatures</span>, and let birds fly over the earth in the <span class="diff-mark">open dome of the sky</span>.” God created the <span class="diff-mark">great sea monsters</span>, all kinds of living, moving creatures with which the waters teem, and all kinds of winged birds. God saw that it was good. He blessed them, saying, “<span class="diff-mark">Be fruitful, increase, fill the oceans</span>, and let the birds increase on the land.” There was an evening and a morning, making the fifth day.</p>
-          </article>
-        </div>
-
-        <div class="literal-strip">
-          <span class="well-label">Alternate Literal Rendering (Highlighting Hebrew Texture)</span>
-          <p>And God said: “Let the waters swarm a swarm of living breath (<em>nefesh chayah</em>), and let flyers fly over the earth across the face of the sky / expanse (<em>reqia‘</em> — literally a beaten-out expanse; whether it is solid is a matter of inference).” And God created (<em>bara’</em>) the great sea dragons (<em>tanninim</em>) and every living breath that creeps, with which the waters swarmed according to their kinds, and every flyer of wing according to its kind. And God saw that it was good. And God blessed them, saying: “Be fruitful and multiply and fill the waters in the seas, and let the flyers multiply on the earth.”</p>
         </div>
       </section>
 
@@ -1467,7 +1518,13 @@
 
         <p>Three Hebrew expressions reward a closer look — the sea monsters, the living breath, and the verb of divine creation. The full word-by-word breakdown lives in the Reading above; these cards go deeper on range, translation, and context.</p>
 
-        <article class="lex-card">
+        <div class="segmented-ctrl lex-switch" role="group" aria-label="Select a Hebrew expression">
+          <button type="button" class="seg-btn lex-btn" data-lex="0" aria-pressed="true" onclick="setLexCard(0)">hattanninim haggedolim</button>
+          <button type="button" class="seg-btn lex-btn" data-lex="1" aria-pressed="false" onclick="setLexCard(1)">nefesh chayah</button>
+          <button type="button" class="seg-btn lex-btn" data-lex="2" aria-pressed="false" onclick="setLexCard(2)">bara’</button>
+        </div>
+
+        <article class="lex-card" id="lex-card-0">
           <div class="lex-head">
             <div>
               <div class="lex-term-he" lang="he" dir="rtl">הַתַּנִּינִם הַגְּדֹלִים</div>
@@ -1491,7 +1548,7 @@
           </div>
         </article>
 
-        <article class="lex-card">
+        <article class="lex-card" id="lex-card-1" hidden>
           <div class="lex-head">
             <div>
               <div class="lex-term-he" lang="he" dir="rtl">נֶפֶשׁ חַיָּה</div>
@@ -1515,7 +1572,7 @@
           </div>
         </article>
 
-        <article class="lex-card">
+        <article class="lex-card" id="lex-card-2" hidden>
           <div class="lex-head">
             <div>
               <div class="lex-term-he" lang="he" dir="rtl">בָּרָא</div>
@@ -1775,6 +1832,9 @@
       if (trEl) trEl.textContent = data.title;
       if (parseEl) parseEl.textContent = data.parse;
       if (glossEl) glossEl.textContent = data.desc;
+
+      const inspector = document.getElementById('word-inspector');
+      if (inspector) inspector.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
     function setReadingMode(mode) {
@@ -1810,6 +1870,17 @@
         } else {
           el.classList.remove('syntax-bara');
         }
+      });
+    }
+
+    function setLexCard(index) {
+      const cards = document.querySelectorAll('.lex-card');
+      const btns = document.querySelectorAll('.lex-btn');
+      cards.forEach(function (card, i) {
+        card.hidden = i !== index;
+      });
+      btns.forEach(function (btn, i) {
+        btn.setAttribute('aria-pressed', i === index ? 'true' : 'false');
       });
     }
 
