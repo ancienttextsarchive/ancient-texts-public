@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>The Ancient Texts — Prologue · Entry P_010: The Timing Question</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Frank+Ruhl+Libre:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Lato:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* 1. Nocturne adapted to The Ancient Texts palette */
+      --background: #171717;
+      --surface-container-low: #1e1d1b;
+      --surface-container: #292725;
+      --surface-container-high: #34312e;
+
+      --on-surface: #F4F0E8;
+      --on-surface-variant: #D8CCB6;
+
+      --outline: #6B583B;
+      --outline-variant: #3B3630;
+
+      --primary: #B08A50;
+      --on-primary: #171717;
+      --primary-container: #2B241A;
+      --on-primary-container: #F4F0E8;
+      --secondary: #8C7B63;
+      --tertiary: #C9A975;
+      --error: #E07A7A;
+      --on-error: #1A0A0A;
+
+      /* Data & diagram series */
+      --data-1: #B08A50;
+      --data-2: #D8CCB6;
+      --data-3: #74B48B;
+      --data-4: #C9A975;
+      --data-context: #595249;
+
+      /* Typography */
+      --font-headline: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+      --font-hebrew: 'Frank Ruhl Libre', 'SBL Hebrew', Georgia, serif;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(244, 240, 232, 0.06);
+      --brass-glow: radial-gradient(circle at 50% 0%, rgba(176, 138, 80, 0.12), transparent 62%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.08em;
+      --brass-tint: color-mix(in srgb, var(--primary) 15%, transparent);
+      --stone-tint: color-mix(in srgb, var(--on-surface-variant) 10%, transparent);
+      --mint-tint: color-mix(in srgb, var(--data-3) 14%, transparent);
+
+      /* 3. Shared design foundation tokens */
+      --positive: #74B48B;
+      --warning: #D4A15A;
+      --focus: #B08A50;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.35rem, 1.5rem + 3.2vw, 3.6rem);
+      --headline-size: clamp(1.65rem, 1.25rem + 1.4vw, 2.25rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.02rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Skip Link */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: var(--space-sm);
+      z-index: 100;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-decoration: none;
+      border-radius: var(--rounded);
+    }
+
+    .skip-link:focus {
+      left: var(--space-md);
+      outline: 2px solid var(--on-surface);
+      outline-offset: 2px;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Page Container */
+    .archive-shell {
+      max-width: 52rem;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+    }
+
+    /* Locked Centered Masthead */
+    .archive-masthead {
+      position: static !important;
+      text-align: center;
+      padding: var(--space-xl) var(--space-md) var(--space-xl);
+      border-bottom: var(--hairline-strong);
+      background-image: var(--brass-glow);
+      margin-bottom: var(--space-xl);
+    }
+
+    .series-kicker {
+      margin: 0 0 var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .path-line {
+      margin: 0 0 var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+    }
+
+    .lesson-title {
+      margin: 0 auto var(--space-md);
+      max-width: 18ch;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+    }
+
+    .lesson-lede {
+      margin: 0 auto;
+      max-width: 56ch;
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: clamp(1.18rem, 1.05rem + 0.45vw, 1.38rem);
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+    }
+
+    /* In This Entry — Vertical Contents List */
+    .contents-block {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-2xl);
+    }
+
+    .contents-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+
+    .contents-heading {
+      margin: 0;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .contents-toggle {
+      display: none;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background: transparent;
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+    }
+
+    .contents-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-xs) var(--space-lg);
+    }
+
+    .contents-link {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      font-size: 0.96rem;
+      line-height: 1.4;
+      border-left: 2px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .contents-link:hover {
+      color: var(--on-surface);
+      background: var(--surface-container);
+    }
+
+    .contents-link.is-active {
+      color: var(--on-surface);
+      border-left-color: var(--primary);
+      background: var(--brass-tint);
+    }
+
+    .contents-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    /* Sections */
+    .entry-section {
+      padding-top: var(--space-xl);
+      margin-bottom: var(--space-2xl);
+      border-top: var(--hairline);
+    }
+
+    .entry-section:first-of-type {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .section-header {
+      margin-bottom: var(--space-lg);
+    }
+
+    .section-num {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+    }
+
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 68ch;
+      color: var(--on-surface);
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Panels & Surfaces */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    /* Section 01: The Reading */
+    .reading-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+
+    .reading-ref {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .toggle-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-xs);
+    }
+
+    .toggle-btn {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border: none;
+      border-radius: var(--rounded);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .toggle-btn:hover {
+      color: var(--on-surface);
+    }
+
+    .toggle-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 500;
+    }
+
+    .hebrew-block {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+
+    .script-label {
+      display: inline-block;
+      margin-bottom: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .hebrew-verse-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .hebrew-line {
+      margin: 0;
+      max-width: none;
+      direction: rtl;
+      text-align: right;
+      font-family: var(--font-hebrew);
+      font-size: clamp(1.38rem, 1.2rem + 0.6vw, 1.65rem);
+      line-height: 1.9;
+      color: var(--on-surface);
+    }
+
+    .verse-tag {
+      display: inline-block;
+      margin-left: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      direction: ltr;
+    }
+
+    .hebrew-hl {
+      color: var(--tertiary);
+      border-bottom: 1px dotted var(--outline);
+      padding-bottom: 2px;
+    }
+
+    .translit-block {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+
+    .translit-text {
+      margin: 0;
+      max-width: none;
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.14rem;
+      line-height: 1.7;
+      color: var(--on-surface-variant);
+    }
+
+    .translations-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .translation-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .translation-card p {
+      font-size: 0.98rem;
+      line-height: 1.68;
+      color: var(--on-surface);
+    }
+
+    .syntax-callout {
+      background: var(--primary-container);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+
+    .syntax-callout[hidden] {
+      display: none;
+    }
+
+    .syntax-list {
+      margin: var(--space-sm) 0 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .syntax-list li {
+      color: var(--on-surface);
+      line-height: 1.55;
+    }
+
+    .syntax-alt-line {
+      font-family: var(--font-headline);
+      font-size: 1.18rem;
+      color: var(--on-surface);
+      margin-bottom: var(--space-sm);
+      padding-left: var(--space-md);
+      border-left: 2px solid var(--primary);
+    }
+
+    /* Section 02: Origins at a Glance */
+    .origins-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .origin-cell {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .origin-key {
+      display: block;
+      margin-bottom: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .origin-val {
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+    }
+
+    /* Section 03: Set the Scene + Provision Matrix Explorer */
+    .scene-intro {
+      margin-bottom: var(--space-lg);
+    }
+
+    .matrix-explorer {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      container-type: inline-size;
+    }
+
+    .matrix-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .matrix-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .matrix-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .matrix-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .matrix-btn:hover {
+      color: var(--on-surface);
+      border-color: var(--primary);
+    }
+
+    .matrix-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .matrix-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    @container (min-width: 620px) {
+      .matrix-layout {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+    }
+
+    .matrix-svg-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+
+    .provision-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .zone-node {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+
+    .zone-node:focus-visible {
+      outline: 2px solid var(--focus);
+    }
+
+    .matrix-readout {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      min-height: 15rem;
+    }
+
+    .readout-kicker {
+      display: block;
+      margin-bottom: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .readout-heading {
+      margin: 0 0 var(--space-sm);
+      font-family: var(--font-headline);
+      font-size: 1.45rem;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .readout-grant {
+      margin: 0 0 var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--brass-tint);
+      border-left: 2px solid var(--primary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+
+    .readout-body {
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 1.62;
+      color: var(--on-surface-variant);
+    }
+
+    /* Section 04: The Historical Record */
+    .evidence-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .evidence-col {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .evidence-col-title {
+      margin: 0 0 var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--tertiary);
+    }
+
+    .evidence-col p {
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: var(--on-surface);
+    }
+
+    /* Section 05: Language Under the Lens — Hebrew Word Inspector */
+    .inspector-shell {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+
+    .inspector-label {
+      display: block;
+      margin-bottom: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .word-chip {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .word-chip:hover {
+      border-color: var(--primary);
+      background: var(--surface-container-high);
+    }
+
+    .word-chip[aria-pressed="true"] {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .chip-he {
+      font-family: var(--font-hebrew);
+      font-size: 1.25rem;
+      line-height: 1.25;
+      direction: rtl;
+    }
+
+    .chip-tr {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      letter-spacing: 0.03em;
+      opacity: 0.9;
+    }
+
+    .inspector-readout {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .inspector-title {
+      margin: 0 0 var(--space-sm);
+      font-family: var(--font-headline);
+      font-size: clamp(1.35rem, 1.15rem + 0.6vw, 1.65rem);
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .inspector-title .he-inline {
+      font-family: var(--font-hebrew);
+      font-size: 1.45rem;
+      color: var(--tertiary);
+      margin-right: var(--space-xs);
+    }
+
+    .inspector-badge {
+      display: inline-block;
+      margin-bottom: var(--space-md);
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--brass-tint);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+
+    .inspector-parse {
+      margin: 0 0 var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-left: 2px solid var(--primary);
+      font-size: 0.96rem;
+      color: var(--on-surface);
+    }
+
+    .inspector-desc {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--on-surface-variant);
+    }
+
+    .wotw-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .wotw-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .wotw-card h3 {
+      margin: 0 0 var(--space-sm);
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--tertiary);
+    }
+
+    .wotw-card p {
+      font-size: 0.97rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Section 06: Read Between the Lines + Day Cadence Explorer */
+    .cadence-panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin: var(--space-lg) 0;
+    }
+
+    .cadence-strip {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .day-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 64px;
+      padding: var(--space-sm) var(--space-xs);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      text-align: center;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .day-pill:hover {
+      border-color: var(--primary);
+      color: var(--on-surface);
+    }
+
+    .day-pill[aria-pressed="true"] {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-surface);
+    }
+
+    .day-pill-num {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .day-pill-mark {
+      font-family: var(--font-headline);
+      font-size: 1rem;
+      margin-top: 2px;
+    }
+
+    .cadence-note {
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      font-size: 0.96rem;
+      color: var(--on-surface-variant);
+    }
+
+    .commentary-note {
+      border-left: 2px solid var(--outline);
+      padding-left: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+
+    /* Section 07: Ancient Tea */
+    .tea-panel {
+      background: var(--primary-container);
+      border: 1px solid var(--outline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+    }
+
+    .tea-disclaimer {
+      margin: 0 0 var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      line-height: 1.5;
+      color: var(--tertiary);
+    }
+
+    .tea-body {
+      font-size: 1.05rem;
+      line-height: 1.72;
+      color: var(--on-surface);
+    }
+
+    .tea-next {
+      margin-top: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+    }
+
+    .tea-next a {
+      color: var(--primary);
+    }
+
+    /* Section 09: Consider This */
+    .questions-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .question-item {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: var(--space-md);
+      align-items: baseline;
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .question-index {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+
+    .question-text {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: clamp(1.22rem, 1.1rem + 0.35vw, 1.38rem);
+      line-height: 1.45;
+      color: var(--on-surface);
+    }
+
+    /* Section 10: Follow the Evidence */
+    .sources-grid {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .source-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .source-type {
+      display: block;
+      margin-bottom: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .source-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .source-list li {
+      color: var(--on-surface-variant);
+      font-size: 0.96rem;
+      line-height: 1.55;
+    }
+
+    /* Locked Footer */
+    .archive-footer {
+      margin-top: var(--space-3xl);
+      padding-top: var(--space-xl);
+      border-top: var(--hairline-strong);
+      text-align: center;
+    }
+
+    .footer-colophon {
+      margin: 0 auto var(--space-lg);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .footer-nav {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .footer-ctrl {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 68px;
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      text-decoration: none;
+      color: var(--on-surface);
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .footer-ctrl:hover {
+      border-color: var(--primary);
+      background: var(--surface-container-high);
+    }
+
+    .footer-ctrl--muted {
+      opacity: 0.72;
+    }
+
+    .footer-ctrl-dir {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .footer-ctrl-title {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+
+    /* Mobile Responsiveness */
+    @media (max-width: 640px) {
+      .archive-shell {
+        padding: var(--space-md) var(--space-md) var(--space-xl);
+      }
+
+      .archive-masthead {
+        padding: var(--space-lg) var(--space-sm);
+      }
+
+      .contents-toggle {
+        display: inline-flex;
+      }
+
+      .contents-list {
+        grid-template-columns: 1fr;
+      }
+
+      .contents-list.is-collapsed {
+        display: none;
+      }
+
+      .translations-grid,
+      .evidence-split,
+      .footer-nav {
+        grid-template-columns: 1fr;
+      }
+
+      .cadence-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to entry content</a>
+
+  <div class="archive-shell">
+    <header class="archive-masthead">
+      <p class="series-kicker">The Ancient Texts</p>
+      <p class="path-line">Prologue · Entry P_010</p>
+      <h1 class="lesson-title">The Timing Question</h1>
+      <p class="lesson-lede">Ten entries, one question the Bible never answers: when did the fall happen? This closing entry gathers the whole series and asks what the patchwork is for, if not a date.</p>
+    </header>
+
+    <nav class="contents-block" aria-label="In This Entry">
+      <div class="contents-header">
+        <h2 class="contents-heading">In This Entry</h2>
+        <button
+          type="button"
+          class="contents-toggle"
+          id="contents-toggle-btn"
+          aria-expanded="true"
+          aria-controls="contents-nav-list"
+          onclick="toggleMobileContents()">
+          Hide List
+        </button>
+      </div>
+      <ol class="contents-list" id="contents-nav-list">
+        <li><a class="contents-link is-active" href="#section-01"><span class="contents-num">01</span><span>The Reading</span></a></li>
+        <li><a class="contents-link" href="#section-02"><span class="contents-num">02</span><span>Origins at a Glance</span></a></li>
+        <li><a class="contents-link" href="#section-03"><span class="contents-num">03</span><span>Set the Scene + Life in Their World</span></a></li>
+        <li><a class="contents-link" href="#section-04"><span class="contents-num">04</span><span>The Historical Record</span></a></li>
+        <li><a class="contents-link" href="#section-05"><span class="contents-num">05</span><span>Language Under the Lens</span></a></li>
+        <li><a class="contents-link" href="#section-06"><span class="contents-num">06</span><span>Read Between the Lines</span></a></li>
+        <li><a class="contents-link" href="#section-07"><span class="contents-num">07</span><span>Ancient Tea</span></a></li>
+        <li><a class="contents-link" href="#section-08"><span class="contents-num">08</span><span>The Human Connection</span></a></li>
+        <li><a class="contents-link" href="#section-09"><span class="contents-num">09</span><span>Consider This</span></a></li>
+        <li><a class="contents-link" href="#section-10"><span class="contents-num">10</span><span>Follow the Evidence</span></a></li>
+      </ol>
+    </nav>
+
+        <main id="main-content">
+      <section class="entry-section" id="section-01" aria-labelledby="heading-01">
+        <div class="section-header">
+          <span class="section-num">01</span>
+          <h2 class="section-title" id="heading-01">The Reading</h2>
+        </div>
+
+        <p>
+          This entry does not add a passage. It gathers the ten. The text says the pieces are scattered across the Bible, across centuries, across genres — a taunt, a lament, a lightning flash, a war, some chains, a council, a serpent, some watchers, and seventeen centuries of arrangement. This entry asks the question the series has been circling: when did the fall happen, and what if the Bible never says?
+        </p>
+
+        <p>
+          The patchwork, in one place — eight passages, six genres. <strong>Isaiah 14:12–15</strong>, the taunt against Babylon. <strong>Ezekiel 28:12–15</strong>, the lament over Tyre. <strong>Luke 10:18</strong>, the lightning. <strong>Revelation 12:7–9</strong>, the war. <strong>Jude 6</strong> and <strong>2 Peter 2:4</strong>, the chains. <strong>Job 1:6</strong>, the council. <strong>Genesis 3:1</strong>, the serpent. And behind them, <strong>1 Enoch</strong>, the bridge the canon set aside. The genres: prophetic taunt, lament, gospel, apocalypse, epistle, and wisdom.
+        </p>
+
+        <p>
+          Much of the assembly was patristic, not Second Temple: the Second Temple period supplied the Watchers and the name shift, and the Fathers arranged the passages into a story. Milton staged it, and the gap theory dated it. This entry keeps that order straight.
+        </p>
+
+      </section>
+
+      <section class="entry-section" id="section-02" aria-labelledby="heading-02">
+        <div class="section-header">
+          <span class="section-num">02</span>
+          <h2 class="section-title" id="heading-02">Origins at a Glance</h2>
+        </div>
+
+        <div class="origins-grid">
+          <div class="origin-cell">
+            <span class="origin-key">Span</span>
+            <p class="origin-val">8th c. BCE to 1917 CE: the passages, the bridge, and the arrangement. The passages were written 8th c. BCE – 2nd c. CE; the story was read and arranged from the 3rd c. CE onward.</p>
+          </div>
+          <div class="origin-cell">
+            <span class="origin-key">Genres</span>
+            <p class="origin-val">Six: prophetic taunt, lament, gospel, apocalypse, epistle, wisdom.</p>
+          </div>
+          <div class="origin-cell">
+            <span class="origin-key">Passages</span>
+            <p class="origin-val">Eight, plus 1 Enoch as the bridge and the reception as the frame.</p>
+          </div>
+          <div class="origin-cell">
+            <span class="origin-key">Question</span>
+            <p class="origin-val">One: when did the fall happen? The series’ answer is that the Bible never says.</p>
+          </div>
+        </div>
+
+        <ul>
+          <li><strong>P_001 — Isaiah 14</strong> (8th c. BCE, taunt): helel, the morning star, and the name Lucifer born in translation.</li>
+          <li><strong>P_002 — Ezekiel 28</strong> (6th c. BCE, lament): the Eden cherub, and the manuscript split over verse 14.</li>
+          <li><strong>P_003 — Luke 10:18</strong> (c. 80–90 CE, gospel): the imperfect tense, and the three readings of the lightning.</li>
+          <li><strong>P_004 — Revelation 12</strong> (c. 95 CE, apocalypse): the woman and the child, and the six schools on the war’s timing.</li>
+          <li><strong>P_005 — Jude 6 &amp; 2 Peter 2:4</strong> (c. 60s–150 CE, epistles): Tartarus, Jude 7, and the Watchers behind the chains.</li>
+          <li><strong>P_006 — Job 1 &amp; the satan texts</strong> (exilic/post-exilic, wisdom): the divine council, and the title that became a name.</li>
+          <li><strong>P_007 — Genesis 3:1</strong> (6th–5th c. BCE, primeval narrative): nachash, the arum wordplay, and the serpent with no past.</li>
+          <li><strong>P_008 — The Watchers</strong> (3rd–1st c. BCE, Second Temple): 1 Enoch, the Life of Adam and Eve, and 2 Enoch.</li>
+          <li><strong>P_009 — From Fathers to Milton</strong> (3rd c. CE – 1917, reception): Origen and Augustine, the Vulgate, Milton, and the gap theory.</li>
+          <li><strong>P_010 — This closing entry</strong>: the timing question, and the villain without a past.</li>
+        </ul>
+
+      </section>
+
+      <section class="entry-section" id="section-03" aria-labelledby="heading-03">
+        <div class="section-header">
+          <span class="section-num">03</span>
+          <h2 class="section-title" id="heading-03">Set the Scene + Life in Their World</h2>
+        </div>
+
+        <p>
+          Picture the patchwork as a room with eight passages on the table, in six genres, spanning a thousand years. On one side, the manuscript splits: the cherub in Ezekiel 28, seventy or seventy-two in Luke 10. On another, the name shift: <em>satan</em> the title becoming <em>Satanas</em> the name. On another, the chains: angels bound in darkness, waiting for judgment. And in the corner, the serpent, saying nothing about where it came from.
+        </p>
+
+        <p>
+          The room has builders, too. The Fathers arranged the passages. Jerome named the morning star. Milton staged the war. Chalmers and Scofield dated it. The room is not a text. It is a tradition, built by readers — and this entry is the walk through it, naming what is text, what is reading, and what is speculation.
+        </p>
+
+      </section>
+
+      <section class="entry-section" id="section-04" aria-labelledby="heading-04">
+        <div class="section-header">
+          <span class="section-num">04</span>
+          <h2 class="section-title" id="heading-04">The Historical Record</h2>
+        </div>
+
+        <p>
+          <strong>What evidence establishes.</strong> The series’ findings, gathered. One: the Bible never narrates Satan’s fall as an event. Two: Isaiah 14 is a taunt against the king of Babylon, and Ezekiel 28 is a lament over the king of Tyre. Three: the satan is a title in the Hebrew Bible and becomes a name only in Second Temple literature. Four: the serpent is never named as Satan in the Hebrew Bible, and the New Testament never ties Eden’s serpent to Satan. Five: the Watchers’ story comes from 1 Enoch, which Jude quotes and the canon set aside. Six: the war’s timing has six readings, and the text will not choose among them. Seven: the arrangement is patristic, the staging is Milton, the dating is the gap theory — and the grammar (<em>hayetah</em>, “was”) does not support the gap.
+        </p>
+
+        <p>
+          <strong>What evidence cannot establish.</strong> When the fall happened — or whether there was a single fall at all. The three candidate timings — before creation, at the cross, at the end — each have their school, and each has its verses. The text gives the pieces and keeps the date.
+        </p>
+
+      </section>
+
+<section class="entry-section" id="section-05" aria-labelledby="heading-05">
+        <div class="section-header">
+          <span class="section-num">05</span>
+          <h2 class="section-title" id="heading-05">Language Under the Lens</h2>
+        </div>
+
+        <div class="inspector-shell">
+          <span class="inspector-label">Interactive Hebrew Word Inspector · The Whole Series</span>
+          <div class="chip-grid" role="group" aria-label="Hebrew terms in the prologue">
+            <button type="button" class="word-chip" id="chip-helel" aria-pressed="true" onclick="selectHebrewTerm('helel')">
+              <span class="chip-he" lang="he" dir="rtl">הֵילֵל</span>
+              <span class="chip-tr">helel</span>
+            </button>
+            <button type="button" class="word-chip" id="chip-satan" aria-pressed="false" onclick="selectHebrewTerm('satan')">
+              <span class="chip-he" lang="he" dir="rtl">שָׂטָן</span>
+              <span class="chip-tr">satan</span>
+            </button>
+            <button type="button" class="word-chip" id="chip-nachash" aria-pressed="false" onclick="selectHebrewTerm('nachash')">
+              <span class="chip-he" lang="he" dir="rtl">נָחָשׁ</span>
+              <span class="chip-tr">nachash</span>
+            </button>
+            <button type="button" class="word-chip" id="chip-polemos" aria-pressed="false" onclick="selectHebrewTerm('polemos')">
+              <span class="chip-he" lang="he" dir="rtl">πόλεμος</span>
+              <span class="chip-tr">polemos</span>
+            </button>
+          </div>
+
+          <div class="inspector-readout" id="hebrew-inspector-readout" aria-live="polite">
+            <h3 class="inspector-title" id="insp-title">
+              <span class="he-inline" lang="he" dir="rtl">הֵילֵל</span> (helel) — “shining one”
+            </h3>
+            <span class="inspector-badge" id="insp-badge">Isa 14:12 · Strong’s H1966</span>
+            <p class="inspector-parse" id="insp-parse">
+              Masculine noun, from the root <em>halal</em> (“to shine”).
+            </p>
+            <p class="inspector-desc" id="insp-desc">
+              Occurs only once in the Hebrew Bible. BDB: “shining one, epithet of king of Babylon… star of the morning.”
+            </p>
+          </div>
+        </div>
+
+        <div class="wotw-grid">
+          <article class="wotw-card">
+            <h3>Word of the Week: <em>helel</em>, the Word the Whole Patchwork Turns On</h3>
+            <p>
+              The whole patchwork turns on four words: helel, the satan, nachash, and polemos. A morning star, a job title, a serpent, and a war. None of them is a biography. Together they became one.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section class="entry-section" id="section-06" aria-labelledby="heading-06">
+        <div class="section-header">
+          <span class="section-num">06</span>
+          <h2 class="section-title" id="heading-06">Read Between the Lines</h2>
+        </div>
+
+        <p>
+          This entry’s reading is the timing question itself. The tradition offers three timings for the fall — before creation, at the cross, at the end — and the six schools of Revelation 12 hold them all. The primordial school and the gap theory put the war before Genesis 1. The Christ-event school puts it at the cross. The futurist school puts it at the end. The preterist, historicist, and idealist schools refuse the timeline altogether. The chapter that was supposed to settle the question is the chapter that keeps it open.
+        </p>
+
+        <p>
+          The villain without a past is the thread that runs through the series. The serpent never explains itself. The satan only asks questions. The war has no date. The chained angels have no story in the letters that chain them. The patchwork’s most honest figure may be the one it never explains — because the story never pretends to know where evil came from.
+        </p>
+
+        <p>
+          What the patchwork is for, if not a date: it shows how a tradition is built — from texts, through readings, into a story. The taunt, the lament, the lightning, the war, the chains, the council, the serpent, and the watchers are the materials. The story is what readers made of them, across seventeen centuries. Knowing the difference does not unmake the story. It makes the reading honest.
+        </p>
+
+      </section>
+
+      <section class="entry-section" id="section-07" aria-labelledby="heading-07">
+        <div class="section-header">
+          <span class="section-num">07</span>
+          <h2 class="section-title" id="heading-07">Ancient Tea</h2>
+        </div>
+
+        <p>
+          Speculative reading — a provocative take. What the text says, what scholars argue, and what I’m speculating are marked as we go. The text says the pieces are scattered, and no verse dates the fall. Scholars widely agree the story is an arrangement, built by readers across centuries. Some scholars argue the arrangement is the point: the tradition needed a beginning for evil, and it built one from the passages it had. I’m speculating the villain without a past is the most honest figure in the whole patchwork. The serpent never explains itself, the satan only asks questions, and the war has no date. What would change the reading: a verse that tells the fall as an event. There is not one. So ask the text: what if the fall was never a moment in time, only the name we gave the question of where evil came from?
+        </p>
+
+        <p>
+          <a href="prologue.html">Back to the Prologue hub →</a>
+        </p>
+
+      </section>
+
+      <section class="entry-section" id="section-08" aria-labelledby="heading-08">
+        <div class="section-header">
+          <span class="section-num">08</span>
+          <h2 class="section-title" id="heading-08">The Human Connection</h2>
+        </div>
+
+        <p>
+          The question was never really about when. It was about whether evil has a beginning we can point to, and a villain we can blame. The patchwork gives us the villain and keeps the beginning. That may be the most honest thing about it.
+        </p>
+
+        <p>
+          A fall without a date is harder to preach and easier to live with. It means the story of evil is not a history lesson but a question we carry: where does it come from, and what do we do with it now? The ten entries do not answer that question. They show us where the answers came from — and which ones the text actually gave.
+        </p>
+
+      </section>
+
+      <section class="entry-section" id="section-09" aria-labelledby="heading-09">
+        <div class="section-header">
+          <span class="section-num">09</span>
+          <h2 class="section-title" id="heading-09">Consider This</h2>
+        </div>
+
+        <p><strong>Q1</strong> — Ten entries, and no date for the fall. What does the series lose if the fall has no date — and what does it gain?</p>
+        <p><strong>Q2</strong> — The serpent’s silence about its past is the point. What changes if we stop filling silences?</p>
+        <p><strong>Q3</strong> — Six schools read Revelation 12. Which school would you defend, and what would change your mind?</p>
+        <p><strong>Q4</strong> — The tradition built a story from scattered passages. Is that a failure of reading, or is that what reading is?</p>
+
+      </section>
+
+      <section class="entry-section" id="section-10" aria-labelledby="heading-10">
+        <div class="section-header">
+          <span class="section-num">10</span>
+          <h2 class="section-title" id="heading-10">Follow the Evidence</h2>
+        </div>
+
+        <div class="sources-grid">
+          <div class="source-card">
+            <span class="source-type">Biblical Cross-References &amp; Ancient Parallels</span>
+            <ul class="source-list">
+              <li>Isaiah 14:12–15 — the taunt; Ezekiel 28:12–15 — the lament; Luke 10:18 — the lightning.</li>
+              <li>Revelation 12:7–11 — the war, and the victory by the Lamb’s blood.</li>
+              <li>Jude 6 and 2 Peter 2:4 — the chains; Job 1:6 — the council; Genesis 3:1 — the serpent.</li>
+              <li>1 Enoch 1:9 — the bridge, quoted in Jude 14–15.</li>
+            </ul>
+          </div>
+
+          <div class="source-card">
+            <span class="source-type">Commentaries &amp; Verified Reference Editions</span>
+            <ul class="source-list">
+              <li><a href="https://www.sefaria.org/Isaiah.14?lang=bi" target="_blank" rel="noopener">Sefaria — Isaiah 14</a> · <a href="https://www.sefaria.org/Ezekiel.28?lang=bi" target="_blank" rel="noopener">Sefaria — Ezekiel 28</a> · <a href="https://www.sefaria.org/Job.1?lang=bi" target="_blank" rel="noopener">Sefaria — Job 1</a> · <a href="https://www.sefaria.org/Genesis.3?lang=bi" target="_blank" rel="noopener">Sefaria — Genesis 3</a> · <a href="https://www.sefaria.org/Genesis.6?lang=bi" target="_blank" rel="noopener">Sefaria — Genesis 6</a> — the Hebrew texts and English translations behind the series.</li>
+              <li><a href="https://www.bibleodyssey.org/video-gallery/when-do-we-start-seeing-satan-used-as-a-proper-name-and-not-a-title/" target="_blank" rel="noopener">Bible Odyssey — Shawna Dolansky, “When Do We Start Seeing Satan Used as a Proper Name and Not a Title?”</a></li>
+              <li>G. K. Beale, <em>The Book of Revelation</em>, New International Greek Testament Commentary (Eerdmans, 1999); William Hendriksen — the Christ-event reading.</li>
+              <li>Weston Fields, 1976 study — hayetah as copula; Thomas Chalmers, 1814; Scofield Reference Bible, 1909 and 1917; Milton, <em>Paradise Lost</em>, 1667.</li>
+              <li>Spronk, “Down with Helel!” and the Liberty University article on the mythological provenance of Isaiah 14 — the citable pair on the Athtar dispute.</li>
+            </ul>
+          </div>
+        </div>
+
+      </section>
+
+    
+
+
+    <footer class="archive-footer">
+      <p class="footer-colophon">The Ancient Texts · Prologue · Entry P_010</p>
+      <nav class="footer-nav" aria-label="Entry Navigation">
+        <a class="footer-ctrl" href="prologue-p_009.html">
+          <span class="footer-ctrl-dir">Previous</span>
+          <span class="footer-ctrl-title">From the Fathers to Milton — How the Story Was Built</span>
+        </a>
+        <a class="footer-ctrl" href="library.html#ancient-tea">
+          <span class="footer-ctrl-dir">Back to Library</span>
+          <span class="footer-ctrl-title">Ancient Tea Path</span>
+        </a>
+        <a class="footer-ctrl" href="genesis-1-tea.html">
+          <span class="footer-ctrl-dir">Next</span>
+          <span class="footer-ctrl-title">Genesis Chapter 1 · The Ancient Tea</span>
+        </a>
+      </nav>
+    </footer>
+
+  </div>
+
+  <script>
+        const HEBREW_TERMS = {
+      helel: {
+        he: `הֵילֵל`,
+        tr: `helel`,
+        gloss: `“shining one”`,
+        badge: `Isa 14:12 · Strong’s H1966`,
+        parse: `Masculine noun, from the root <em>halal</em> (“to shine”).`,
+        desc: `Occurs only once in the Hebrew Bible. BDB: “shining one, epithet of king of Babylon… star of the morning.”`
+      },
+      satan: {
+        he: `שָׂטָן`,
+        tr: `satan`,
+        gloss: `“adversary”`,
+        badge: `Job 1:6 · Strong’s H7854`,
+        parse: `Masculine noun. In Job it carries the definite article (<em>ha-satan</em>, “the accuser”) — a role in the council, not yet a proper name.`,
+        desc: `Blue Letter Bible gives the sense as “an opponent; especially (with the article prefixed) Satan, the arch-enemy of good.” In the New Testament the word has become a name. KJV renders it Satan 19 times and adversary 7 times.`
+      },
+      nachash: {
+        he: `נָחָשׁ`,
+        tr: `nachash`,
+        gloss: `“serpent”`,
+        badge: `Gen 3:1 · Strong’s H5175`,
+        parse: `Masculine noun, “serpent, snake.”`,
+        desc: `Blue Letter Bible: “a snake (from its hiss): serpent.” The villain of Genesis 3 is introduced with this ordinary word and no backstory. KJV renders it serpent 31 times.`
+      },
+      polemos: {
+        he: `πόλεμος`,
+        tr: `polemos`,
+        gloss: `“war”`,
+        badge: `Revelation 12:7 · Strong’s G4171`,
+        parse: `Noun, masculine singular, nominative. “There was war in the sky.”`,
+        desc: `Polemos is war, battle, conflict. The text says there was war — it does not describe the battle, name the weapons, or count the dead. The war is one sentence, and the traditions built whole cosmologies on it.`
+      }
+    };
+
+    function selectHebrewTerm(key) {
+      const term = HEBREW_TERMS[key];
+      if (!term) return;
+
+      const keys = Object.keys(HEBREW_TERMS);
+      for (let i = 0; i < keys.length; i += 1) {
+        const k = keys[i];
+        const btn = document.getElementById(`chip-${k}`);
+        if (btn) btn.setAttribute('aria-pressed', k === key ? 'true' : 'false');
+      }
+
+      const titleEl = document.getElementById('insp-title');
+      const badgeEl = document.getElementById('insp-badge');
+      const parseEl = document.getElementById('insp-parse');
+      const descEl = document.getElementById('insp-desc');
+
+      if (titleEl) {
+        titleEl.innerHTML = `<span class="he-inline" lang="he" dir="rtl">${term.he}</span> (${term.tr}) — ${term.gloss}`;
+      }
+      if (badgeEl) badgeEl.textContent = term.badge;
+      if (parseEl) parseEl.innerHTML = term.parse;
+      if (descEl) descEl.textContent = term.desc;
+    }
+
+    function toggleMobileContents() {
+      const list = document.getElementById('contents-nav-list');
+      const btn = document.getElementById('contents-toggle-btn');
+      if (!list || !btn) return;
+
+      const collapsed = list.classList.toggle('is-collapsed');
+      btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      btn.textContent = collapsed ? 'Show List' : 'Hide List';
+    }
+
+    (function initArchiveInteractions() {
+      if ('IntersectionObserver' in window) {
+        const sections = document.querySelectorAll('.entry-section');
+        const links = document.querySelectorAll('.contents-link');
+        const observer = new IntersectionObserver(function (entries) {
+          for (let i = 0; i < entries.length; i += 1) {
+            if (entries[i].isIntersecting) {
+              const targetId = entries[i].target.id;
+              for (let j = 0; j < links.length; j += 1) {
+                const href = links[j].getAttribute('href');
+                if (href === `#${targetId}`) {
+                  links[j].classList.add('is-active');
+                } else {
+                  links[j].classList.remove('is-active');
+                }
+              }
+            }
+          }
+        }, { rootMargin: '-20% 0px -65% 0px', threshold: 0.05 });
+
+        for (let i = 0; i < sections.length; i += 1) {
+          observer.observe(sections[i]);
+        }
+      }
+    })();
+  </script>
+
+</body>
+</html>

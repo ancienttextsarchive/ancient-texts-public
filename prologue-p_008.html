@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>The Ancient Texts — Prologue · Entry P_008: The Watchers — 1 Enoch and the Second Temple Bridge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Frank+Ruhl+Libre:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Lato:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* 1. Nocturne adapted to The Ancient Texts palette */
+      --background: #171717;
+      --surface-container-low: #1e1d1b;
+      --surface-container: #292725;
+      --surface-container-high: #34312e;
+
+      --on-surface: #F4F0E8;
+      --on-surface-variant: #D8CCB6;
+
+      --outline: #6B583B;
+      --outline-variant: #3B3630;
+
+      --primary: #B08A50;
+      --on-primary: #171717;
+      --primary-container: #2B241A;
+      --on-primary-container: #F4F0E8;
+      --secondary: #8C7B63;
+      --tertiary: #C9A975;
+      --error: #E07A7A;
+      --on-error: #1A0A0A;
+
+      /* Data & diagram series */
+      --data-1: #B08A50;
+      --data-2: #D8CCB6;
+      --data-3: #74B48B;
+      --data-4: #C9A975;
+      --data-context: #595249;
+
+      /* Typography */
+      --font-headline: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+      --font-hebrew: 'Frank Ruhl Libre', 'SBL Hebrew', Georgia, serif;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(244, 240, 232, 0.06);
+      --brass-glow: radial-gradient(circle at 50% 0%, rgba(176, 138, 80, 0.12), transparent 62%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.08em;
+      --brass-tint: color-mix(in srgb, var(--primary) 15%, transparent);
+      --stone-tint: color-mix(in srgb, var(--on-surface-variant) 10%, transparent);
+      --mint-tint: color-mix(in srgb, var(--data-3) 14%, transparent);
+
+      /* 3. Shared design foundation tokens */
+      --positive: #74B48B;
+      --warning: #D4A15A;
+      --focus: #B08A50;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.35rem, 1.5rem + 3.2vw, 3.6rem);
+      --headline-size: clamp(1.65rem, 1.25rem + 1.4vw, 2.25rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.02rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Skip Link */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: var(--space-sm);
+      z-index: 100;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-decoration: none;
+      border-radius: var(--rounded);
+    }
+
+    .skip-link:focus {
+      left: var(--space-md);
+      outline: 2px solid var(--on-surface);
+      outline-offset: 2px;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Page Container */
+    .archive-shell {
+      max-width: 52rem;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+    }
+
+    /* Locked Centered Masthead */
+    .archive-masthead {
+      position: static !important;
+      text-align: center;
+      padding: var(--space-xl) var(--space-md) var(--space-xl);
+      border-bottom: var(--hairline-strong);
+      background-image: var(--brass-glow);
+      margin-bottom: var(--space-xl);
+    }
+
+    .series-kicker {
+      margin: 0 0 var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .path-line {
+      margin: 0 0 var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+    }
+
+    .lesson-title {
+      margin: 0 auto var(--space-md);
+      max-width: 18ch;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+    }
+
+    .lesson-lede {
+      margin: 0 auto;
+      max-width: 56ch;
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: clamp(1.18rem, 1.05rem + 0.45vw, 1.38rem);
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+    }
+
+    /* In This Entry — Vertical Contents List */
+    .contents-block {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-2xl);
+    }
+
+    .contents-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+
+    .contents-heading {
+      margin: 0;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .contents-toggle {
+      display: none;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background: transparent;
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+    }
+
+    .contents-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-xs) var(--space-lg);
+    }
+
+    .contents-link {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      font-size: 0.96rem;
+      line-height: 1.4;
+      border-left: 2px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .contents-link:hover {
+      color: var(--on-surface);
+      background: var(--surface-container);
+    }
+
+    .contents-link.is-active {
+      color: var(--on-surface);
+      border-left-color: var(--primary);
+      background: var(--brass-tint);
+    }
+
+    .contents-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    /* Sections */
+    .entry-section {
+      padding-top: var(--space-xl);
+      margin-bottom: var(--space-2xl);
+      border-top: var(--hairline);
+    }
+
+    .entry-section:first-of-type {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .section-header {
+      margin-bottom: var(--space-lg);
+    }
+
+    .section-num {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+    }
+
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 68ch;
+      color: var(--on-surface);
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Panels & Surfaces */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    /* Section 01: The Reading */
+    .reading-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+
+    .reading-ref {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .toggle-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-xs);
+    }
+
+    .toggle-btn {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border: none;
+      border-radius: var(--rounded);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .toggle-btn:hover {
+      color: var(--on-surface);
+    }
+
+    .toggle-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 500;
+    }
+
+    .hebrew-block {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+
+    .script-label {
+      display: inline-block;
+      margin-bottom: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .hebrew-verse-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .hebrew-line {
+      margin: 0;
+      max-width: none;
+      direction: rtl;
+      text-align: right;
+      font-family: var(--font-hebrew);
+      font-size: clamp(1.38rem, 1.2rem + 0.6vw, 1.65rem);
+      line-height: 1.9;
+      color: var(--on-surface);
+    }
+
+    .verse-tag {
+      display: inline-block;
+      margin-left: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      direction: ltr;
+    }
+
+    .hebrew-hl {
+      color: var(--tertiary);
+      border-bottom: 1px dotted var(--outline);
+      padding-bottom: 2px;
+    }
+
+    .translit-block {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+
+    .translit-text {
+      margin: 0;
+      max-width: none;
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.14rem;
+      line-height: 1.7;
+      color: var(--on-surface-variant);
+    }
+
+    .translations-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .translation-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .translation-card p {
+      font-size: 0.98rem;
+      line-height: 1.68;
+      color: var(--on-surface);
+    }
+
+    .syntax-callout {
+      background: var(--primary-container);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+
+    .syntax-callout[hidden] {
+      display: none;
+    }
+
+    .syntax-list {
+      margin: var(--space-sm) 0 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .syntax-list li {
+      color: var(--on-surface);
+      line-height: 1.55;
+    }
+
+    .syntax-alt-line {
+      font-family: var(--font-headline);
+      font-size: 1.18rem;
+      color: var(--on-surface);
+      margin-bottom: var(--space-sm);
+      padding-left: var(--space-md);
+      border-left: 2px solid var(--primary);
+    }
+
+    /* Section 02: Origins at a Glance */
+    .origins-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .origin-cell {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .origin-key {
+      display: block;
+      margin-bottom: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .origin-val {
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+    }
+
+    /* Section 03: Set the Scene + Provision Matrix Explorer */
+    .scene-intro {
+      margin-bottom: var(--space-lg);
+    }
+
+    .matrix-explorer {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      container-type: inline-size;
+    }
+
+    .matrix-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .matrix-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .matrix-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .matrix-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .matrix-btn:hover {
+      color: var(--on-surface);
+      border-color: var(--primary);
+    }
+
+    .matrix-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .matrix-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    @container (min-width: 620px) {
+      .matrix-layout {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+    }
+
+    .matrix-svg-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+
+    .provision-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .zone-node {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+
+    .zone-node:focus-visible {
+      outline: 2px solid var(--focus);
+    }
+
+    .matrix-readout {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      min-height: 15rem;
+    }
+
+    .readout-kicker {
+      display: block;
+      margin-bottom: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .readout-heading {
+      margin: 0 0 var(--space-sm);
+      font-family: var(--font-headline);
+      font-size: 1.45rem;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .readout-grant {
+      margin: 0 0 var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--brass-tint);
+      border-left: 2px solid var(--primary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+
+    .readout-body {
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 1.62;
+      color: var(--on-surface-variant);
+    }
+
+    /* Section 04: The Historical Record */
+    .evidence-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .evidence-col {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .evidence-col-title {
+      margin: 0 0 var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--tertiary);
+    }
+
+    .evidence-col p {
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: var(--on-surface);
+    }
+
+    /* Section 05: Language Under the Lens — Hebrew Word Inspector */
+    .inspector-shell {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+
+    .inspector-label {
+      display: block;
+      margin-bottom: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .word-chip {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .word-chip:hover {
+      border-color: var(--primary);
+      background: var(--surface-container-high);
+    }
+
+    .word-chip[aria-pressed="true"] {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .chip-he {
+      font-family: var(--font-hebrew);
+      font-size: 1.25rem;
+      line-height: 1.25;
+      direction: rtl;
+    }
+
+    .chip-tr {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      letter-spacing: 0.03em;
+      opacity: 0.9;
+    }
+
+    .inspector-readout {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .inspector-title {
+      margin: 0 0 var(--space-sm);
+      font-family: var(--font-headline);
+      font-size: clamp(1.35rem, 1.15rem + 0.6vw, 1.65rem);
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .inspector-title .he-inline {
+      font-family: var(--font-hebrew);
+      font-size: 1.45rem;
+      color: var(--tertiary);
+      margin-right: var(--space-xs);
+    }
+
+    .inspector-badge {
+      display: inline-block;
+      margin-bottom: var(--space-md);
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--brass-tint);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+
+    .inspector-parse {
+      margin: 0 0 var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-left: 2px solid var(--primary);
+      font-size: 0.96rem;
+      color: var(--on-surface);
+    }
+
+    .inspector-desc {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--on-surface-variant);
+    }
+
+    .wotw-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .wotw-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .wotw-card h3 {
+      margin: 0 0 var(--space-sm);
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--tertiary);
+    }
+
+    .wotw-card p {
+      font-size: 0.97rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Section 06: Read Between the Lines + Day Cadence Explorer */
+    .cadence-panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin: var(--space-lg) 0;
+    }
+
+    .cadence-strip {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .day-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 64px;
+      padding: var(--space-sm) var(--space-xs);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      text-align: center;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .day-pill:hover {
+      border-color: var(--primary);
+      color: var(--on-surface);
+    }
+
+    .day-pill[aria-pressed="true"] {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-surface);
+    }
+
+    .day-pill-num {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .day-pill-mark {
+      font-family: var(--font-headline);
+      font-size: 1rem;
+      margin-top: 2px;
+    }
+
+    .cadence-note {
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      font-size: 0.96rem;
+      color: var(--on-surface-variant);
+    }
+
+    .commentary-note {
+      border-left: 2px solid var(--outline);
+      padding-left: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+
+    /* Section 07: Ancient Tea */
+    .tea-panel {
+      background: var(--primary-container);
+      border: 1px solid var(--outline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+    }
+
+    .tea-disclaimer {
+      margin: 0 0 var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      line-height: 1.5;
+      color: var(--tertiary);
+    }
+
+    .tea-body {
+      font-size: 1.05rem;
+      line-height: 1.72;
+      color: var(--on-surface);
+    }
+
+    .tea-next {
+      margin-top: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+    }
+
+    .tea-next a {
+      color: var(--primary);
+    }
+
+    /* Section 09: Consider This */
+    .questions-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .question-item {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: var(--space-md);
+      align-items: baseline;
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .question-index {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+
+    .question-text {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: clamp(1.22rem, 1.1rem + 0.35vw, 1.38rem);
+      line-height: 1.45;
+      color: var(--on-surface);
+    }
+
+    /* Section 10: Follow the Evidence */
+    .sources-grid {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .source-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .source-type {
+      display: block;
+      margin-bottom: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .source-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .source-list li {
+      color: var(--on-surface-variant);
+      font-size: 0.96rem;
+      line-height: 1.55;
+    }
+
+    /* Locked Footer */
+    .archive-footer {
+      margin-top: var(--space-3xl);
+      padding-top: var(--space-xl);
+      border-top: var(--hairline-strong);
+      text-align: center;
+    }
+
+    .footer-colophon {
+      margin: 0 auto var(--space-lg);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .footer-nav {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .footer-ctrl {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 68px;
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      text-decoration: none;
+      color: var(--on-surface);
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .footer-ctrl:hover {
+      border-color: var(--primary);
+      background: var(--surface-container-high);
+    }
+
+    .footer-ctrl--muted {
+      opacity: 0.72;
+    }
+
+    .footer-ctrl-dir {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .footer-ctrl-title {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+
+    /* Mobile Responsiveness */
+    @media (max-width: 640px) {
+      .archive-shell {
+        padding: var(--space-md) var(--space-md) var(--space-xl);
+      }
+
+      .archive-masthead {
+        padding: var(--space-lg) var(--space-sm);
+      }
+
+      .contents-toggle {
+        display: inline-flex;
+      }
+
+      .contents-list {
+        grid-template-columns: 1fr;
+      }
+
+      .contents-list.is-collapsed {
+        display: none;
+      }
+
+      .translations-grid,
+      .evidence-split,
+      .footer-nav {
+        grid-template-columns: 1fr;
+      }
+
+      .cadence-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to entry content</a>
+
+  <div class="archive-shell">
+    <header class="archive-masthead">
+      <p class="series-kicker">The Ancient Texts</p>
+      <p class="path-line">Prologue · Entry P_008</p>
+      <h1 class="lesson-title">The Watchers — 1 Enoch and the Second Temple Bridge</h1>
+      <p class="lesson-lede">The Bible never tells the Watchers’ story. A book the Bible quotes but does not include tells it instead — angels who descended, taught forbidden things, and were bound in darkness.</p>
+    </header>
+
+    <nav class="contents-block" aria-label="In This Entry">
+      <div class="contents-header">
+        <h2 class="contents-heading">In This Entry</h2>
+        <button
+          type="button"
+          class="contents-toggle"
+          id="contents-toggle-btn"
+          aria-expanded="true"
+          aria-controls="contents-nav-list"
+          onclick="toggleMobileContents()">
+          Hide List
+        </button>
+      </div>
+      <ol class="contents-list" id="contents-nav-list">
+        <li><a class="contents-link is-active" href="#section-01"><span class="contents-num">01</span><span>The Reading</span></a></li>
+        <li><a class="contents-link" href="#section-02"><span class="contents-num">02</span><span>Origins at a Glance</span></a></li>
+        <li><a class="contents-link" href="#section-03"><span class="contents-num">03</span><span>Set the Scene + Life in Their World</span></a></li>
+        <li><a class="contents-link" href="#section-04"><span class="contents-num">04</span><span>The Historical Record</span></a></li>
+        <li><a class="contents-link" href="#section-05"><span class="contents-num">05</span><span>Language Under the Lens</span></a></li>
+        <li><a class="contents-link" href="#section-06"><span class="contents-num">06</span><span>Read Between the Lines</span></a></li>
+        <li><a class="contents-link" href="#section-07"><span class="contents-num">07</span><span>Ancient Tea</span></a></li>
+        <li><a class="contents-link" href="#section-08"><span class="contents-num">08</span><span>The Human Connection</span></a></li>
+        <li><a class="contents-link" href="#section-09"><span class="contents-num">09</span><span>Consider This</span></a></li>
+        <li><a class="contents-link" href="#section-10"><span class="contents-num">10</span><span>Follow the Evidence</span></a></li>
+      </ol>
+    </nav>
+
+        <main id="main-content">
+      <section class="entry-section" id="section-01" aria-labelledby="heading-01">
+        <div class="section-header">
+          <span class="section-num">01</span>
+          <h2 class="section-title" id="heading-01">The Reading</h2>
+        </div>
+
+        <p>
+          1 Enoch is the book the patchwork — the set of passages the tradition stitched together into the devil’s story — cannot do without and the canon did not keep. The text says the Watchers, the holy ones who watch, descended to Mount Hermon, took wives, and taught human beings forbidden arts. Jude quotes it. The New Testament never names it. The Ethiopian church kept it as Scripture.
+        </p>
+
+        <blockquote>
+          <p>“And behold! He cometh with ten thousands of His holy ones to execute judgement upon all, and to destroy all the ungodly: and to convict all flesh of all the works of their ungodliness which they have ungodly committed, and of all the hard things which ungodly sinners have spoken against Him.”</p>
+          <p>— 1 Enoch 1:9 · R. H. Charles translation (1917, public domain)</p>
+        </blockquote>
+
+        <blockquote>
+          <p>“About these also Enoch, the seventh from Adam, prophesied, saying, ‘Behold, the Lord came with ten thousands of his holy ones, to execute judgment on all, and to convict all the ungodly of all their works of ungodliness which they have done in an ungodly way, and of all the hard things which ungodly sinners have spoken against him.’”</p>
+          <p>— Jude 14–15 · WEB</p>
+        </blockquote>
+
+        <p>
+          Jude quotes or closely reproduces 1 Enoch 1:9 and calls Enoch a prophet. That quotation is the bridge: a New Testament letter treats a book outside the canon as prophecy.
+        </p>
+
+        <p>
+          Enoch is the patriarch of Genesis 5:21–24, who “walked with God” and was taken. The book is attributed to him, not written by him — a composite of five sections, written in his name centuries later. The full text survives only in Ge’ez, with Greek and Aramaic fragments; the Charles translation of 1917 is the classic public-domain English text.
+        </p>
+
+      </section>
+
+      <section class="entry-section" id="section-02" aria-labelledby="heading-02">
+        <div class="section-header">
+          <span class="section-num">02</span>
+          <h2 class="section-title" id="heading-02">Origins at a Glance</h2>
+        </div>
+
+        <div class="origins-grid">
+          <div class="origin-cell">
+            <span class="origin-key">Date</span>
+            <p class="origin-val">Five booklets, composed 3rd c. BCE – 1st c. CE. The Book of the Watchers (chapters 1–36) is the oldest, 3rd c. BCE.</p>
+          </div>
+          <div class="origin-cell">
+            <span class="origin-key">Genre</span>
+            <p class="origin-val">Second Temple apocalyptic — visions, heavenly journeys, and judgment.</p>
+          </div>
+          <div class="origin-cell">
+            <span class="origin-key">Subject</span>
+            <p class="origin-val">The Watchers who descended, the giants they fathered, and the binding that followed.</p>
+          </div>
+          <div class="origin-cell">
+            <span class="origin-key">Reception</span>
+            <p class="origin-val">Quoted by Jude, canonical in Ethiopia, set aside elsewhere.</p>
+          </div>
+        </div>
+
+        <p>
+          The Parables section (chapters 37–71) is later than the rest, and it was not found at Qumran: eleven Aramaic manuscripts of 1 Enoch survive from Cave 4, and none of them contains the Parables. That absence is evidence the Parables are later, not proof of it — and the Parables’ date is disputed, with scholars ranging from the 1st century BCE or CE to as late as c. 270 CE.
+        </p>
+
+      </section>
+
+      <section class="entry-section" id="section-03" aria-labelledby="heading-03">
+        <div class="section-header">
+          <span class="section-num">03</span>
+          <h2 class="section-title" id="heading-03">Set the Scene + Life in Their World</h2>
+        </div>
+
+        <p>
+          Second Temple Judaism — the centuries between the Testaments — is a world of angels, demons, and judgment. The Watchers are the holy ones who watch over the world, from the Aramaic <em>’irin</em> — <em>’ir</em> in the singular, “watchers, wakeful ones.” In 1 Enoch 6–16, two hundred descend to Mount Hermon under their leaders Shemihazah and Asael, take wives from the daughters of men, and teach human beings forbidden arts: the making of weapons, cosmetics, sorcery, and the reading of the stars. Their children are the giants — identified with the Nephilim of Genesis 6:4. The Watchers are bound in darkness until the judgment — Raphael binds Azazel, Michael binds Shemihazah — and the giants’ violence and the angels’ corruption bring on the Flood.
+        </p>
+
+        <p>
+          Two more books fill out the bridge, though neither belongs confidently in a Second Temple frame. The Life of Adam and Eve, probably from roughly the 1st century CE, supplies the backstory the Bible never tells: the devil, cast out for refusing to bow to Adam, tempts Eve out of envy. 2 Enoch, which is hard to date, tells of Satanail, cast down from heaven with the angels who followed him — a different strand from the Watchers. Neither book is in the canon. Both were read, copied, and believed — and both helped fix the story the tradition tells.
+        </p>
+
+        <p>
+          Qumran is the evidence. Eleven Aramaic manuscripts of 1 Enoch were found in Cave 4, which suggests the book was read and valued by those who kept the Dead Sea Scrolls — and the Parables section, the latest part, is missing from all of them.
+        </p>
+
+      </section>
+
+      <section class="entry-section" id="section-04" aria-labelledby="heading-04">
+        <div class="section-header">
+          <span class="section-num">04</span>
+          <h2 class="section-title" id="heading-04">The Historical Record</h2>
+        </div>
+
+        <p>
+          <strong>What evidence establishes.</strong> Jude 14–15 quotes or closely reproduces 1 Enoch 1:9 and calls Enoch a prophet. 1 Enoch is canonical in the Ethiopian Orthodox Church, with its broader 81-book canon — counts vary by tradition — but not in Catholic or Eastern Orthodox Bibles. The Book of the Watchers (chapters 1–36) is the oldest section, from the 3rd century BCE. Eleven Aramaic manuscripts survive from Qumran’s Cave 4, and none contains the Parables.
+        </p>
+
+        <p>
+          <strong>What evidence cannot establish.</strong> That the Watchers are Satan’s army. 1 Enoch never makes Satan their leader — in the earliest Enochic booklets, the Watchers’ fall is not tied to Satan’s leadership at all. The leaders are Shemihazah and Asael. The book that supplies the fall’s story does not supply the devil to lead it. Later tradition does make the link: in Jubilees, Mastema is chief of the spirits of the Nephilim, and Jubilees 10:11 leaves a tenth of the evil spirits “under Satan’s authority on the earth.” Azazel, too, was later tied to the Yom Kippur scapegoat of Leviticus 16.
+        </p>
+
+        <p>
+          Some scholars argue the Watchers’ story is the background Jude and 2 Peter assume but never tell. Without 1 Enoch, the chained angels of Jude 6 and 2 Peter 2:4 have no story — only chains.
+        </p>
+
+        <p>
+          Many early church writers used 1 Enoch; later writers such as Augustine and Jerome rejected it — which is why the book survived as Scripture in Ethiopia alone.
+        </p>
+
+      </section>
+
+<section class="entry-section" id="section-05" aria-labelledby="heading-05">
+        <div class="section-header">
+          <span class="section-num">05</span>
+          <h2 class="section-title" id="heading-05">Language Under the Lens</h2>
+        </div>
+
+        <div class="inspector-shell">
+          <span class="inspector-label">Interactive Hebrew & Aramaic Word Inspector · Genesis 6 & Daniel 4</span>
+          <div class="chip-grid" role="group" aria-label="Hebrew and Aramaic terms in the prologue">
+            <button type="button" class="word-chip" id="chip-nephilim" aria-pressed="true" onclick="selectHebrewTerm('nephilim')">
+              <span class="chip-he" lang="he" dir="rtl">נְפִלִים</span>
+              <span class="chip-tr">nephilim</span>
+            </button>
+            <button type="button" class="word-chip" id="chip-elohim" aria-pressed="false" onclick="selectHebrewTerm('elohim')">
+              <span class="chip-he" lang="he" dir="rtl">אֱלֹהִים</span>
+              <span class="chip-tr">elohim</span>
+            </button>
+            <button type="button" class="word-chip" id="chip-ir" aria-pressed="false" onclick="selectHebrewTerm('ir')">
+              <span class="chip-he" lang="arc" dir="rtl">עִיר</span>
+              <span class="chip-tr">’ir</span>
+            </button>
+          </div>
+
+          <div class="inspector-readout" id="hebrew-inspector-readout" aria-live="polite">
+            <h3 class="inspector-title" id="insp-title">
+              <span class="he-inline" lang="he" dir="rtl">נְפִלִים</span> (nephilim) — “giants, the Nephilim”
+            </h3>
+            <span class="inspector-badge" id="insp-badge">Genesis 6:4 · Strong’s H5303</span>
+            <p class="inspector-parse" id="insp-parse">
+              Noun, masculine plural. “The Nephilim were in the earth in those days, and also after that.” The word carries the definite article — hannephilim.
+            </p>
+            <p class="inspector-desc" id="insp-desc">
+              Nephilim comes from the root naphal, “to fall” — though the etymology is debated, and Strong’s, the concordance behind the number, is a dated reference tool. Genesis 6:4 says the Nephilim were on the earth “in those days, and also afterward,” when the sons of God came in to the daughters of men — it never calls the Nephilim their children. 1 Enoch names the Watchers’ offspring the giants, and the tradition identifies them with the Nephilim — an interpretation, not something Genesis states.
+            </p>
+          </div>
+        </div>
+
+        <div class="wotw-grid">
+          <article class="wotw-card">
+            <h3>Word of the Week: <em>nephilim</em>, the Children of the Watchers</h3>
+            <p>
+              In 1 Enoch the Watchers’ children are giants, the mighty men of old — and the tradition identifies them with the Nephilim of Genesis 6:4. Genesis 6:4 leaves the Nephilim unexplained. 1 Enoch explains them. That is the bridge: the book the canon set aside tells the story the canon only hints at.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section class="entry-section" id="section-06" aria-labelledby="heading-06">
+        <div class="section-header">
+          <span class="section-num">06</span>
+          <h2 class="section-title" id="heading-06">Read Between the Lines</h2>
+        </div>
+
+        <p>
+          1 Enoch gives the patchwork its bridge: the story between the Testaments. Genesis 6:1–4 speaks of the sons of God and the Nephilim, never of Watchers — the link between the two is an interpretation — and the letters assume their chains. 1 Enoch tells the descent, the wives, the forbidden arts, and the binding — the whole story the canon only gestures at.
+        </p>
+
+        <p>
+          The seams show. The Bible quotes Enoch but does not include it — Jude 14–15 is the proof. The Watchers’ fall is not Satan’s fall: the earliest booklets never tie them together, and the leaders are Shemihazah and Asael, not the devil. The canon question is a human decision — Ethiopia kept the book, the rest set it aside, and different communities decided differently over time. And some scholars argue the Watchers’ story is the background of Jude and 2 Peter’s chained angels: without 1 Enoch, the chains have no story.
+        </p>
+
+        <p>
+          What the book gives the tradition: the fall with a plot. What it does not give: Satan as its leader.
+        </p>
+
+      </section>
+
+      <section class="entry-section" id="section-07" aria-labelledby="heading-07">
+        <div class="section-header">
+          <span class="section-num">07</span>
+          <h2 class="section-title" id="heading-07">Ancient Tea</h2>
+        </div>
+
+        <p>
+          Speculative reading — a provocative take. What the text says, what scholars argue, and what I’m speculating are marked as we go. The text says the Watchers descended, took wives, and were bound in darkness. Scholars widely agree Jude quotes or closely reproduces 1 Enoch and calls Enoch a prophet. Some scholars argue the Watchers’ story is the background Jude and 2 Peter assume but never tell. I’m speculating the canon’s loss is the patchwork’s gain. A book the church set aside tells the story the canon only hints at. What would change the reading: a verse in Genesis that narrates the Watchers’ descent. There is not one, only four verses that speak of the sons of God. So ask the text: what if the most important book for understanding the Watchers’ chains is the one the Bible quotes and refuses to include?
+        </p>
+
+        <p>
+          <a href="prologue.html">Back to the Prologue hub →</a>
+        </p>
+
+      </section>
+
+      <section class="entry-section" id="section-08" aria-labelledby="heading-08">
+        <div class="section-header">
+          <span class="section-num">08</span>
+          <h2 class="section-title" id="heading-08">The Human Connection</h2>
+        </div>
+
+        <p>
+          Every family has a book on the shelf that nobody admits to reading. 1 Enoch is the Bible’s — quoted by Jude, kept by Ethiopia, set aside by everyone else, and holding the one story the patchwork needs.
+        </p>
+
+        <p>
+          The Watchers fell because they wanted what was below them: the daughters of men, and a life among human beings. In 1 Enoch 6 they desire the women, and Shemihazah, afraid the others will abandon the plan and leave him to bear the guilt alone, binds them with an oath. The forbidden teaching follows — Asael the making of weapons and cosmetics, Semjaza enchantments and the cutting of roots — and the giants’ violence brings on the Flood. Some readers call it a fall of appetite, not of pride — and it is the only fall in the patchwork that reads like a human one.
+        </p>
+
+      </section>
+
+      <section class="entry-section" id="section-09" aria-labelledby="heading-09">
+        <div class="section-header">
+          <span class="section-num">09</span>
+          <h2 class="section-title" id="heading-09">Consider This</h2>
+        </div>
+
+        <p><strong>Q1</strong> — Jude quotes 1 Enoch and calls Enoch a prophet. What does it mean for a New Testament letter to treat a non-canonical book as prophecy?</p>
+        <p><strong>Q2</strong> — The earliest Enochic booklets never tie the Watchers’ fall to Satan. What happens to the patchwork if the Watchers and Satan are two different stories?</p>
+        <p><strong>Q3</strong> — Eleven Aramaic manuscripts at Qumran, none with the Parables. What does the manuscript evidence say about which parts of 1 Enoch are oldest?</p>
+        <p><strong>Q4</strong> — Ethiopia kept 1 Enoch as Scripture. Who drew the canon line, and what did the line leave out?</p>
+
+      </section>
+
+      <section class="entry-section" id="section-10" aria-labelledby="heading-10">
+        <div class="section-header">
+          <span class="section-num">10</span>
+          <h2 class="section-title" id="heading-10">Follow the Evidence</h2>
+        </div>
+
+        <div class="sources-grid">
+          <div class="source-card">
+            <span class="source-type">Biblical Cross-References &amp; Ancient Parallels</span>
+            <ul class="source-list">
+              <li>1 Enoch 1:9 — the Lord comes with ten thousands of his holy ones; quoted or closely reproduced in Jude 14–15.</li>
+              <li>1 Enoch 6–16 — the Watchers’ descent, the wives, the forbidden arts, and the binding.</li>
+              <li>1 Enoch 10 — the archangels bind Shemihazah and Asael; the giants’ violence brings the Flood.</li>
+              <li>Genesis 5:21–24 — Enoch “walked with God” and was taken.</li>
+              <li>Genesis 6:1–4 — the sons of God, the daughters of men, and the Nephilim: four verses the Watchers’ story is read into, though Genesis never names Watchers.</li>
+              <li>Jude 6 and 2 Peter 2:4 — the chains some scholars argue the Watchers’ story explains.</li>
+              <li>Jubilees 10:11 — a tenth of the evil spirits left “under Satan’s authority on the earth.”</li>
+              <li>Leviticus 16:8, 10, 26 — ’azazel and the Yom Kippur scapegoat.</li>
+            </ul>
+          </div>
+
+          <div class="source-card">
+            <span class="source-type">Commentaries &amp; Verified Reference Editions</span>
+            <ul class="source-list">
+              <li><a href="https://www.sefaria.org/Genesis.6?lang=bi" target="_blank" rel="noopener">Sefaria — Genesis 6</a> — Hebrew text and English translation of the sons of God and the Nephilim.</li>
+              <li>1 Enoch, R. H. Charles translation (1917, public domain) — the English text quoted in this entry. The full text survives only in Ge’ez; Charles is the classic public-domain translation, not the current scholarly standard (Nickelsburg–VanderKam).</li>
+              <li>Qumran, Cave 4 — eleven Aramaic manuscripts of 1 Enoch, none containing the Parables.</li>
+              <li>The Life of Adam and Eve (probably c. 1st c. CE) — the backstory: the devil cast out for refusing to bow to Adam, tempting Eve out of envy.</li>
+              <li>2 Enoch (hard to date) — Satanail, cast down from heaven with the angels who followed him.</li>
+              <li>The Ethiopian Orthodox canon (a broader 81 books; counts vary by tradition) — the church that kept 1 Enoch as Scripture.</li>
+            </ul>
+          </div>
+        </div>
+
+      </section>
+
+    
+
+
+    <footer class="archive-footer">
+      <p class="footer-colophon">The Ancient Texts · Prologue · Entry P_008</p>
+      <nav class="footer-nav" aria-label="Entry Navigation">
+        <a class="footer-ctrl" href="prologue-p_007.html">
+          <span class="footer-ctrl-dir">Previous</span>
+          <span class="footer-ctrl-title">Genesis 3:1 — The Serpent</span>
+        </a>
+        <a class="footer-ctrl" href="library.html#ancient-tea">
+          <span class="footer-ctrl-dir">Back to Library</span>
+          <span class="footer-ctrl-title">Ancient Tea Path</span>
+        </a>
+        <a class="footer-ctrl" href="prologue-p_009.html">
+          <span class="footer-ctrl-dir">Next</span>
+          <span class="footer-ctrl-title">From the Fathers to Milton — How the Story Was Built</span>
+        </a>
+      </nav>
+    </footer>
+
+  </div>
+
+  <script>
+        const HEBREW_TERMS = {
+      nephilim: {
+        he: `נְפִלִים`,
+        tr: `nephilim`,
+        gloss: `“giants, the Nephilim”`,
+        badge: `Genesis 6:4 · Strong’s H5303`,
+        parse: `Noun, masculine plural. “The Nephilim were in the earth in those days, and also after that.” The word carries the definite article — hannephilim.`,
+        desc: `Nephilim comes from the root naphal, “to fall” — though the etymology is debated, and Strong’s, the concordance behind the number, is a dated reference tool. Genesis 6:4 says the Nephilim were on the earth “in those days, and also afterward,” when the sons of God came in to the daughters of men — it never calls the Nephilim their children. 1 Enoch names the Watchers’ offspring the giants, and the tradition identifies them with the Nephilim — an interpretation, not something Genesis states.`
+      },
+      elohim: {
+        he: `אֱלֹהִים`,
+        tr: `elohim`,
+        gloss: `“God, gods, divine beings”`,
+        badge: `Job 1:6 · Strong’s H430`,
+        parse: `Noun, masculine plural in form, singular in meaning when used of God. The phrase in the verse is <em>bene ha’elohim</em>, “the sons of God” — the members of the divine council.`,
+        desc: `Elohim can mean God, gods, or divine beings, and the context decides. In Job 1:6 the “sons of God” are the council members. The lexicon itself cites Genesis 6:2 and 6:4, Jude 1:6, and 2 Peter 2:4 for this reading — the dictionary ties the council to the Watchers and the chains.`
+      },
+      ir: {
+        he: `עִיר`,
+        tr: `’ir`,
+        gloss: `“watcher, wakeful one”`,
+        badge: `Daniel 4:13 · Strong’s H5894`,
+        parse: `Noun, masculine singular. “I saw in the visions of my head on my bed, and behold, a holy watcher came down from the sky.” The Aramaic is <em>’ir</em>, “watcher, wakeful one” — ’ir singular, ’irin plural.`,
+        desc: `’Ir means one who watches, one who stays awake. The Watchers are the holy ones who watch over the world — and in 1 Enoch, the ones who stopped watching and descended. Daniel 4 uses the same Aramaic word for the holy watcher who announces Nebuchadnezzar’s judgment. The Hebrew word spelled the same way means “city” — a different word entirely.`
+      }
+    };
+
+    function selectHebrewTerm(key) {
+      const term = HEBREW_TERMS[key];
+      if (!term) return;
+
+      const keys = Object.keys(HEBREW_TERMS);
+      for (let i = 0; i < keys.length; i += 1) {
+        const k = keys[i];
+        const btn = document.getElementById(`chip-${k}`);
+        if (btn) btn.setAttribute('aria-pressed', k === key ? 'true' : 'false');
+      }
+
+      const titleEl = document.getElementById('insp-title');
+      const badgeEl = document.getElementById('insp-badge');
+      const parseEl = document.getElementById('insp-parse');
+      const descEl = document.getElementById('insp-desc');
+
+      if (titleEl) {
+        titleEl.innerHTML = `<span class="he-inline" lang="he" dir="rtl">${term.he}</span> (${term.tr}) — ${term.gloss}`;
+      }
+      if (badgeEl) badgeEl.textContent = term.badge;
+      if (parseEl) parseEl.innerHTML = term.parse;
+      if (descEl) descEl.textContent = term.desc;
+    }
+
+    function toggleMobileContents() {
+      const list = document.getElementById('contents-nav-list');
+      const btn = document.getElementById('contents-toggle-btn');
+      if (!list || !btn) return;
+
+      const collapsed = list.classList.toggle('is-collapsed');
+      btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      btn.textContent = collapsed ? 'Show List' : 'Hide List';
+    }
+
+    (function initArchiveInteractions() {
+      if ('IntersectionObserver' in window) {
+        const sections = document.querySelectorAll('.entry-section');
+        const links = document.querySelectorAll('.contents-link');
+        const observer = new IntersectionObserver(function (entries) {
+          for (let i = 0; i < entries.length; i += 1) {
+            if (entries[i].isIntersecting) {
+              const targetId = entries[i].target.id;
+              for (let j = 0; j < links.length; j += 1) {
+                const href = links[j].getAttribute('href');
+                if (href === `#${targetId}`) {
+                  links[j].classList.add('is-active');
+                } else {
+                  links[j].classList.remove('is-active');
+                }
+              }
+            }
+          }
+        }, { rootMargin: '-20% 0px -65% 0px', threshold: 0.05 });
+
+        for (let i = 0; i < sections.length; i += 1) {
+          observer.observe(sections[i]);
+        }
+      }
+    })();
+  </script>
+
+</body>
+</html>

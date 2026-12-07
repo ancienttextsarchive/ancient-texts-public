@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>The Ancient Texts — Prologue · Before the Beginning: The Story the Tradition Tells</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Frank+Ruhl+Libre:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Lato:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* 1. Nocturne adapted to The Ancient Texts palette */
+      --background: #171717;
+      --surface-container-low: #1e1d1b;
+      --surface-container: #292725;
+      --surface-container-high: #34312e;
+
+      --on-surface: #F4F0E8;
+      --on-surface-variant: #D8CCB6;
+
+      --outline: #6B583B;
+      --outline-variant: #3B3630;
+
+      --primary: #B08A50;
+      --on-primary: #171717;
+      --primary-container: #2B241A;
+      --on-primary-container: #F4F0E8;
+      --secondary: #8C7B63;
+      --tertiary: #C9A975;
+      --error: #E07A7A;
+      --on-error: #1A0A0A;
+
+      /* Data & diagram series */
+      --data-1: #B08A50;
+      --data-2: #D8CCB6;
+      --data-3: #74B48B;
+      --data-4: #C9A975;
+      --data-context: #595249;
+
+      /* Typography */
+      --font-headline: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+      --font-hebrew: 'Frank Ruhl Libre', 'SBL Hebrew', Georgia, serif;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(244, 240, 232, 0.06);
+      --brass-glow: radial-gradient(circle at 50% 0%, rgba(176, 138, 80, 0.12), transparent 62%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.08em;
+      --brass-tint: color-mix(in srgb, var(--primary) 15%, transparent);
+      --stone-tint: color-mix(in srgb, var(--on-surface-variant) 10%, transparent);
+      --mint-tint: color-mix(in srgb, var(--data-3) 14%, transparent);
+
+      /* 3. Shared design foundation tokens */
+      --positive: #74B48B;
+      --warning: #D4A15A;
+      --focus: #B08A50;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.35rem, 1.5rem + 3.2vw, 3.6rem);
+      --headline-size: clamp(1.65rem, 1.25rem + 1.4vw, 2.25rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.02rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Skip Link */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: var(--space-sm);
+      z-index: 100;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-decoration: none;
+      border-radius: var(--rounded);
+    }
+
+    .skip-link:focus {
+      left: var(--space-md);
+      outline: 2px solid var(--on-surface);
+      outline-offset: 2px;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Page Container */
+    .archive-shell {
+      max-width: 52rem;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+    }
+
+    /* Locked Centered Masthead */
+    .archive-masthead {
+      position: static !important;
+      text-align: center;
+      padding: var(--space-xl) var(--space-md) var(--space-xl);
+      border-bottom: var(--hairline-strong);
+      background-image: var(--brass-glow);
+      margin-bottom: var(--space-xl);
+    }
+
+    .series-kicker {
+      margin: 0 0 var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .path-line {
+      margin: 0 0 var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+    }
+
+    .lesson-title {
+      margin: 0 auto var(--space-md);
+      max-width: 18ch;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+    }
+
+    .lesson-lede {
+      margin: 0 auto;
+      max-width: 56ch;
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: clamp(1.18rem, 1.05rem + 0.45vw, 1.38rem);
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+    }
+
+    /* In This Entry — Vertical Contents List */
+    .contents-block {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-2xl);
+    }
+
+    .contents-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+
+    .contents-heading {
+      margin: 0;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .contents-toggle {
+      display: none;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background: transparent;
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+    }
+
+    .contents-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-xs) var(--space-lg);
+    }
+
+    .contents-link {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      font-size: 0.96rem;
+      line-height: 1.4;
+      border-left: 2px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .contents-link:hover {
+      color: var(--on-surface);
+      background: var(--surface-container);
+    }
+
+    .contents-link.is-active {
+      color: var(--on-surface);
+      border-left-color: var(--primary);
+      background: var(--brass-tint);
+    }
+
+    .contents-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    /* Sections */
+    .entry-section {
+      padding-top: var(--space-xl);
+      margin-bottom: var(--space-2xl);
+      border-top: var(--hairline);
+    }
+
+    .entry-section:first-of-type {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .section-header {
+      margin-bottom: var(--space-lg);
+    }
+
+    .section-num {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+    }
+
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 68ch;
+      color: var(--on-surface);
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Panels & Surfaces */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    /* Section 01: The Reading */
+    .reading-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+
+    .reading-ref {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .toggle-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-xs);
+    }
+
+    .toggle-btn {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border: none;
+      border-radius: var(--rounded);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .toggle-btn:hover {
+      color: var(--on-surface);
+    }
+
+    .toggle-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 500;
+    }
+
+    .hebrew-block {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+
+    .script-label {
+      display: inline-block;
+      margin-bottom: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .hebrew-verse-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .hebrew-line {
+      margin: 0;
+      max-width: none;
+      direction: rtl;
+      text-align: right;
+      font-family: var(--font-hebrew);
+      font-size: clamp(1.38rem, 1.2rem + 0.6vw, 1.65rem);
+      line-height: 1.9;
+      color: var(--on-surface);
+    }
+
+    .verse-tag {
+      display: inline-block;
+      margin-left: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      direction: ltr;
+    }
+
+    .hebrew-hl {
+      color: var(--tertiary);
+      border-bottom: 1px dotted var(--outline);
+      padding-bottom: 2px;
+    }
+
+    .translit-block {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+
+    .translit-text {
+      margin: 0;
+      max-width: none;
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.14rem;
+      line-height: 1.7;
+      color: var(--on-surface-variant);
+    }
+
+    .translations-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .translation-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .translation-card p {
+      font-size: 0.98rem;
+      line-height: 1.68;
+      color: var(--on-surface);
+    }
+
+    .syntax-callout {
+      background: var(--primary-container);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+
+    .syntax-callout[hidden] {
+      display: none;
+    }
+
+    .syntax-list {
+      margin: var(--space-sm) 0 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .syntax-list li {
+      color: var(--on-surface);
+      line-height: 1.55;
+    }
+
+    .syntax-alt-line {
+      font-family: var(--font-headline);
+      font-size: 1.18rem;
+      color: var(--on-surface);
+      margin-bottom: var(--space-sm);
+      padding-left: var(--space-md);
+      border-left: 2px solid var(--primary);
+    }
+
+    /* Section 02: Origins at a Glance */
+    .origins-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .origin-cell {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .origin-key {
+      display: block;
+      margin-bottom: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .origin-val {
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+    }
+
+    /* Section 03: Set the Scene + Provision Matrix Explorer */
+    .scene-intro {
+      margin-bottom: var(--space-lg);
+    }
+
+    .matrix-explorer {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      container-type: inline-size;
+    }
+
+    .matrix-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .matrix-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .matrix-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .matrix-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .matrix-btn:hover {
+      color: var(--on-surface);
+      border-color: var(--primary);
+    }
+
+    .matrix-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .matrix-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    @container (min-width: 620px) {
+      .matrix-layout {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+    }
+
+    .matrix-svg-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+
+    .provision-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .zone-node {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+
+    .zone-node:focus-visible {
+      outline: 2px solid var(--focus);
+    }
+
+    .matrix-readout {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      min-height: 15rem;
+    }
+
+    .readout-kicker {
+      display: block;
+      margin-bottom: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .readout-heading {
+      margin: 0 0 var(--space-sm);
+      font-family: var(--font-headline);
+      font-size: 1.45rem;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .readout-grant {
+      margin: 0 0 var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--brass-tint);
+      border-left: 2px solid var(--primary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+
+    .readout-body {
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 1.62;
+      color: var(--on-surface-variant);
+    }
+
+    /* Section 04: The Historical Record */
+    .evidence-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .evidence-col {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .evidence-col-title {
+      margin: 0 0 var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--tertiary);
+    }
+
+    .evidence-col p {
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: var(--on-surface);
+    }
+
+    /* Section 05: Language Under the Lens — Hebrew Word Inspector */
+    .inspector-shell {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+
+    .inspector-label {
+      display: block;
+      margin-bottom: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .word-chip {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .word-chip:hover {
+      border-color: var(--primary);
+      background: var(--surface-container-high);
+    }
+
+    .word-chip[aria-pressed="true"] {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .chip-he {
+      font-family: var(--font-hebrew);
+      font-size: 1.25rem;
+      line-height: 1.25;
+      direction: rtl;
+    }
+
+    .chip-tr {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      letter-spacing: 0.03em;
+      opacity: 0.9;
+    }
+
+    .inspector-readout {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .inspector-title {
+      margin: 0 0 var(--space-sm);
+      font-family: var(--font-headline);
+      font-size: clamp(1.35rem, 1.15rem + 0.6vw, 1.65rem);
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .inspector-title .he-inline {
+      font-family: var(--font-hebrew);
+      font-size: 1.45rem;
+      color: var(--tertiary);
+      margin-right: var(--space-xs);
+    }
+
+    .inspector-badge {
+      display: inline-block;
+      margin-bottom: var(--space-md);
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--brass-tint);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+
+    .inspector-parse {
+      margin: 0 0 var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-left: 2px solid var(--primary);
+      font-size: 0.96rem;
+      color: var(--on-surface);
+    }
+
+    .inspector-desc {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--on-surface-variant);
+    }
+
+    .wotw-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .wotw-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .wotw-card h3 {
+      margin: 0 0 var(--space-sm);
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--tertiary);
+    }
+
+    .wotw-card p {
+      font-size: 0.97rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Section 06: Read Between the Lines + Day Cadence Explorer */
+    .cadence-panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin: var(--space-lg) 0;
+    }
+
+    .cadence-strip {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .day-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 64px;
+      padding: var(--space-sm) var(--space-xs);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      text-align: center;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .day-pill:hover {
+      border-color: var(--primary);
+      color: var(--on-surface);
+    }
+
+    .day-pill[aria-pressed="true"] {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-surface);
+    }
+
+    .day-pill-num {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .day-pill-mark {
+      font-family: var(--font-headline);
+      font-size: 1rem;
+      margin-top: 2px;
+    }
+
+    .cadence-note {
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      font-size: 0.96rem;
+      color: var(--on-surface-variant);
+    }
+
+    .commentary-note {
+      border-left: 2px solid var(--outline);
+      padding-left: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+
+    /* Section 07: Ancient Tea */
+    .tea-panel {
+      background: var(--primary-container);
+      border: 1px solid var(--outline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+    }
+
+    .tea-disclaimer {
+      margin: 0 0 var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      line-height: 1.5;
+      color: var(--tertiary);
+    }
+
+    .tea-body {
+      font-size: 1.05rem;
+      line-height: 1.72;
+      color: var(--on-surface);
+    }
+
+    .tea-next {
+      margin-top: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+    }
+
+    .tea-next a {
+      color: var(--primary);
+    }
+
+    /* Section 09: Consider This */
+    .questions-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .question-item {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: var(--space-md);
+      align-items: baseline;
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .question-index {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+
+    .question-text {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: clamp(1.22rem, 1.1rem + 0.35vw, 1.38rem);
+      line-height: 1.45;
+      color: var(--on-surface);
+    }
+
+    /* Section 10: Follow the Evidence */
+    .sources-grid {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .source-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .source-type {
+      display: block;
+      margin-bottom: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .source-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .source-list li {
+      color: var(--on-surface-variant);
+      font-size: 0.96rem;
+      line-height: 1.55;
+    }
+
+    /* Locked Footer */
+    .archive-footer {
+      margin-top: var(--space-3xl);
+      padding-top: var(--space-xl);
+      border-top: var(--hairline-strong);
+      text-align: center;
+    }
+
+    .footer-colophon {
+      margin: 0 auto var(--space-lg);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .footer-nav {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .footer-ctrl {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 68px;
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      text-decoration: none;
+      color: var(--on-surface);
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .footer-ctrl:hover {
+      border-color: var(--primary);
+      background: var(--surface-container-high);
+    }
+
+    .footer-ctrl--muted {
+      opacity: 0.72;
+    }
+
+    .footer-ctrl-dir {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .footer-ctrl-title {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+
+    /* Mobile Responsiveness */
+    @media (max-width: 640px) {
+      .archive-shell {
+        padding: var(--space-md) var(--space-md) var(--space-xl);
+      }
+
+      .archive-masthead {
+        padding: var(--space-lg) var(--space-sm);
+      }
+
+      .contents-toggle {
+        display: inline-flex;
+      }
+
+      .contents-list {
+        grid-template-columns: 1fr;
+      }
+
+      .contents-list.is-collapsed {
+        display: none;
+      }
+
+      .translations-grid,
+      .evidence-split,
+      .footer-nav {
+        grid-template-columns: 1fr;
+      }
+
+      .cadence-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to entry content</a>
+
+  <div class="archive-shell">
+    <header class="archive-masthead">
+      <p class="series-kicker">The Ancient Texts</p>
+      <p class="path-line">Prologue · Before the Beginning</p>
+      <h1 class="lesson-title">Before the Beginning: The Story the Tradition Tells</h1>
+      <p class="lesson-lede">An exploration of the story the tradition places before Genesis 1:1 — eight passages, six genres, and roughly eight hundred years.</p>
+    </header>
+
+    <nav class="contents-block" aria-label="In This Entry">
+      <div class="contents-header">
+        <h2 class="contents-heading">In This Entry</h2>
+        <button
+          type="button"
+          class="contents-toggle"
+          id="contents-toggle-btn"
+          aria-expanded="true"
+          aria-controls="contents-nav-list"
+          onclick="toggleMobileContents()">
+          Hide List
+        </button>
+      </div>
+      <ol class="contents-list" id="contents-nav-list">
+        <li><a class="contents-link is-active" href="#section-01"><span class="contents-num">01</span><span>The Patchwork</span></a></li>
+        <li><a class="contents-link" href="#section-02"><span class="contents-num">02</span><span>Origins at a Glance</span></a></li>
+        <li><a class="contents-link" href="#section-entries"><span class="contents-num">03</span><span>The Entries</span></a></li>
+        <li><a class="contents-link" href="#section-09"><span class="contents-num">04</span><span>Consider This</span></a></li>
+      </ol>
+    </nav>
+
+        <main id="main-content">
+      <section class="entry-section" id="section-01" aria-labelledby="heading-01">
+        <div class="section-header">
+          <span class="section-num">01</span>
+          <h2 class="section-title" id="heading-01">The Patchwork</h2>
+        </div>
+
+        <p>
+          There is no single passage that tells this story. The reading is the patchwork itself — eight short passages, six genres, roughly eight hundred years apart. Read them together and the tradition’s story appears. Read them apart and it disappears. None of them narrates the fall.
+        </p>
+
+        <div class="origins-grid">
+          <div class="origin-cell">
+            <span class="origin-key">Isaiah 14:12–15</span>
+            <p class="origin-val">The fall from heaven — a taunt against the king of Babylon.</p>
+          </div>
+          <div class="origin-cell">
+            <span class="origin-key">Ezekiel 28:12–15</span>
+            <p class="origin-val">The Eden cherub — a lament over the king of Tyre.</p>
+          </div>
+          <div class="origin-cell">
+            <span class="origin-key">Luke 10:18</span>
+            <p class="origin-val">The lightning — “I saw Satan having fallen like lightning from heaven.”</p>
+          </div>
+          <div class="origin-cell">
+            <span class="origin-key">Revelation 12:7–9</span>
+            <p class="origin-val">The war and the casting down — Michael, the dragon, the old serpent.</p>
+          </div>
+          <div class="origin-cell">
+            <span class="origin-key">Jude 6 &amp; 2 Peter 2:4</span>
+            <p class="origin-val">The chains — angels who did not keep their first domain, kept in bonds under darkness.</p>
+          </div>
+          <div class="origin-cell">
+            <span class="origin-key">Job 1:6</span>
+            <p class="origin-val">The accuser still has access to heaven — ha-satan among the sons of God.</p>
+          </div>
+          <div class="origin-cell">
+            <span class="origin-key">Genesis 3:1</span>
+            <p class="origin-val">The serpent — an ordinary word, no backstory, no name.</p>
+          </div>
+          <div class="origin-cell">
+            <span class="origin-key">1 Enoch</span>
+            <p class="origin-val">The shape — the Book of the Watchers supplies the fall story the Bible never tells.</p>
+          </div>
+        </div>
+
+        <p>
+          Remove any one piece and the story thins; remove the framing and it vanishes. Each passage gets its own entry below, so the patchwork can be taken apart piece by piece.
+        </p>
+      </section>
+
+      <section class="entry-section" id="section-02" aria-labelledby="heading-02">
+        <div class="section-header">
+          <span class="section-num">02</span>
+          <h2 class="section-title" id="heading-02">Origins at a Glance</h2>
+        </div>
+
+        <div class="origins-grid">
+          <div class="origin-cell">
+            <span class="origin-key">Isaiah 14</span>
+            <p class="origin-val">A taunt song against Babylon, an 8th-century BCE oracle (Isaiah of Jerusalem). Genre: prophetic taunt.</p>
+          </div>
+          <div class="origin-cell">
+            <span class="origin-key">Ezekiel 28</span>
+            <p class="origin-val">A lament over the king of Tyre, 6th century BCE, during the exile.</p>
+          </div>
+          <div class="origin-cell">
+            <span class="origin-key">Genesis 3:1</span>
+            <p class="origin-val">The serpent in the garden; the book’s date is debated, its setting primeval.</p>
+          </div>
+          <div class="origin-cell">
+            <span class="origin-key">Job 1</span>
+            <p class="origin-val">A divine council scene; the book’s date is debated, its setting patriarchal.</p>
+          </div>
+          <div class="origin-cell">
+            <span class="origin-key">Luke 10:18</span>
+            <p class="origin-val">A saying of Jesus in Luke’s Gospel (c. 80–90 CE).</p>
+          </div>
+          <div class="origin-cell">
+            <span class="origin-key">Revelation 12</span>
+            <p class="origin-val">Apocalyptic vision, late 1st century CE (c. 95 CE).</p>
+          </div>
+          <div class="origin-cell">
+            <span class="origin-key">Jude 6 / 2 Peter 2:4</span>
+            <p class="origin-val">Jude 6: epistle, 1st century CE. 2 Peter 2:4: likely early 2nd century CE — by most critical datings, the latest book in the New Testament.</p>
+          </div>
+          <div class="origin-cell">
+            <span class="origin-key">1 Enoch</span>
+            <p class="origin-val">The Book of the Watchers, dated by scholars to the 3rd century BCE; Qumran fragments c. 200–150 BCE.</p>
+          </div>
+        </div>
+
+        <p>
+          The span is roughly eight hundred years and six genres: prophetic taunt, lament, gospel, apocalypse, epistle, and wisdom. None of these texts is a narrative of the fall.
+        </p>
+
+        <p>
+          The entries follow the story as it is usually told — war in heaven, then creation, then temptation — and every entry shows when its passage was written, so the dates still show the story was assembled late.
+        </p>
+      </section>
+
+      <section class="entry-section" id="section-entries" aria-labelledby="heading-03">
+        <div class="section-header">
+          <span class="section-num">03</span>
+          <h2 class="section-title" id="heading-03">The Entries</h2>
+        </div>
+
+        <p>
+          Ten entries, one per piece of the patchwork, and a closing entry that gathers the Tea. Each entry has its own Short.
+        </p>
+
+        <div class="origins-grid">
+          <div class="origin-cell">
+            <span class="origin-key"><a href="prologue-p_001.html">P_001 — Isaiah 14</a></span>
+            <p class="origin-val">Helel, the morning star. The taunt against Babylon, the Athtar dispute, and the name Lucifer born in translation.</p>
+          </div>
+          <div class="origin-cell">
+            <span class="origin-key"><a href="prologue-p_002.html">P_002 — Ezekiel 28</a></span>
+            <p class="origin-val">The Eden cherub, the Tyre lament, and the manuscript split over verse 14.</p>
+          </div>
+          <div class="origin-cell">
+            <span class="origin-key"><a href="prologue-p_003.html">P_003 — Luke 10:18</a></span>
+            <p class="origin-val">The seventy, the imperfect tense, and the three readings of the lightning.</p>
+          </div>
+          <div class="origin-cell">
+            <span class="origin-key"><a href="prologue-p_004.html">P_004 — Revelation 12</a></span>
+            <p class="origin-val">The woman and the child, verses 10–11, and the six schools on the war’s timing.</p>
+          </div>
+          <div class="origin-cell">
+            <span class="origin-key"><a href="prologue-p_005.html">P_005 — Jude 6 &amp; 2 Peter 2:4</a></span>
+            <p class="origin-val">Tartarus, Jude 7, Genesis 6:1–4, and the Watchers behind the chains.</p>
+          </div>
+          <div class="origin-cell">
+            <span class="origin-key"><a href="prologue-p_006.html">P_006 — Job 1 &amp; the satan texts</a></span>
+            <p class="origin-val">The divine council, Zechariah 3, Numbers 22, and 1 Chronicles 21.</p>
+          </div>
+          <div class="origin-cell">
+            <span class="origin-key"><a href="prologue-p_007.html">P_007 — Genesis 3:1</a></span>
+            <p class="origin-val">Nachash, the arum wordplay, Wisdom 2:24, and Revelation 12:9.</p>
+          </div>
+          <div class="origin-cell">
+            <span class="origin-key"><a href="prologue-p_008.html">P_008 — The Watchers</a></span>
+            <p class="origin-val">1 Enoch, the Life of Adam and Eve, and 2 Enoch, as the Second Temple bridge.</p>
+          </div>
+          <div class="origin-cell">
+            <span class="origin-key"><a href="prologue-p_009.html">P_009 — From Fathers to Milton</a></span>
+            <p class="origin-val">Origen and Augustine, the Vulgate, Milton, and the gap theory.</p>
+          </div>
+          <div class="origin-cell">
+            <span class="origin-key"><a href="prologue-p_010.html">P_010 — The Timing Question</a></span>
+            <p class="origin-val">The timing question and the “villain without a past” speculation, drawing on the whole series.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="entry-section" id="section-09" aria-labelledby="heading-04">
+        <div class="section-header">
+          <span class="section-num">04</span>
+          <h2 class="section-title" id="heading-04">Consider This</h2>
+        </div>
+
+        <p><strong>Q1</strong> — If the Bible never tells this story, why does it feel like it does?</p>
+        <p><strong>Q2</strong> — What changes if the fall came after “very good” (Genesis 1:31) — if the world God called very good already contained the serpent?</p>
+        <p><strong>Q3</strong> — What do we do with a villain whose past the text won’t give us?</p>
+        <p><strong>Q4</strong> — Is a tradition less true for being a collage — or is the collage how traditions honestly work?</p>
+      </section>
+
+    
+
+
+    <footer class="archive-footer">
+      <p class="footer-colophon">The Ancient Texts · Prologue · The Patchwork</p>
+      <nav class="footer-nav" aria-label="Entry Navigation">
+        <a class="footer-ctrl" href="library.html">
+          <span class="footer-ctrl-dir">Previous</span>
+          <span class="footer-ctrl-title">The Library — start here</span>
+        </a>
+        <a class="footer-ctrl" href="library.html#ancient-tea">
+          <span class="footer-ctrl-dir">Back to Library</span>
+          <span class="footer-ctrl-title">Ancient Tea Path</span>
+        </a>
+        <a class="footer-ctrl" href="prologue-p_001.html">
+          <span class="footer-ctrl-dir">Next</span>
+          <span class="footer-ctrl-title">Isaiah 14 — Helel</span>
+        </a>
+      </nav>
+    </footer>
+
+  </div>
+
+  <script>
+
+
+    function toggleMobileContents() {
+      const list = document.getElementById('contents-nav-list');
+      const btn = document.getElementById('contents-toggle-btn');
+      if (!list || !btn) return;
+
+      const collapsed = list.classList.toggle('is-collapsed');
+      btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      btn.textContent = collapsed ? 'Show List' : 'Hide List';
+    }
+
+    (function initArchiveInteractions() {
+      if ('IntersectionObserver' in window) {
+        const sections = document.querySelectorAll('.entry-section');
+        const links = document.querySelectorAll('.contents-link');
+        const observer = new IntersectionObserver(function (entries) {
+          for (let i = 0; i < entries.length; i += 1) {
+            if (entries[i].isIntersecting) {
+              const targetId = entries[i].target.id;
+              for (let j = 0; j < links.length; j += 1) {
+                const href = links[j].getAttribute('href');
+                if (href === `#${targetId}`) {
+                  links[j].classList.add('is-active');
+                } else {
+                  links[j].classList.remove('is-active');
+                }
+              }
+            }
+          }
+        }, { rootMargin: '-20% 0px -65% 0px', threshold: 0.05 });
+
+        for (let i = 0; i < sections.length; i += 1) {
+          observer.observe(sections[i]);
+        }
+      }
+    })();
+  </script>
+
+</body>
+</html>

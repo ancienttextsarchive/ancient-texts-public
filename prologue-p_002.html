@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>The Ancient Texts — Prologue · Entry P_002: Ezekiel 28 — The Eden Cherub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Frank+Ruhl+Libre:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Lato:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* 1. Nocturne adapted to The Ancient Texts palette */
+      --background: #171717;
+      --surface-container-low: #1e1d1b;
+      --surface-container: #292725;
+      --surface-container-high: #34312e;
+
+      --on-surface: #F4F0E8;
+      --on-surface-variant: #D8CCB6;
+
+      --outline: #6B583B;
+      --outline-variant: #3B3630;
+
+      --primary: #B08A50;
+      --on-primary: #171717;
+      --primary-container: #2B241A;
+      --on-primary-container: #F4F0E8;
+      --secondary: #8C7B63;
+      --tertiary: #C9A975;
+      --error: #E07A7A;
+      --on-error: #1A0A0A;
+
+      /* Data & diagram series */
+      --data-1: #B08A50;
+      --data-2: #D8CCB6;
+      --data-3: #74B48B;
+      --data-4: #C9A975;
+      --data-context: #595249;
+
+      /* Typography */
+      --font-headline: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+      --font-hebrew: 'Frank Ruhl Libre', 'SBL Hebrew', Georgia, serif;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(244, 240, 232, 0.06);
+      --brass-glow: radial-gradient(circle at 50% 0%, rgba(176, 138, 80, 0.12), transparent 62%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.08em;
+      --brass-tint: color-mix(in srgb, var(--primary) 15%, transparent);
+      --stone-tint: color-mix(in srgb, var(--on-surface-variant) 10%, transparent);
+      --mint-tint: color-mix(in srgb, var(--data-3) 14%, transparent);
+
+      /* 3. Shared design foundation tokens */
+      --positive: #74B48B;
+      --warning: #D4A15A;
+      --focus: #B08A50;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.35rem, 1.5rem + 3.2vw, 3.6rem);
+      --headline-size: clamp(1.65rem, 1.25rem + 1.4vw, 2.25rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.02rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Skip Link */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: var(--space-sm);
+      z-index: 100;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-decoration: none;
+      border-radius: var(--rounded);
+    }
+
+    .skip-link:focus {
+      left: var(--space-md);
+      outline: 2px solid var(--on-surface);
+      outline-offset: 2px;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Page Container */
+    .archive-shell {
+      max-width: 52rem;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+    }
+
+    /* Locked Centered Masthead */
+    .archive-masthead {
+      position: static !important;
+      text-align: center;
+      padding: var(--space-xl) var(--space-md) var(--space-xl);
+      border-bottom: var(--hairline-strong);
+      background-image: var(--brass-glow);
+      margin-bottom: var(--space-xl);
+    }
+
+    .series-kicker {
+      margin: 0 0 var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .path-line {
+      margin: 0 0 var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+    }
+
+    .lesson-title {
+      margin: 0 auto var(--space-md);
+      max-width: 18ch;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+    }
+
+    .lesson-lede {
+      margin: 0 auto;
+      max-width: 56ch;
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: clamp(1.18rem, 1.05rem + 0.45vw, 1.38rem);
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+    }
+
+    /* In This Entry — Vertical Contents List */
+    .contents-block {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-2xl);
+    }
+
+    .contents-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+
+    .contents-heading {
+      margin: 0;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .contents-toggle {
+      display: none;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background: transparent;
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+    }
+
+    .contents-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-xs) var(--space-lg);
+    }
+
+    .contents-link {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      font-size: 0.96rem;
+      line-height: 1.4;
+      border-left: 2px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .contents-link:hover {
+      color: var(--on-surface);
+      background: var(--surface-container);
+    }
+
+    .contents-link.is-active {
+      color: var(--on-surface);
+      border-left-color: var(--primary);
+      background: var(--brass-tint);
+    }
+
+    .contents-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    /* Sections */
+    .entry-section {
+      padding-top: var(--space-xl);
+      margin-bottom: var(--space-2xl);
+      border-top: var(--hairline);
+    }
+
+    .entry-section:first-of-type {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .section-header {
+      margin-bottom: var(--space-lg);
+    }
+
+    .section-num {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+    }
+
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 68ch;
+      color: var(--on-surface);
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Panels & Surfaces */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    /* Section 01: The Reading */
+    .reading-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+
+    .reading-ref {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .toggle-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-xs);
+    }
+
+    .toggle-btn {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border: none;
+      border-radius: var(--rounded);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .toggle-btn:hover {
+      color: var(--on-surface);
+    }
+
+    .toggle-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 500;
+    }
+
+    .hebrew-block {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+
+    .script-label {
+      display: inline-block;
+      margin-bottom: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .hebrew-verse-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .hebrew-line {
+      margin: 0;
+      max-width: none;
+      direction: rtl;
+      text-align: right;
+      font-family: var(--font-hebrew);
+      font-size: clamp(1.38rem, 1.2rem + 0.6vw, 1.65rem);
+      line-height: 1.9;
+      color: var(--on-surface);
+    }
+
+    .verse-tag {
+      display: inline-block;
+      margin-left: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      direction: ltr;
+    }
+
+    .hebrew-hl {
+      color: var(--tertiary);
+      border-bottom: 1px dotted var(--outline);
+      padding-bottom: 2px;
+    }
+
+    .translit-block {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+
+    .translit-text {
+      margin: 0;
+      max-width: none;
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: 1.14rem;
+      line-height: 1.7;
+      color: var(--on-surface-variant);
+    }
+
+    .translations-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .translation-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .translation-card p {
+      font-size: 0.98rem;
+      line-height: 1.68;
+      color: var(--on-surface);
+    }
+
+    .syntax-callout {
+      background: var(--primary-container);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+
+    .syntax-callout[hidden] {
+      display: none;
+    }
+
+    .syntax-list {
+      margin: var(--space-sm) 0 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .syntax-list li {
+      color: var(--on-surface);
+      line-height: 1.55;
+    }
+
+    .syntax-alt-line {
+      font-family: var(--font-headline);
+      font-size: 1.18rem;
+      color: var(--on-surface);
+      margin-bottom: var(--space-sm);
+      padding-left: var(--space-md);
+      border-left: 2px solid var(--primary);
+    }
+
+    /* Section 02: Origins at a Glance */
+    .origins-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .origin-cell {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .origin-key {
+      display: block;
+      margin-bottom: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .origin-val {
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+    }
+
+    /* Section 03: Set the Scene + Provision Matrix Explorer */
+    .scene-intro {
+      margin-bottom: var(--space-lg);
+    }
+
+    .matrix-explorer {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      container-type: inline-size;
+    }
+
+    .matrix-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .matrix-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .matrix-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .matrix-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .matrix-btn:hover {
+      color: var(--on-surface);
+      border-color: var(--primary);
+    }
+
+    .matrix-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .matrix-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    @container (min-width: 620px) {
+      .matrix-layout {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+    }
+
+    .matrix-svg-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+
+    .provision-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .zone-node {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+
+    .zone-node:focus-visible {
+      outline: 2px solid var(--focus);
+    }
+
+    .matrix-readout {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      min-height: 15rem;
+    }
+
+    .readout-kicker {
+      display: block;
+      margin-bottom: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .readout-heading {
+      margin: 0 0 var(--space-sm);
+      font-family: var(--font-headline);
+      font-size: 1.45rem;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .readout-grant {
+      margin: 0 0 var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--brass-tint);
+      border-left: 2px solid var(--primary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+
+    .readout-body {
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 1.62;
+      color: var(--on-surface-variant);
+    }
+
+    /* Section 04: The Historical Record */
+    .evidence-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .evidence-col {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .evidence-col-title {
+      margin: 0 0 var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--tertiary);
+    }
+
+    .evidence-col p {
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: var(--on-surface);
+    }
+
+    /* Section 05: Language Under the Lens — Hebrew Word Inspector */
+    .inspector-shell {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+
+    .inspector-label {
+      display: block;
+      margin-bottom: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .word-chip {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .word-chip:hover {
+      border-color: var(--primary);
+      background: var(--surface-container-high);
+    }
+
+    .word-chip[aria-pressed="true"] {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .chip-he {
+      font-family: var(--font-hebrew);
+      font-size: 1.25rem;
+      line-height: 1.25;
+      direction: rtl;
+    }
+
+    .chip-tr {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      letter-spacing: 0.03em;
+      opacity: 0.9;
+    }
+
+    .inspector-readout {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .inspector-title {
+      margin: 0 0 var(--space-sm);
+      font-family: var(--font-headline);
+      font-size: clamp(1.35rem, 1.15rem + 0.6vw, 1.65rem);
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .inspector-title .he-inline {
+      font-family: var(--font-hebrew);
+      font-size: 1.45rem;
+      color: var(--tertiary);
+      margin-right: var(--space-xs);
+    }
+
+    .inspector-badge {
+      display: inline-block;
+      margin-bottom: var(--space-md);
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--brass-tint);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+
+    .inspector-parse {
+      margin: 0 0 var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-left: 2px solid var(--primary);
+      font-size: 0.96rem;
+      color: var(--on-surface);
+    }
+
+    .inspector-desc {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--on-surface-variant);
+    }
+
+    .wotw-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .wotw-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .wotw-card h3 {
+      margin: 0 0 var(--space-sm);
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--tertiary);
+    }
+
+    .wotw-card p {
+      font-size: 0.97rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Section 06: Read Between the Lines + Day Cadence Explorer */
+    .cadence-panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin: var(--space-lg) 0;
+    }
+
+    .cadence-strip {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .day-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 64px;
+      padding: var(--space-sm) var(--space-xs);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      text-align: center;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .day-pill:hover {
+      border-color: var(--primary);
+      color: var(--on-surface);
+    }
+
+    .day-pill[aria-pressed="true"] {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-surface);
+    }
+
+    .day-pill-num {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .day-pill-mark {
+      font-family: var(--font-headline);
+      font-size: 1rem;
+      margin-top: 2px;
+    }
+
+    .cadence-note {
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      font-size: 0.96rem;
+      color: var(--on-surface-variant);
+    }
+
+    .commentary-note {
+      border-left: 2px solid var(--outline);
+      padding-left: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+
+    /* Section 07: Ancient Tea */
+    .tea-panel {
+      background: var(--primary-container);
+      border: 1px solid var(--outline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+    }
+
+    .tea-disclaimer {
+      margin: 0 0 var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      line-height: 1.5;
+      color: var(--tertiary);
+    }
+
+    .tea-body {
+      font-size: 1.05rem;
+      line-height: 1.72;
+      color: var(--on-surface);
+    }
+
+    .tea-next {
+      margin-top: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+    }
+
+    .tea-next a {
+      color: var(--primary);
+    }
+
+    /* Section 09: Consider This */
+    .questions-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .question-item {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: var(--space-md);
+      align-items: baseline;
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .question-index {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+
+    .question-text {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: clamp(1.22rem, 1.1rem + 0.35vw, 1.38rem);
+      line-height: 1.45;
+      color: var(--on-surface);
+    }
+
+    /* Section 10: Follow the Evidence */
+    .sources-grid {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .source-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .source-type {
+      display: block;
+      margin-bottom: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .source-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .source-list li {
+      color: var(--on-surface-variant);
+      font-size: 0.96rem;
+      line-height: 1.55;
+    }
+
+    /* Locked Footer */
+    .archive-footer {
+      margin-top: var(--space-3xl);
+      padding-top: var(--space-xl);
+      border-top: var(--hairline-strong);
+      text-align: center;
+    }
+
+    .footer-colophon {
+      margin: 0 auto var(--space-lg);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .footer-nav {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .footer-ctrl {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 68px;
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      text-decoration: none;
+      color: var(--on-surface);
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .footer-ctrl:hover {
+      border-color: var(--primary);
+      background: var(--surface-container-high);
+    }
+
+    .footer-ctrl--muted {
+      opacity: 0.72;
+    }
+
+    .footer-ctrl-dir {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .footer-ctrl-title {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+
+    /* Mobile Responsiveness */
+    @media (max-width: 640px) {
+      .archive-shell {
+        padding: var(--space-md) var(--space-md) var(--space-xl);
+      }
+
+      .archive-masthead {
+        padding: var(--space-lg) var(--space-sm);
+      }
+
+      .contents-toggle {
+        display: inline-flex;
+      }
+
+      .contents-list {
+        grid-template-columns: 1fr;
+      }
+
+      .contents-list.is-collapsed {
+        display: none;
+      }
+
+      .translations-grid,
+      .evidence-split,
+      .footer-nav {
+        grid-template-columns: 1fr;
+      }
+
+      .cadence-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to entry content</a>
+
+  <div class="archive-shell">
+    <header class="archive-masthead">
+      <p class="series-kicker">The Ancient Texts</p>
+      <p class="path-line">Prologue · Entry P_002</p>
+      <h1 class="lesson-title">Ezekiel 28 — The Eden Cherub</h1>
+      <p class="lesson-lede">A lament over the king of Tyre puts a man in Eden, blameless until wrongdoing was found in him. The Hebrew of verse 14 can be read two ways: he was the cherub, or he stood beside one.</p>
+    </header>
+
+    <nav class="contents-block" aria-label="In This Entry">
+      <div class="contents-header">
+        <h2 class="contents-heading">In This Entry</h2>
+        <button
+          type="button"
+          class="contents-toggle"
+          id="contents-toggle-btn"
+          aria-expanded="true"
+          aria-controls="contents-nav-list"
+          onclick="toggleMobileContents()">
+          Hide List
+        </button>
+      </div>
+      <ol class="contents-list" id="contents-nav-list">
+        <li><a class="contents-link is-active" href="#section-01"><span class="contents-num">01</span><span>The Reading</span></a></li>
+        <li><a class="contents-link" href="#section-02"><span class="contents-num">02</span><span>Origins at a Glance</span></a></li>
+        <li><a class="contents-link" href="#section-03"><span class="contents-num">03</span><span>Set the Scene + Life in Their World</span></a></li>
+        <li><a class="contents-link" href="#section-04"><span class="contents-num">04</span><span>The Historical Record</span></a></li>
+        <li><a class="contents-link" href="#section-05"><span class="contents-num">05</span><span>Language Under the Lens</span></a></li>
+        <li><a class="contents-link" href="#section-06"><span class="contents-num">06</span><span>Read Between the Lines</span></a></li>
+        <li><a class="contents-link" href="#section-07"><span class="contents-num">07</span><span>Ancient Tea</span></a></li>
+        <li><a class="contents-link" href="#section-08"><span class="contents-num">08</span><span>The Human Connection</span></a></li>
+        <li><a class="contents-link" href="#section-09"><span class="contents-num">09</span><span>Consider This</span></a></li>
+        <li><a class="contents-link" href="#section-10"><span class="contents-num">10</span><span>Follow the Evidence</span></a></li>
+      </ol>
+    </nav>
+
+        <main id="main-content">
+      <section class="entry-section" id="section-01" aria-labelledby="heading-01">
+        <div class="section-header">
+          <span class="section-num">01</span>
+          <h2 class="section-title" id="heading-01">The Reading</h2>
+        </div>
+
+        <p>
+          The prophet Ezekiel, a priest carried into exile in Babylon, is told to sing a funeral song, a lament, over the king of Tyre. The poem puts the king in Eden, covered in precious stones, blameless until wrongdoing was found in him. It never names Satan, and it never mentions a fall from heaven. The chapter opens with the king’s boast: “I am a god” (v. 2). The answer comes in the same verse: “yet you are man, and no god.” The lament that follows is that answer.
+        </p>
+
+        <blockquote>
+          <p>“Son of man, take up a lamentation over the king of Tyre, and tell him, ‘The Lord GOD says: You were the seal of full measure, full of wisdom, and perfect in beauty. You were in Eden, the garden of God. Every precious stone adorned you: ruby, topaz, emerald, chrysolite, onyx, jasper, sapphire, turquoise, and beryl. Gold work of tambourines and of pipes was in you. They were prepared in the day that you were created. You were the anointed cherub who covers. Then I set you up on the holy mountain of God. You have walked up and down in the middle of the stones of fire. You were perfect in your ways from the day that you were created, until unrighteousness was found in you.’”</p>
+          <p>— Ezekiel 28:12–15 · WEB</p>
+        </blockquote>
+
+        <p>
+          The poem then says what the wrongdoing was. “By the abundance of your commerce, your insides were filled with violence, and you have sinned” (v. 16). “Your heart was lifted up because of your beauty” (v. 17). “By the multitude of your iniquities, in the unrighteousness of your commerce, you have profaned your sanctuaries” (v. 18). And it says how it ends: the king is cast out of God’s mountain, thrown to the ground, and consumed by fire that turns him to ashes (vv. 16–19). The fall is from a mountain to the ground, not from heaven.
+        </p>
+
+      </section>
+
+      <section class="entry-section" id="section-02" aria-labelledby="heading-02">
+        <div class="section-header">
+          <span class="section-num">02</span>
+          <h2 class="section-title" id="heading-02">Origins at a Glance</h2>
+        </div>
+
+        <div class="origins-grid">
+          <div class="origin-cell">
+            <span class="origin-key">Date</span>
+            <p class="origin-val">A 6th-century BCE oracle, spoken while Ezekiel was in exile in Babylon. Tyre was under siege by Nebuchadnezzar, about 586/585–573 BCE, thirteen years on Josephus’s word alone, ending in a negotiated surrender.</p>
+          </div>
+          <div class="origin-cell">
+            <span class="origin-key">Genre</span>
+            <p class="origin-val">Lament, a funeral dirge sung over a living king. The form is the verdict: the king is spoken of as already dead.</p>
+          </div>
+          <div class="origin-cell">
+            <span class="origin-key">Target</span>
+            <p class="origin-val">The king of Tyre, a trading city grown proud on its wealth. Verse 2 calls the ruler “prince” (<em>nagid</em>) and verse 12 calls him “king” (<em>melek</em>). In Ezekiel’s day the king of Tyre was Ithobaal III (Ethbaal III), r. c. 591–573 BCE.</p>
+          </div>
+          <div class="origin-cell">
+            <span class="origin-key">Reception</span>
+            <p class="origin-val">Origen and Tertullian read the passage, alongside Isaiah 14, as the devil’s fall, and the two passages have travelled together ever since.</p>
+          </div>
+        </div>
+
+        <p>
+          The passage is a lament, not a history. Its subject is a king.
+        </p>
+
+      </section>
+
+      <section class="entry-section" id="section-03" aria-labelledby="heading-03">
+        <div class="section-header">
+          <span class="section-num">03</span>
+          <h2 class="section-title" id="heading-03">Set the Scene + Life in Their World</h2>
+        </div>
+
+        <p>
+          Tyre was an island trading city, rich on purple dye and on trade that reached every shore of the Mediterranean. The stone list in verse 13 reads like a trader’s inventory turned into a royal portrait. The Masoretic Text lists nine stones. The Septuagint’s list is longer, twelve stones, which matches the high priest’s breastplate in Exodus 28:17–21 more closely. The echo of the breastplate is a suggestion, not a proof.
+        </p>
+
+        <p>
+          The Eden here differs from Genesis 2–3. Ezekiel calls it “Eden, the garden of God,” but its furniture is a holy mountain, jewels, and stones of fire, with no serpent, no tree of knowledge and no woman. There is some overlap: Genesis 2:12 also mentions gold and onyx. Many scholars see Ezekiel using a variant Eden tradition, in which a primal figure is placed on the mountain of God and cast out for pride. According to one rabbinic tradition, the figure is the first man, and the parallel to Adam is the closest one in the Bible.
+        </p>
+
+        <p>
+          Ezekiel’s cherubim are not the winged babies of later art. In chapters 1 and 10 he describes them as composite winged beings with multiple faces, moving on wheels — in chapter 1 they are called “living creatures,” and only in chapter 10 are they named the cherubim. Elsewhere, cherubim guard the way to the tree of life (Genesis 3:24) and overshadow the ark (Exodus 25). Being set among the stones of fire is a position of nearness to God.
+        </p>
+
+      </section>
+
+      <section class="entry-section" id="section-04" aria-labelledby="heading-04">
+        <div class="section-header">
+          <span class="section-num">04</span>
+          <h2 class="section-title" id="heading-04">The Historical Record</h2>
+        </div>
+
+        <p>
+          <strong>What evidence establishes.</strong> The lament’s target is the king of Tyre (verses 2 and 12), and the frame is that he is a man, not God (verses 2 and 9). The figure is described as created (verses 13 and 15), perfect until wrongdoing is found in him (verse 15), and then cast down and burned (verses 16–19). The poem names the wrongdoing: violence through commerce, pride in beauty, and profaned sanctuaries.
+        </p>
+
+        <p>
+          <strong>What evidence cannot establish.</strong> Whether the figure is a cherub at all. The Hebrew consonants in verse 14 are the same in every tradition, but they can be read two ways. “You were the cherub.” The Masoretic Text points the word as “you” (<em>’att</em>). That form is feminine, which commentators note as an oddity. The KJV, ESV and NIV follow this. “With the cherub.” The Septuagint reads “with” (<em>’et</em>), so the king stood beside a separate cherub. The NRSV follows this. The NRSVue follows the Greek here, reading “You were a cherub,” with “anointed guardian” in a footnote. Verse 16 raises the same question. The Masoretic Text calls the king “covering cherub,” while the Septuagint has the cherub driving him out. So the “fallen cherub” reading rests on verses 14 and 16 together, and both are disputed. Whether “created” means a heavenly creature or the king’s own origin is also open. It is an idiom that could describe the king’s birth or his appointment.
+        </p>
+
+        <p>
+          The reading of this passage as Satan’s fall is a reception, not a text. The passage names no Satan, no serpent and no heaven.
+        </p>
+
+      </section>
+
+<section class="entry-section" id="section-05" aria-labelledby="heading-05">
+        <div class="section-header">
+          <span class="section-num">05</span>
+          <h2 class="section-title" id="heading-05">Language Under the Lens</h2>
+        </div>
+
+        <div class="inspector-shell">
+          <span class="inspector-label">Interactive Hebrew Word Inspector · Ezekiel 28</span>
+          <div class="chip-grid" role="group" aria-label="Hebrew terms in the prologue">
+            <button type="button" class="word-chip" id="chip-keruv" aria-pressed="true" onclick="selectHebrewTerm('keruv')">
+              <span class="chip-he" lang="he" dir="rtl">כְּרוּב</span>
+              <span class="chip-tr">keruv</span>
+            </button>
+            <button type="button" class="word-chip" id="chip-tamim" aria-pressed="false" onclick="selectHebrewTerm('tamim')">
+              <span class="chip-he" lang="he" dir="rtl">תָּמִים</span>
+              <span class="chip-tr">tamim</span>
+            </button>
+            <button type="button" class="word-chip" id="chip-avlah" aria-pressed="false" onclick="selectHebrewTerm('avlah')">
+              <span class="chip-he" lang="he" dir="rtl">עַוְלָה</span>
+              <span class="chip-tr">avlah</span>
+            </button>
+          </div>
+
+          <div class="inspector-readout" id="hebrew-inspector-readout" aria-live="polite">
+            <h3 class="inspector-title" id="insp-title">
+              <span class="he-inline" lang="he" dir="rtl">כְּרוּב</span> (keruv) — “cherub”
+            </h3>
+            <span class="inspector-badge" id="insp-badge">Ezekiel 28:14 · Strong’s H3742</span>
+            <p class="inspector-parse" id="insp-parse">
+              Noun, masculine singular. The form in the verse is <em>att-keruv</em>, “you were the cherub.”
+            </p>
+            <p class="inspector-desc" id="insp-desc">
+              A cherub is a guardian figure, not a chubby angel. The cherubim guard the way to the tree of life in Genesis 3:24 and overshadow the ark in Exodus 25. The root’s meaning is uncertain; the figure’s job is protection, not worship.
+            </p>
+          </div>
+        </div>
+
+        <div class="wotw-grid">
+          <article class="wotw-card">
+            <h3>Word of the Week: <em>keruv</em>, the Guardian, Not the Baby</h3>
+            <p>
+              The cherub is a guardian, not a baby with wings. In Genesis 3:24 the cherubim stand east of Eden with a flaming sword. In Ezekiel 1 the prophet describes living creatures with four faces, moving on wheels; in chapter 10 he names them the cherubim. In Ezekiel 28 the figure is placed on the mountain of God among stones of fire. The word’s job is to guard the holy place.
+            </p>
+          </article>
+          <article class="wotw-card">
+            <h3><em>hotam tokhnit</em>, the Seal That Is Hard to Read</h3>
+            <p>
+              “Seal of full measure,” verse 12. This phrase is textually difficult. Other versions read “signet of perfection” or “seal of likeness.” Treat the WEB wording as one translation of an obscure phrase.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section class="entry-section" id="section-06" aria-labelledby="heading-06">
+        <div class="section-header">
+          <span class="section-num">06</span>
+          <h2 class="section-title" id="heading-06">Read Between the Lines</h2>
+        </div>
+
+        <p>
+          Ezekiel gives the patchwork a piece it needs: a figure described as created and perfect who then falls, with the wrongdoing named. The tradition read that as a creature who was made good and then went wrong.
+        </p>
+
+        <p>
+          The seams show. The Eden here is not the Eden of Genesis 3. The fall is from a mountain to the ground, not from heaven. The figure is a king of Tyre inside a lament, and the passage’s own frame says he is a man. The cherub question sits underneath it: on the Septuagint’s reading, the king was never the cherub at all.
+        </p>
+
+        <p>
+          What the passage gives the tradition: a created, perfect figure who falls through pride and violence. What it does not give: a name, a heaven, or a devil.
+        </p>
+
+      </section>
+
+      <section class="entry-section" id="section-07" aria-labelledby="heading-07">
+        <div class="section-header">
+          <span class="section-num">07</span>
+          <h2 class="section-title" id="heading-07">Ancient Tea</h2>
+        </div>
+
+        <p>
+          Speculative reading. What the text says, what scholars argue, and what I’m speculating are marked as we go. The text says a king of Tyre was in Eden, perfect in his ways, until wrongdoing was found in him. Scholars agree the lament is about a human king, not a devil. Some scholars argue the prophet dresses a proud king in the garden’s jewels, using an older story of a primal figure cast from God’s mountain. I’m speculating the tradition needed this passage because it is the only one where a figure is made perfect, then falls, with no rival god, no eternal enemy. What would change the reading: a verse in this passage that names the cherub as Satan. There is not one. So ask the text: if a king can fall as the poem describes, what was Ezekiel saying about power, and what did later readers hear?
+        </p>
+
+        <p>
+          <a href="prologue.html">Back to the Prologue hub →</a>
+        </p>
+
+      </section>
+
+      <section class="entry-section" id="section-08" aria-labelledby="heading-08">
+        <div class="section-header">
+          <span class="section-num">08</span>
+          <h2 class="section-title" id="heading-08">The Human Connection</h2>
+        </div>
+
+        <p>
+          We love a fall from glory. A villain who was once the best of us is more frightening than one who was always bad, and more useful, because it lets us imagine the distance between perfection and ruin is one choice.
+        </p>
+
+        <p>
+          Ezekiel’s king had everything: wisdom, beauty, Eden itself, a post on the holy mountain. The lament says he lost it through violence, trade and pride. That is a human story before it is a devil’s story, and it stays one even after the tradition borrows it.
+        </p>
+
+      </section>
+
+      <section class="entry-section" id="section-09" aria-labelledby="heading-09">
+        <div class="section-header">
+          <span class="section-num">09</span>
+          <h2 class="section-title" id="heading-09">Consider This</h2>
+        </div>
+
+        <p><strong>Q1</strong> — The king claims to be a god, and the poem answers that he is a man. What does Eden add that “you are a man” alone cannot say?</p>
+        <p><strong>Q2</strong> — The poem says the wrongdoing was violence in trade and a proud heart. Why might later readers have wanted a deeper origin for it?</p>
+        <p><strong>Q3</strong> — The Masoretic Text makes the king the cherub, and the Septuagint puts him beside one. Which reading changes the story more?</p>
+        <p><strong>Q4</strong> — The expulsion is from a mountain to the ground and ends in ashes. What changes if the fall was never from heaven?</p>
+
+      </section>
+
+      <section class="entry-section" id="section-10" aria-labelledby="heading-10">
+        <div class="section-header">
+          <span class="section-num">10</span>
+          <h2 class="section-title" id="heading-10">Follow the Evidence</h2>
+        </div>
+
+        <div class="sources-grid">
+          <div class="source-card">
+            <span class="source-type">Biblical Cross-References &amp; Ancient Parallels</span>
+            <ul class="source-list">
+              <li>Ezekiel 28:1–10 — the prince of Tyre says he is a god, and the text answers that he is a man.</li>
+              <li>Ezekiel 28:12–19 — the lament, the stones, the cherub, the casting down and the fire.</li>
+              <li>Genesis 3:24 and Exodus 25 — the cherubim at Eden and on the ark.</li>
+              <li>Ezekiel 1 and 10 — Ezekiel’s own cherubim.</li>
+              <li>Exodus 28:17–21 — the breastplate’s twelve stones.</li>
+              <li>Ezekiel 31 and 36:35 — other Eden imagery in Ezekiel.</li>
+            </ul>
+          </div>
+
+          <div class="source-card">
+            <span class="source-type">Commentaries &amp; Verified Reference Editions</span>
+            <ul class="source-list">
+              <li><a href="https://www.sefaria.org/Ezekiel.28?lang=bi" target="_blank" rel="noopener">Sefaria — Ezekiel 28</a> — Hebrew text and English translation of the lament over Tyre.</li>
+              <li>NET Bible notes on Ezekiel 28:14 — both readings of verse 14, citing L. C. Allen, <em>Ezekiel</em> (Word Biblical Commentary) 2:91.</li>
+              <li>Zimmerli, <em>Ezekiel 2</em> (Hermeneia) — the lament as an independent form of the Eden tradition.</li>
+              <li>Mihăilă, “Temple and Paradise,” <em>Review of Ecumenical Studies Sibiu</em> 13/2 (2021) — the primeval myth of expulsion from paradise.</li>
+              <li>Patmore, <em>Adam, Satan, and the King of Tyre</em> (Brill, 2012) — the rabbinic Adam reading and the patristic Satan reading.</li>
+              <li>Origen, <em>On First Principles</em> I.5.4; Tertullian, <em>Against Marcion</em> II.10 — early readers of Ezekiel 28 as the devil’s fall.</li>
+            </ul>
+          </div>
+        </div>
+
+      </section>
+
+    
+
+
+    <footer class="archive-footer">
+      <p class="footer-colophon">The Ancient Texts · Prologue · Entry P_002</p>
+      <nav class="footer-nav" aria-label="Entry Navigation">
+        <a class="footer-ctrl" href="prologue-p_001.html">
+          <span class="footer-ctrl-dir">Previous</span>
+          <span class="footer-ctrl-title">Isaiah 14 — Helel, the Morning Star</span>
+        </a>
+        <a class="footer-ctrl" href="library.html#ancient-tea">
+          <span class="footer-ctrl-dir">Back to Library</span>
+          <span class="footer-ctrl-title">Ancient Tea Path</span>
+        </a>
+        <a class="footer-ctrl" href="prologue-p_003.html">
+          <span class="footer-ctrl-dir">Next</span>
+          <span class="footer-ctrl-title">Luke 10:18 — The Lightning</span>
+        </a>
+      </nav>
+    </footer>
+
+  </div>
+
+  <script>
+        const HEBREW_TERMS = {
+      keruv: {
+        he: `כְּרוּב`,
+        tr: `keruv`,
+        gloss: `“cherub”`,
+        badge: `Ezekiel 28:14 · Strong’s H3742`,
+        parse: `Noun, masculine singular. The form in the verse is <em>att-keruv</em>, “you were the cherub.”`,
+        desc: `A cherub is a guardian figure, not a chubby angel. The cherubim guard the way to the tree of life in Genesis 3:24 and overshadow the ark in Exodus 25. The root’s meaning is uncertain; the figure’s job is protection, not worship.`
+      },
+      tamim: {
+        he: `תָּמִים`,
+        tr: `tamim`,
+        gloss: `“perfect, blameless”`,
+        badge: `Ezekiel 28:15 · Strong’s H8549`,
+        parse: `Adjective, masculine singular. “You were perfect in your ways from the day that you were created.”`,
+        desc: `Tamim means whole, complete, without blemish — the word used for unblemished sacrifices and for Noah in Genesis 6:9. The text says the figure was perfect first, and then wrongdoing was found in him. That order matters: perfection first, fall second.`
+      },
+      avlah: {
+        he: `עַוְלָה`,
+        tr: `avlah`,
+        gloss: `“wrongdoing, unrighteousness”`,
+        badge: `Ezekiel 28:15 · Strong’s H5766`,
+        parse: `Noun, feminine singular — the feminine form of <em>’evel</em>, “unrighteousness, injustice” (Strong’s H5766). The form in the verse is <em>avlatah</em>: “until unrighteousness was found in you.”`,
+        desc: `Avlah is injustice, the opposite of what is straight. It is found in the cherub — the text does not say where it came from. The word leaves the origin of the wrongdoing unanswered, and the tradition filled that silence.`
+      }
+    };
+
+    function selectHebrewTerm(key) {
+      const term = HEBREW_TERMS[key];
+      if (!term) return;
+
+      const keys = Object.keys(HEBREW_TERMS);
+      for (let i = 0; i < keys.length; i += 1) {
+        const k = keys[i];
+        const btn = document.getElementById(`chip-${k}`);
+        if (btn) btn.setAttribute('aria-pressed', k === key ? 'true' : 'false');
+      }
+
+      const titleEl = document.getElementById('insp-title');
+      const badgeEl = document.getElementById('insp-badge');
+      const parseEl = document.getElementById('insp-parse');
+      const descEl = document.getElementById('insp-desc');
+
+      if (titleEl) {
+        titleEl.innerHTML = `<span class="he-inline" lang="he" dir="rtl">${term.he}</span> (${term.tr}) — ${term.gloss}`;
+      }
+      if (badgeEl) badgeEl.textContent = term.badge;
+      if (parseEl) parseEl.innerHTML = term.parse;
+      if (descEl) descEl.textContent = term.desc;
+    }
+
+    function toggleMobileContents() {
+      const list = document.getElementById('contents-nav-list');
+      const btn = document.getElementById('contents-toggle-btn');
+      if (!list || !btn) return;
+
+      const collapsed = list.classList.toggle('is-collapsed');
+      btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      btn.textContent = collapsed ? 'Show List' : 'Hide List';
+    }
+
+    (function initArchiveInteractions() {
+      if ('IntersectionObserver' in window) {
+        const sections = document.querySelectorAll('.entry-section');
+        const links = document.querySelectorAll('.contents-link');
+        const observer = new IntersectionObserver(function (entries) {
+          for (let i = 0; i < entries.length; i += 1) {
+            if (entries[i].isIntersecting) {
+              const targetId = entries[i].target.id;
+              for (let j = 0; j < links.length; j += 1) {
+                const href = links[j].getAttribute('href');
+                if (href === `#${targetId}`) {
+                  links[j].classList.add('is-active');
+                } else {
+                  links[j].classList.remove('is-active');
+                }
+              }
+            }
+          }
+        }, { rootMargin: '-20% 0px -65% 0px', threshold: 0.05 });
+
+        for (let i = 0; i < sections.length; i += 1) {
+          observer.observe(sections[i]);
+        }
+      }
+    })();
+  </script>
+
+</body>
+</html>
