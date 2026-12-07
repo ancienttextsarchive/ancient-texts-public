@@ -2015,6 +2015,17 @@
         selectLibraryPath(`sources`);
         const srcGrid = document.getElementById(`sources`);
         if (srcGrid) srcGrid.scrollIntoView();
+      } else {
+        const bookParam = new URLSearchParams(window.location.search).get(`book`);
+        if (bookParam) {
+          const panelId = `book-panel-${bookParam}`;
+          if (document.getElementById(panelId)) {
+            openState.books.add(bookParam);
+            renderCollections();
+            const panel = document.getElementById(panelId);
+            if (panel) panel.scrollIntoView();
+          }
+        }
       }
     });
   </script>
