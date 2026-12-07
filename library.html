@@ -2018,11 +2018,16 @@
       } else {
         const bookParam = new URLSearchParams(window.location.search).get(`book`);
         if (bookParam) {
-          const panelId = `book-panel-${bookParam}`;
-          if (document.getElementById(panelId)) {
+          const owningCollection = ARCHIVE_COLLECTIONS.find(function (col) {
+            return col.divisions.some(function (div) {
+              return div.books.some(function (book) { return book.id === bookParam; });
+            });
+          });
+          if (owningCollection) {
+            openState.collections.add(owningCollection.id);
             openState.books.add(bookParam);
             renderCollections();
-            const panel = document.getElementById(panelId);
+            const panel = document.getElementById(`book-panel-${bookParam}`);
             if (panel) panel.scrollIntoView();
           }
         }
