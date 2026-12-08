@@ -279,6 +279,39 @@
       flex-shrink: 0;
     }
 
+    /* Listen to this entry - audio player card */
+    .listen-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-2xl);
+    }
+
+    .listen-heading {
+      margin: 0 0 var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .listen-note {
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.96rem;
+      line-height: 1.5;
+    }
+
+    .listen-card audio {
+      display: block;
+      width: 100%;
+      accent-color: var(--primary);
+    }
+
     /* Sections */
     .entry-section {
       padding-top: var(--space-xl);
@@ -1153,7 +1186,7 @@
       <p class="series-kicker">The Ancient Texts</p>
       <p class="path-line">Prologue · Before the Beginning</p>
       <h1 class="lesson-title">Before the Beginning: The Story the Tradition Tells</h1>
-      <p class="lesson-lede">An exploration of the story the tradition places before Genesis 1:1 — eight passages, six genres, and roughly eight hundred years.</p>
+      <p class="lesson-lede">An exploration of the story the tradition places before Genesis 1:1 — eight passages, seven genres, and roughly nine hundred years.</p>
     </header>
 
     <nav class="contents-block" aria-label="In This Entry">
@@ -1177,6 +1210,12 @@
       </ol>
     </nav>
 
+    <section class="listen-card" aria-label="Listen to this entry">
+      <h2 class="listen-heading">Listen to this entry</h2>
+      <p class="listen-note">A full reading of this entry, 7 minutes.</p>
+      <audio controls preload="metadata" src="https://pub-489c1ecdf7df4f07bc010e6431984bd3.r2.dev/prologue-entry-reading-mono-24khz.mp3"></audio>
+    </section>
+
         <main id="main-content">
       <section class="entry-section" id="section-01" aria-labelledby="heading-01">
         <div class="section-header">
@@ -1185,7 +1224,7 @@
         </div>
 
         <p>
-          There is no single passage that tells this story. The reading is the patchwork itself — eight short passages, six genres, roughly eight hundred years apart. Read them together and the tradition’s story appears. Read them apart and it disappears. None of them narrates the fall.
+          There is no single passage that tells this story. The reading is the patchwork itself — eight short passages, seven genres, roughly nine hundred years apart. Read them together and the tradition’s story appears — the story later Christian readers built from these pieces. Read them apart and it disappears. None of them narrates Satan’s fall. In their own settings, the two oldest pieces are a taunt against a king of Babylon and a lament over a king of Tyre; neither is about Satan.
         </p>
 
         <div class="origins-grid">
@@ -1199,7 +1238,7 @@
           </div>
           <div class="origin-cell">
             <span class="origin-key">Luke 10:18</span>
-            <p class="origin-val">The lightning — “I saw Satan having fallen like lightning from heaven.”</p>
+            <p class="origin-val">The lightning — “I saw Satan having fallen like lightning from heaven” (WEB).</p>
           </div>
           <div class="origin-cell">
             <span class="origin-key">Revelation 12:7–9</span>
@@ -1211,7 +1250,7 @@
           </div>
           <div class="origin-cell">
             <span class="origin-key">Job 1:6</span>
-            <p class="origin-val">The accuser still has access to heaven — ha-satan among the sons of God.</p>
+            <p class="origin-val">The accuser — ha-satan, “the accuser,” a title, not a name, among the sons of God.</p>
           </div>
           <div class="origin-cell">
             <span class="origin-key">Genesis 3:1</span>
@@ -1219,7 +1258,7 @@
           </div>
           <div class="origin-cell">
             <span class="origin-key">1 Enoch</span>
-            <p class="origin-val">The shape — the Book of the Watchers supplies the fall story the Bible never tells.</p>
+            <p class="origin-val">The shape — the Book of the Watchers supplies a fall story the Bible never tells: the Watchers’, not Satan’s.</p>
           </div>
         </div>
 
@@ -1237,19 +1276,11 @@
         <div class="origins-grid">
           <div class="origin-cell">
             <span class="origin-key">Isaiah 14</span>
-            <p class="origin-val">A taunt song against Babylon, an 8th-century BCE oracle (Isaiah of Jerusalem). Genre: prophetic taunt.</p>
+            <p class="origin-val">A taunt song against Babylon, traditionally an 8th-century BCE oracle, attributed to Isaiah of Jerusalem; many critical scholars date it later. Genre: prophetic taunt.</p>
           </div>
           <div class="origin-cell">
             <span class="origin-key">Ezekiel 28</span>
             <p class="origin-val">A lament over the king of Tyre, 6th century BCE, during the exile.</p>
-          </div>
-          <div class="origin-cell">
-            <span class="origin-key">Genesis 3:1</span>
-            <p class="origin-val">The serpent in the garden; the book’s date is debated, its setting primeval.</p>
-          </div>
-          <div class="origin-cell">
-            <span class="origin-key">Job 1</span>
-            <p class="origin-val">A divine council scene; the book’s date is debated, its setting patriarchal.</p>
           </div>
           <div class="origin-cell">
             <span class="origin-key">Luke 10:18</span>
@@ -1261,20 +1292,28 @@
           </div>
           <div class="origin-cell">
             <span class="origin-key">Jude 6 / 2 Peter 2:4</span>
-            <p class="origin-val">Jude 6: epistle, 1st century CE. 2 Peter 2:4: likely early 2nd century CE — by most critical datings, the latest book in the New Testament.</p>
+            <p class="origin-val">Jude 6: epistle, 1st century CE (its date is contested). 2 Peter 2:4: likely early 2nd century CE — among the latest books in the New Testament.</p>
+          </div>
+          <div class="origin-cell">
+            <span class="origin-key">Job 1</span>
+            <p class="origin-val">A divine council scene; the book’s date is debated, its setting patriarchal.</p>
+          </div>
+          <div class="origin-cell">
+            <span class="origin-key">Genesis 3:1</span>
+            <p class="origin-val">The serpent in the garden; the book’s date is debated, its setting primeval.</p>
           </div>
           <div class="origin-cell">
             <span class="origin-key">1 Enoch</span>
-            <p class="origin-val">The Book of the Watchers, dated by scholars to the 3rd century BCE; Qumran fragments c. 200–150 BCE.</p>
+            <p class="origin-val">The Book of the Watchers, dated by scholars to the 3rd century BCE; fragments survive at Qumran. The book is kept as Scripture only in the Ethiopian Orthodox Church.</p>
           </div>
         </div>
 
         <p>
-          The span is roughly eight hundred years and six genres: prophetic taunt, lament, gospel, apocalypse, epistle, and wisdom. None of these texts is a narrative of the fall.
+          The span is roughly nine hundred years and seven genres: prophetic taunt, lament, gospel, apocalypse, epistle, wisdom, and narrative. None of these texts narrates Satan’s fall. The dates on this page follow critical scholarship; traditional datings differ.
         </p>
 
         <p>
-          The entries follow the story as it is usually told — war in heaven, then creation, then temptation — and every entry shows when its passage was written, so the dates still show the story was assembled late.
+          The entries follow the patchwork in the order the tradition usually tells it — war in heaven, then the garden — an order that comes from Milton’s staging, not from the texts. Every entry shows when its passage was written, so the dates still show the pieces are old and the combining came late.
         </p>
       </section>
 
@@ -1285,7 +1324,7 @@
         </div>
 
         <p>
-          Ten entries, one per piece of the patchwork, and a closing entry that gathers the Tea. Each entry has its own Short.
+          Ten entries: eight on the pieces of the patchwork, one on how the story was built, and a closing entry that gathers the Tea. Each entry has its own Short.
         </p>
 
         <div class="origins-grid">
@@ -1295,19 +1334,19 @@
           </div>
           <div class="origin-cell">
             <span class="origin-key"><a href="prologue-p_002.html">P_002 — Ezekiel 28</a></span>
-            <p class="origin-val">The Eden cherub, the Tyre lament, and the manuscript split over verse 14.</p>
+            <p class="origin-val">The Eden cherub, the Tyre lament, and the two readings of verse 14.</p>
           </div>
           <div class="origin-cell">
             <span class="origin-key"><a href="prologue-p_003.html">P_003 — Luke 10:18</a></span>
-            <p class="origin-val">The seventy, the imperfect tense, and the three readings of the lightning.</p>
+            <p class="origin-val">The seventy, the imperfect tense, and the four readings of the lightning.</p>
           </div>
           <div class="origin-cell">
             <span class="origin-key"><a href="prologue-p_004.html">P_004 — Revelation 12</a></span>
-            <p class="origin-val">The woman and the child, verses 10–11, and the six schools on the war’s timing.</p>
+            <p class="origin-val">The woman and the child, verses 10–11, and the six readings on the war’s timing.</p>
           </div>
           <div class="origin-cell">
             <span class="origin-key"><a href="prologue-p_005.html">P_005 — Jude 6 &amp; 2 Peter 2:4</a></span>
-            <p class="origin-val">Tartarus, Jude 7, Genesis 6:1–4, and the Watchers behind the chains.</p>
+            <p class="origin-val">Tartarus, Jude 7, Genesis 6:1–4, and the Watchers the letters assume behind the chains.</p>
           </div>
           <div class="origin-cell">
             <span class="origin-key"><a href="prologue-p_006.html">P_006 — Job 1 &amp; the satan texts</a></span>
@@ -1319,11 +1358,11 @@
           </div>
           <div class="origin-cell">
             <span class="origin-key"><a href="prologue-p_008.html">P_008 — The Watchers</a></span>
-            <p class="origin-val">1 Enoch, the Life of Adam and Eve, and 2 Enoch, as the Second Temple bridge.</p>
+            <p class="origin-val">1 Enoch as the Second Temple bridge, with the Life of Adam and Eve and 2 Enoch alongside.</p>
           </div>
           <div class="origin-cell">
             <span class="origin-key"><a href="prologue-p_009.html">P_009 — From Fathers to Milton</a></span>
-            <p class="origin-val">Origen and Augustine, the Vulgate, Milton, and the gap theory.</p>
+            <p class="origin-val">Tertullian, Origen, and Augustine, the Vulgate, Milton, and the gap theory.</p>
           </div>
           <div class="origin-cell">
             <span class="origin-key"><a href="prologue-p_010.html">P_010 — The Timing Question</a></span>
