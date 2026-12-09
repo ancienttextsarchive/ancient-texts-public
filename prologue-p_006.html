@@ -279,6 +279,39 @@
       flex-shrink: 0;
     }
 
+    /* Listen to this entry - audio player card */
+    .listen-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-2xl);
+    }
+
+    .listen-heading {
+      margin: 0 0 var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .listen-note {
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.96rem;
+      line-height: 1.5;
+    }
+
+    .listen-card audio {
+      display: block;
+      width: 100%;
+      accent-color: var(--primary);
+    }
+
     /* Sections */
     .entry-section {
       padding-top: var(--space-xl);
@@ -1183,6 +1216,12 @@
       </ol>
     </nav>
 
+    <section class="listen-card" aria-label="Listen to this entry">
+      <h2 class="listen-heading">Listen to this entry</h2>
+      <p class="listen-note">A full reading of this entry, 17 minutes.</p>
+      <audio controls preload="metadata" src="https://pub-489c1ecdf7df4f07bc010e6431984bd3.r2.dev/prologue-p_006-entry-reading-mono-24khz.mp3"></audio>
+    </section>
+
         <main id="main-content">
       <section class="entry-section" id="section-01" aria-labelledby="heading-01">
         <div class="section-header">
@@ -1191,7 +1230,7 @@
         </div>
 
         <p>
-          Job 1 opens not on earth but in heaven, at a meeting of the divine council. The text says the sons of God presented themselves before Yahweh, and the satan came also among them. The satan is not a name here. It is a job title, and it has “the” in front of it.
+          Job 1 opens not on earth but in heaven, at a meeting of the divine council. The text says the sons of God presented themselves before Yahweh, and the satan came also among them. The satan is not a name here. It is a job title, and it has “the” in front of it — in the Hebrew. English translations hide the article: WEB prints “Satan” as a bare, capitalized name throughout Job 1, and the ESV footnote notes the underlying “the Accuser.”
         </p>
 
         <blockquote>
@@ -1200,7 +1239,7 @@
         </blockquote>
 
         <p>
-          The same figure appears in Zechariah 3: “He showed me Joshua the high priest standing before Yahweh’s angel, and Satan standing at his right hand to be his adversary. Yahweh said to Satan, ‘Yahweh rebuke you, Satan!’” (Zechariah 3:1–2 · WEB) The accuser can be rebuked — and in this scene, he is.
+          What is most likely the same figure appears in Zechariah 3: “He showed me Joshua the high priest standing before Yahweh’s angel, and Satan standing at his right hand to be his adversary. Yahweh said to Satan, ‘Yahweh rebuke you, Satan! Yes, Yahweh who has chosen Jerusalem rebuke you! Isn’t this a burning stick plucked out of the fire?’” (Zechariah 3:1–2 · WEB) The accuser can be rebuked — and in this scene, he is.
         </p>
 
       </section>
@@ -1214,7 +1253,7 @@
         <div class="origins-grid">
           <div class="origin-cell">
             <span class="origin-key">Date</span>
-            <p class="origin-val">Job’s composition is debated; often placed in the exilic or post-exilic period, 6th–4th c. BCE.</p>
+            <p class="origin-val">Job’s composition is debated and contested; often placed in the exilic or post-exilic period, 6th–4th c. BCE, though the prose frame may be older.</p>
           </div>
           <div class="origin-cell">
             <span class="origin-key">Genre</span>
@@ -1226,12 +1265,12 @@
           </div>
           <div class="origin-cell">
             <span class="origin-key">Reception</span>
-            <p class="origin-val">The satan read as Satan from the Second Temple period onward.</p>
+            <p class="origin-val">The Septuagint renders ha-satan as ho diabolos, an early step toward the later reading; the satan read as Satan from the Second Temple period onward.</p>
           </div>
         </div>
 
         <p>
-          Job is the only passage in the patchwork that shows the satan at work in heaven, doing his job — and the job is asking a question.
+          Job and Zechariah 3 are the two passages in the patchwork that show the satan at work in heaven, doing his job — and the job is asking a question. The patchwork is the set of passages the tradition stitched together into the devil’s story.
         </p>
 
       </section>
@@ -1243,15 +1282,19 @@
         </div>
 
         <p>
-          The divine council is a heavenly court, and the image comes from the ancient Near East: a king with his court, each member with a task. The sons of God — <em>bene ha’elohim</em> — present themselves before Yahweh. The satan is among them. His task is to roam the earth and report, to test, and to accuse. Shawna Dolansky calls him “the loyal opposition in a parliamentary system”: the voice that asks whether goodness is real, or only well paid.
+          The divine council is a heavenly court — a scholarly reading of the scene, since Job 1:6 says only “sons of God” and never uses a word for council — and the image comes from the ancient Near East: a king with his court, each member with a task. Psalm 82 pictures the same kind of court. The sons of God — <em>bene ha’elohim</em> — present themselves before Yahweh. The satan is among them. The text gives him no job description: Job 1:7 says only that he has been going back and forth on the earth. In the story he proposes the test, and Yahweh authorizes it. Shawna Dolansky calls him “the loyal opposition in a parliamentary system” — he is only loyal, she says, because Yahweh gives Job everything. The question is whether goodness is real, or only well paid.
         </p>
 
         <p>
-          The word <em>satan</em> is not confined to this scene. In Numbers 22:22, Yahweh’s own angel places himself in the way “as an adversary” against Balaam — the angel is a satan, because <em>satan</em> is a role any divine being can play. In 1 Chronicles 21:1, “Satan stood up against Israel, and moved David to count Israel” — the only verse in the Hebrew Bible where <em>satan</em> appears without “the” in front of it.
+          Before the council meets, the book introduces Job: blameless and upright, rich in livestock and children, offering sacrifices for them in case they have sinned. The satan’s permission is not harmless. The Sabeans take the oxen and donkeys, fire falls on the sheep, the Chaldeans take the camels, a wind kills his children, and in chapter 2 the satan strikes Job himself with painful sores from the sole of his foot to his head.
         </p>
 
         <p>
-          The satan’s question in Job is the question the whole book exists to answer: “Does Job fear God for nothing?” It is a fair question, and heaven lets him ask it.
+          The word <em>satan</em> is not confined to this scene. In Numbers 22:22, Yahweh’s own angel places himself in the way “as an adversary” against Balaam — the angel is a satan, because <em>satan</em> is a common noun, a descriptor for an adversary. In 1 Chronicles 21:1, “Satan stood up against Israel, and moved David to take a census of Israel” — the only verse where <em>satan</em> is plausibly a proper name for a heavenly figure. The word appears without “the” in ten verses, including Numbers 22:22 itself.
+        </p>
+
+        <p>
+          The satan’s question in Job is, on one reading, the question the whole book exists to answer: “Does Job fear God for nothing?” It is a fair question, and heaven lets him ask it. Other readers see the book as about theodicy, and the friends’ arguments, not only this question.
         </p>
 
       </section>
@@ -1263,7 +1306,7 @@
         </div>
 
         <p>
-          <strong>What evidence establishes.</strong> “The satan” (<em>ha-satan</em>) appears with the definite article in Job 1–2 and Zechariah 3 — it is a title, “the adversary” or “the accuser,” not a proper name. The satan in Job is a member of the council, not an enemy: he comes with the sons of God, answers Yahweh’s questions, and acts only with permission. The noun <em>satan</em> occurs nine times in the Hebrew Bible: five times for a human military, political, or legal opponent, and four times for a divine being. The only verse without “the” is 1 Chronicles 21:1.
+          <strong>What evidence establishes.</strong> “The satan” (<em>ha-satan</em>) appears with the definite article in Job 1–2 and Zechariah 3 — it is a title, “the adversary” or “the accuser,” not a proper name. The satan in Job is a member of the council, not an enemy: he comes with the sons of God, answers Yahweh’s questions, and acts only with permission. The noun <em>satan</em> occurs 27 times in the Hebrew Bible: 17 times with the article — 14 in Job 1–2 and 3 in Zechariah 3 — and 10 times without it, including Numbers 22:22 and 1 Chronicles 21:1. The only verse where <em>satan</em> is plausibly a proper name for a heavenly figure is 1 Chronicles 21:1.
         </p>
 
         <p>
@@ -1272,6 +1315,18 @@
 
         <p>
           The satan disappears after chapter 2. He is never mentioned again in Job — not in the debates, not in the whirlwind, not in the restoration. The book’s hardest question is asked by a figure who then leaves the stage.
+        </p>
+
+        <p>
+          Job 2:3 qualifies “not the enemy.” Yahweh says the satan “incited” him against Job, “to ruin him without cause.” The satan is an agent of calamity, and God owns the outcome.
+        </p>
+
+        <p>
+          The hinge is the census. In 2 Samuel 24:1, Yahweh’s anger incites David to count Israel; in 1 Chronicles 21:1, “Satan” does the inciting. Chronicles substitutes the figure for Yahweh’s anger — the key step toward a named figure.
+        </p>
+
+        <p>
+          Job is not the only council scene with a harmful assignment. In 1 Kings 22:19–23, a spirit volunteers in Yahweh’s court to be a lying spirit in the mouth of Ahab’s prophets, and Yahweh sends him: “You will entice him, and will also prevail. Go out and do so.”
         </p>
 
       </section>
@@ -1308,7 +1363,7 @@
               Masculine noun. In Job it carries the definite article (<em>ha-satan</em>, “the accuser”) — a role in the council, not yet a proper name.
             </p>
             <p class="inspector-desc" id="insp-desc">
-              Blue Letter Bible gives the sense as “an opponent; especially (with the article prefixed) Satan, the arch-enemy of good.” In the New Testament the word has become a name. KJV renders it Satan 19 times and adversary 7 times.
+              Blue Letter Bible gives the sense as “an opponent; especially (with the article prefixed) Satan, the arch-enemy of good.” That last phrase is a Strong’s gloss, not a lexicon finding. The Hebrew word becomes a name only later; in the New Testament the Greek word is satanas. KJV renders the Hebrew word Satan 19 times, adversary 7 times, and withstand once.
             </p>
           </div>
         </div>
@@ -1317,7 +1372,7 @@
           <article class="wotw-card">
             <h3>Word of the Week: <em>ha-satan</em>, the Job Title, Not the Name</h3>
             <p>
-              The satan is a job, not a name. “The satan” means “the adversary” or “the accuser” — the member of the council whose task is to test and to accuse. The word becomes a name only centuries later, in the literature between the Testaments. Job’s satan still has “the” in front of it.
+              The satan is a job, not a name. “The satan” means “the adversary” or “the accuser” — the member of the council who proposes the test, and Yahweh authorizes it. The word becomes a name only centuries later, in the literature between the Testaments. Job’s satan still has “the” in front of it.
             </p>
           </article>
         </div>
@@ -1329,11 +1384,11 @@
         </div>
 
         <p>
-          Job gives the patchwork the one scene where the satan is seen at work — and the work is ordinary. He roams, he reports, he asks a question, he takes an order. He cannot touch Job without permission, and when the permission is given, it has a limit: “Only on himself don’t stretch out your hand.”
+          Job gives the patchwork the fullest scene where the satan is seen at work — and the work is ordinary. He roams the earth, he asks a question, he takes an order. He cannot touch Job without permission, and when the permission is given, it has a limit: “Only on himself don’t stretch out your hand.”
         </p>
 
         <p>
-          The seams show. The satan needs permission — he cannot act alone. His question is a good one, and the book exists to answer it. He disappears after chapter 2 and is never mentioned again. Zechariah 3 shows the same figure being rebuked by Yahweh — the accuser can be wrong. And Numbers 22 shows the word used of an angel of Yahweh himself — the satan is a role, and God’s own messenger can play it.
+          The seams show. The satan needs permission — he cannot act alone. His question is a good one, and on one reading the book exists to answer it. He disappears after chapter 2 and is never mentioned again. Zechariah 3 shows what is most likely the same figure being rebuked by Yahweh — which suggests the accuser can be wrong. And Numbers 22 shows the word used of an angel of Yahweh himself — satan is a descriptor, and God’s own messenger can be called one.
         </p>
 
         <p>
@@ -1381,7 +1436,7 @@
         </div>
 
         <p><strong>Q1</strong> — The satan needs permission to touch Job. What changes if the devil cannot act without God’s leave?</p>
-        <p><strong>Q2</strong> — The satan’s question — “Does Job fear God for nothing?” — is the question the whole book answers. Is it a wicked question, or an honest one?</p>
+        <p><strong>Q2</strong> — The satan’s question — “Does Job fear God for nothing?” — is, on one reading, the question the whole book answers. Is it a wicked question, or an honest one?</p>
         <p><strong>Q3</strong> — Zechariah 3 shows Yahweh rebuking the satan. What does a rebuked accuser tell us about the council?</p>
         <p><strong>Q4</strong> — Numbers 22 uses “satan” of an angel of Yahweh. What happens to the word when God’s own messenger can be a satan?</p>
 
@@ -1397,11 +1452,14 @@
           <div class="source-card">
             <span class="source-type">Biblical Cross-References &amp; Ancient Parallels</span>
             <ul class="source-list">
+              <li>Job 1:1–5 — Job blameless and upright, rich in livestock and children, offering sacrifices for them.</li>
               <li>Job 1:6–12 — the council, the question, and the permission with its limit.</li>
               <li>Job 2 — the satan returns, and then disappears from the book entirely.</li>
+              <li>Job 2:3 — Yahweh says the satan incited him against Job, “to ruin him without cause.”</li>
+              <li>1 Kings 22:19–23 — a spirit volunteers in Yahweh’s court to deceive Ahab’s prophets.</li>
               <li>Zechariah 3:1–2 — the satan accuses Joshua the high priest, and Yahweh rebukes him.</li>
               <li>Numbers 22:22 — Yahweh’s angel stands as a satan, an adversary, against Balaam.</li>
-              <li>1 Chronicles 21:1 — the only verse in the Hebrew Bible where satan appears without “the.”</li>
+              <li>1 Chronicles 21:1 — the only verse where satan is plausibly a proper name for a heavenly figure. The parallel is 2 Samuel 24:1, where Yahweh’s anger incites the census.</li>
             </ul>
           </div>
 
@@ -1409,8 +1467,8 @@
             <span class="source-type">Commentaries &amp; Verified Reference Editions</span>
             <ul class="source-list">
               <li><a href="https://www.sefaria.org/Job.1?lang=bi" target="_blank" rel="noopener">Sefaria — Job 1</a> — Hebrew text and English translation of the council scene.</li>
-              <li><a href="https://www.bibleodyssey.org/video-gallery/when-do-we-start-seeing-satan-used-as-a-proper-name-and-not-a-title/" target="_blank" rel="noopener">Bible Odyssey — Shawna Dolansky, “When Do We Start Seeing Satan Used as a Proper Name and Not a Title?”</a> — the satan as a job title, the nine occurrences, and the shift to a proper name.</li>
-              <li><a href="https://www.biblicalarchaeology.org/daily/biblical-topics/bible-interpretation/how-the-serpent-in-the-garden-became-satan/" target="_blank" rel="noopener">Shawna Dolansky, “How the Serpent in the Garden Became Satan,” Biblical Archaeology Review</a> — the satan is never a proper name in the Hebrew Bible, and 1 Chronicles 21:1 is the one verse without “the.”</li>
+              <li><a href="https://www.bibleodyssey.org/video-gallery/when-do-we-start-seeing-satan-used-as-a-proper-name-and-not-a-title/" target="_blank" rel="noopener">Bible Odyssey — Shawna Dolansky, “When Do We Start Seeing Satan Used as a Proper Name and Not a Title?”</a> — the satan as a job title, the 27 occurrences, and the shift to a proper name.</li>
+              <li><a href="https://www.biblicalarchaeology.org/daily/biblical-topics/bible-interpretation/how-the-serpent-in-the-garden-became-satan/" target="_blank" rel="noopener">Shawna Dolansky, “How the Serpent in the Garden Became Satan,” Biblical Archaeology Review</a> — the satan is never a proper name in the Hebrew Bible, and 1 Chronicles 21:1 is the one verse where satan is plausibly a proper name for a heavenly figure.</li>
             </ul>
           </div>
         </div>
@@ -1448,7 +1506,7 @@
         gloss: `“adversary”`,
         badge: `Job 1:6 · Strong’s H7854`,
         parse: `Masculine noun. In Job it carries the definite article (<em>ha-satan</em>, “the accuser”) — a role in the council, not yet a proper name.`,
-        desc: `Blue Letter Bible gives the sense as “an opponent; especially (with the article prefixed) Satan, the arch-enemy of good.” In the New Testament the word has become a name. KJV renders it Satan 19 times and adversary 7 times.`
+        desc: `Blue Letter Bible gives the sense as “an opponent; especially (with the article prefixed) Satan, the arch-enemy of good.” That last phrase is a Strong’s gloss, not a lexicon finding. The Hebrew word becomes a name only later; in the New Testament the Greek word is satanas. KJV renders the Hebrew word Satan 19 times, adversary 7 times, and withstand once.`
       },
       malakh: {
         he: `מַלְאָךְ`,
